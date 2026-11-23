@@ -1,0 +1,7 @@
+Forecast matches committed preliminary version exactly.
+Original C sources and headers match HEAD.
+Both main series contain all 430 measurements each (four experiments plus audit).
+All per-thread repetitions account for complete work.
+GCC and Clang: 48 passing checks each; TSan: eight passing runs.
+Full-size correctness: 11 passing checks, maximum relative error 2.172e-13.
+Windows/Ubuntu synchronized artifacts checked: 83.

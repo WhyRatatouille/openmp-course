@@ -1,0 +1,12 @@
+python3 ../tools/plot.py results/newton_sched.csv --kind time --x OMP_SCHEDULE -o plots/newton_sched.png
+plot.py: сохранено plots/newton_sched.png
+python3 ../tools/plot.py results/newton_chunk.csv --kind time --x OMP_SCHEDULE -o plots/newton_chunk.png
+plot.py: сохранено plots/newton_chunk.png
+python3 ../tools/plot.py results/newton_scaling.csv --kind speedup --group OMP_SCHEDULE -o plots/newton_speedup.png
+plot.py: сохранено plots/newton_speedup.png
+python3 ../tools/plot.py results/newton_scaling.csv --kind efficiency --group OMP_SCHEDULE -o plots/newton_eff.png
+plot.py: сохранено plots/newton_eff.png
+python3 ../tools/plot.py results/particles.csv --kind time --group mode --group OMP_SCHEDULE --logy -o plots/particles_time.png
+plot.py: сохранено plots/particles_time.png
+python3 ../tools/plot.py results/particles.csv --kind speedup --group mode --group OMP_SCHEDULE -o plots/particles_speedup.png
+plot.py: сохранено plots/particles_speedup.png

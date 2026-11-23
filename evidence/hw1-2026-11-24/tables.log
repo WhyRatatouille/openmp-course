@@ -1,0 +1,26 @@
+### newton_sched
+<!-- медиана времени, с -->
+| — | OMP_SCHEDULE=dynamic,1 | OMP_SCHEDULE=dynamic,16 | OMP_SCHEDULE=dynamic,256 | OMP_SCHEDULE=guided | OMP_SCHEDULE=static | OMP_SCHEDULE=static,1 | OMP_SCHEDULE=static,16 |
+|---|---|---|---|---|---|---|---|
+| — | 0.1903 | 0.1927 | 0.2696 | 0.2302 | 0.2186 | 0.1932 | 0.1989 |
+### newton_chunk
+<!-- медиана времени, с -->
+| — | OMP_SCHEDULE=dynamic,1 | OMP_SCHEDULE=dynamic,1024 | OMP_SCHEDULE=dynamic,16 | OMP_SCHEDULE=dynamic,256 | OMP_SCHEDULE=dynamic,4 | OMP_SCHEDULE=dynamic,64 |
+|---|---|---|---|---|---|---|
+| — | 0.1934 | 0.8292 | 0.2139 | 0.2996 | 0.2131 | 0.2231 |
+### newton_scaling
+<!-- ускорение -->
+| OMP_SCHEDULE | threads=1 | threads=2 | threads=4 | threads=6 | threads=8 | threads=14 | threads=20 | threads=40 |
+|---|---|---|---|---|---|---|---|---|
+| dynamic,1 | 1.00 | 1.97 | 3.49 | 4.78 | 6.62 | 8.52 | 12.92 | 12.19 |
+| static | 1.00 | 1.53 | 3.12 | 3.57 | 4.38 | 6.33 | 7.52 | 9.32 |
+### particles
+<!-- медиана времени, с -->
+| mode / OMP_SCHEDULE | threads=1 | threads=2 | threads=4 | threads=6 | threads=8 | threads=14 | threads=20 | threads=40 |
+|---|---|---|---|---|---|---|---|---|
+| full / dynamic,16 | 0.6041 | 0.2998 | 0.168 | 0.1494 | 0.1356 | 0.08319 | 0.07865 | 0.07458 |
+| full / guided | 0.5278 | 0.3674 | 0.1907 | 0.1166 | 0.1293 | 0.09067 | 0.08582 | 0.07905 |
+| full / static | 0.5346 | 0.2906 | 0.1793 | 0.1211 | 0.1375 | 0.1009 | 0.09143 | 0.08865 |
+| tri / dynamic,16 | 0.3352 | 0.2032 | 0.09644 | 0.07137 | 0.06787 | 0.05397 | 0.05465 | 0.05428 |
+| tri / guided | 0.3435 | 0.2523 | 0.1642 | 0.1237 | 0.1049 | 0.08606 | 0.07273 | 0.05744 |
+| tri / static | 0.3754 | 0.2484 | 0.1679 | 0.1164 | 0.09913 | 0.07923 | 0.08666 | 0.0684 |

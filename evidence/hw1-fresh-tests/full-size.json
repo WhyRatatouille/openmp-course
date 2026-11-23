@@ -1,0 +1,125 @@
+[
+  {
+    "threads": 40,
+    "schedule": "static",
+    "cmd": [
+      "./build/newton",
+      "7",
+      "4000",
+      "4000",
+      "check"
+    ],
+    "result": 0.0
+  },
+  {
+    "threads": 40,
+    "schedule": "dynamic,16",
+    "cmd": [
+      "./build/newton",
+      "7",
+      "4000",
+      "4000",
+      "check"
+    ],
+    "result": 0.0
+  },
+  {
+    "threads": 1,
+    "schedule": "dynamic,16",
+    "cmd": [
+      "./build/particles",
+      "7",
+      "check-full",
+      "24"
+    ],
+    "result": 1.876e-13
+  },
+  {
+    "threads": 1,
+    "schedule": "dynamic,16",
+    "cmd": [
+      "./build/particles",
+      "7",
+      "check-tri",
+      "24"
+    ],
+    "result": 0.0
+  },
+  {
+    "threads": 1,
+    "schedule": "dynamic,16",
+    "cmd": [
+      "./build/particles",
+      "7",
+      "check-external",
+      "24"
+    ],
+    "result": 1.969e-13
+  },
+  {
+    "threads": 14,
+    "schedule": "dynamic,16",
+    "cmd": [
+      "./build/particles",
+      "7",
+      "check-full",
+      "24"
+    ],
+    "result": 2.172e-13
+  },
+  {
+    "threads": 14,
+    "schedule": "dynamic,16",
+    "cmd": [
+      "./build/particles",
+      "7",
+      "check-tri",
+      "24"
+    ],
+    "result": 1.733e-13
+  },
+  {
+    "threads": 14,
+    "schedule": "dynamic,16",
+    "cmd": [
+      "./build/particles",
+      "7",
+      "check-external",
+      "24"
+    ],
+    "result": 2.013e-13
+  },
+  {
+    "threads": 40,
+    "schedule": "dynamic,16",
+    "cmd": [
+      "./build/particles",
+      "7",
+      "check-full",
+      "24"
+    ],
+    "result": 1.947e-13
+  },
+  {
+    "threads": 40,
+    "schedule": "dynamic,16",
+    "cmd": [
+      "./build/particles",
+      "7",
+      "check-tri",
+      "24"
+    ],
+    "result": 1.912e-13
+  },
+  {
+    "threads": 40,
+    "schedule": "dynamic,16",
+    "cmd": [
+      "./build/particles",
+      "7",
+      "check-external",
+      "24"
+    ],
+    "result": 1.914e-13
+  }
+]

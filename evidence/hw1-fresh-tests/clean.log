@@ -1,0 +1,12 @@
+make: Entering directory '/home/dimin/openmp/student-repo-preliminary/hw1'
+rm -rf build
+rm -f basins.bmp
+make: Leaving directory '/home/dimin/openmp/student-repo-preliminary/hw1'
+make: Entering directory '/home/dimin/openmp/student-repo-preliminary/hw1'
+rm -rf build
+rm -f basins.bmp
+make: Leaving directory '/home/dimin/openmp/student-repo-preliminary/hw1'
+make: Entering directory '/home/dimin/openmp/student-repo-preliminary/hw1'
+rm -rf build
+rm -f basins.bmp
+make: Leaving directory '/home/dimin/openmp/student-repo-preliminary/hw1'

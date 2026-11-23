@@ -1,0 +1,6 @@
+make: Entering directory '/home/dimin/openmp/student-repo-preliminary/hw1'
+gcc -O2 -std=c11 -Wall -Wextra -Werror -fopenmp src/newton.c -o build/newton  -lm
+gcc -O2 -std=c11 -Wall -Wextra -Werror -fopenmp src/particles.c src/review_adapter.c -o build/particles  -lm
+gcc -O2 -std=c11 -Wall -Wextra -Werror -fopenmp tools/row_profile.c -o build/row_profile  -lm
+gcc -O2 -std=c11 -Wall -Wextra -Werror -fopenmp tools/merge_probe.c -o build/merge_probe  -lm
+make: Leaving directory '/home/dimin/openmp/student-repo-preliminary/hw1'

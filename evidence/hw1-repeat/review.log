@@ -1,0 +1,51 @@
+python3 ../tools/bench.py --cmd "./build/particles 7 {mode}" --threads 40 --set mode=full,tri,external --env OMP_SCHEDULE="static;dynamic,16;guided" --repeat 5 --shuffle --out results/review.csv
+bench.py: 9 конфигураций x 5 повторов = 45 запусков
+[1/45] threads=40 mode=full OMP_SCHEDULE=guided rep=1: time=0.07374 s result=-6.600075398442458e+04
+[2/45] threads=40 mode=full OMP_SCHEDULE=guided rep=2: time=0.07291 s result=-6.600075398442383e+04
+[3/45] threads=40 mode=full OMP_SCHEDULE=guided rep=3: time=0.07356 s result=-6.600075398442445e+04
+[4/45] threads=40 mode=full OMP_SCHEDULE=guided rep=4: time=0.07515 s result=-6.600075398442449e+04
+[5/45] threads=40 mode=full OMP_SCHEDULE=guided rep=5: time=0.07367 s result=-6.600075398442469e+04
+[6/45] threads=40 mode=external OMP_SCHEDULE=dynamic,16 rep=1: time=0.1011 s result=-6.600075398442571e+04
+[7/45] threads=40 mode=external OMP_SCHEDULE=dynamic,16 rep=2: time=0.099 s result=-6.600075398442571e+04
+[8/45] threads=40 mode=external OMP_SCHEDULE=dynamic,16 rep=3: time=0.1023 s result=-6.600075398442571e+04
+[9/45] threads=40 mode=external OMP_SCHEDULE=dynamic,16 rep=4: time=0.1032 s result=-6.600075398442571e+04
+[10/45] threads=40 mode=external OMP_SCHEDULE=dynamic,16 rep=5: time=0.1007 s result=-6.600075398442571e+04
+[11/45] threads=40 mode=tri OMP_SCHEDULE=dynamic,16 rep=1: time=0.05079 s result=-6.600075398442500e+04
+[12/45] threads=40 mode=tri OMP_SCHEDULE=dynamic,16 rep=2: time=0.04894 s result=-6.600075398442554e+04
+[13/45] threads=40 mode=tri OMP_SCHEDULE=dynamic,16 rep=3: time=0.04964 s result=-6.600075398442555e+04
+[14/45] threads=40 mode=tri OMP_SCHEDULE=dynamic,16 rep=4: time=0.04944 s result=-6.600075398442504e+04
+[15/45] threads=40 mode=tri OMP_SCHEDULE=dynamic,16 rep=5: time=0.05035 s result=-6.600075398442510e+04
+[16/45] threads=40 mode=full OMP_SCHEDULE=static rep=1: time=0.07981 s result=-6.600075398442594e+04
+[17/45] threads=40 mode=full OMP_SCHEDULE=static rep=2: time=0.08117 s result=-6.600075398442594e+04
+[18/45] threads=40 mode=full OMP_SCHEDULE=static rep=3: time=0.0815 s result=-6.600075398442596e+04
+[19/45] threads=40 mode=full OMP_SCHEDULE=static rep=4: time=0.08448 s result=-6.600075398442596e+04
+[20/45] threads=40 mode=full OMP_SCHEDULE=static rep=5: time=0.08486 s result=-6.600075398442596e+04
+[21/45] threads=40 mode=tri OMP_SCHEDULE=guided rep=1: time=0.06162 s result=-6.600075398442558e+04
+[22/45] threads=40 mode=tri OMP_SCHEDULE=guided rep=2: time=0.05642 s result=-6.600075398442587e+04
+[23/45] threads=40 mode=tri OMP_SCHEDULE=guided rep=3: time=0.0572 s result=-6.600075398442576e+04
+[24/45] threads=40 mode=tri OMP_SCHEDULE=guided rep=4: time=0.05259 s result=-6.600075398442551e+04
+[25/45] threads=40 mode=tri OMP_SCHEDULE=guided rep=5: time=0.05362 s result=-6.600075398442596e+04
+[26/45] threads=40 mode=external OMP_SCHEDULE=static rep=1: time=0.09968 s result=-6.600075398442570e+04
+[27/45] threads=40 mode=external OMP_SCHEDULE=static rep=2: time=0.1021 s result=-6.600075398442573e+04
+[28/45] threads=40 mode=external OMP_SCHEDULE=static rep=3: time=0.1021 s result=-6.600075398442571e+04
+[29/45] threads=40 mode=external OMP_SCHEDULE=static rep=4: time=0.102 s result=-6.600075398442571e+04
+[30/45] threads=40 mode=external OMP_SCHEDULE=static rep=5: time=0.1026 s result=-6.600075398442571e+04
+[31/45] threads=40 mode=tri OMP_SCHEDULE=static rep=1: time=0.05362 s result=-6.600075398442526e+04
+[32/45] threads=40 mode=tri OMP_SCHEDULE=static rep=2: time=0.05253 s result=-6.600075398442526e+04
+[33/45] threads=40 mode=tri OMP_SCHEDULE=static rep=3: time=0.05334 s result=-6.600075398442526e+04
+[34/45] threads=40 mode=tri OMP_SCHEDULE=static rep=4: time=0.05964 s result=-6.600075398442526e+04
+[35/45] threads=40 mode=tri OMP_SCHEDULE=static rep=5: time=0.062 s result=-6.600075398442528e+04
+[36/45] threads=40 mode=full OMP_SCHEDULE=dynamic,16 rep=1: time=0.07675 s result=-6.600075398442529e+04
+[37/45] threads=40 mode=full OMP_SCHEDULE=dynamic,16 rep=2: time=0.07899 s result=-6.600075398442497e+04
+[38/45] threads=40 mode=full OMP_SCHEDULE=dynamic,16 rep=3: time=0.0776 s result=-6.600075398442463e+04
+[39/45] threads=40 mode=full OMP_SCHEDULE=dynamic,16 rep=4: time=0.07757 s result=-6.600075398442481e+04
+[40/45] threads=40 mode=full OMP_SCHEDULE=dynamic,16 rep=5: time=0.07769 s result=-6.600075398442386e+04
+[41/45] threads=40 mode=external OMP_SCHEDULE=guided rep=1: time=0.1079 s result=-6.600075398442570e+04
+[42/45] threads=40 mode=external OMP_SCHEDULE=guided rep=2: time=0.1066 s result=-6.600075398442573e+04
+[43/45] threads=40 mode=external OMP_SCHEDULE=guided rep=3: time=0.1078 s result=-6.600075398442571e+04
+[44/45] threads=40 mode=external OMP_SCHEDULE=guided rep=4: time=0.1066 s result=-6.600075398442571e+04
+[45/45] threads=40 mode=external OMP_SCHEDULE=guided rep=5: time=0.1064 s result=-6.600075398442573e+04
+bench.py: ВНИМАНИЕ: при параметрах {'mode': 'full'} программа выдала разные RESULT: -6.600075398442383e+04, -6.600075398442386e+04, -6.600075398442445e+04, -6.600075398442449e+04, -6.600075398442458e+04. Это гонка или неассоциативность сложения? Разберитесь.
+bench.py: ВНИМАНИЕ: при параметрах {'mode': 'external'} программа выдала разные RESULT: -6.600075398442570e+04, -6.600075398442571e+04, -6.600075398442573e+04. Это гонка или неассоциативность сложения? Разберитесь.
+bench.py: ВНИМАНИЕ: при параметрах {'mode': 'tri'} программа выдала разные RESULT: -6.600075398442500e+04, -6.600075398442504e+04, -6.600075398442510e+04, -6.600075398442526e+04, -6.600075398442528e+04. Это гонка или неассоциативность сложения? Разберитесь.
+bench.py: записано в results/review.csv (+ review.meta.json)

@@ -1,0 +1,44 @@
+THREADS=40 SCHEDULE=static CMD=['./build/newton', '7', '4000', '4000', 'check']
+check: несовпадений 0
+RESULT 0
+
+THREADS=40 SCHEDULE=dynamic,16 CMD=['./build/newton', '7', '4000', '4000', 'check']
+check: несовпадений 0
+RESULT 0
+
+THREADS=1 SCHEDULE=dynamic,16 CMD=['./build/particles', '7', 'check-full', '24']
+check full: отн. расхождение E 1.88e-13, F 0.00e+00
+RESULT 1.876e-13
+
+THREADS=1 SCHEDULE=dynamic,16 CMD=['./build/particles', '7', 'check-tri', '24']
+check tri: отн. расхождение E 0.00e+00, F 0.00e+00
+RESULT 0.000e+00
+
+THREADS=1 SCHEDULE=dynamic,16 CMD=['./build/particles', '7', 'check-external', '24']
+check external: отн. расхождение E 1.97e-13, F 2.27e-14
+RESULT 1.969e-13
+
+THREADS=14 SCHEDULE=dynamic,16 CMD=['./build/particles', '7', 'check-full', '24']
+check full: отн. расхождение E 2.17e-13, F 0.00e+00
+RESULT 2.172e-13
+
+THREADS=14 SCHEDULE=dynamic,16 CMD=['./build/particles', '7', 'check-tri', '24']
+check tri: отн. расхождение E 1.73e-13, F 1.81e-14
+RESULT 1.733e-13
+
+THREADS=14 SCHEDULE=dynamic,16 CMD=['./build/particles', '7', 'check-external', '24']
+check external: отн. расхождение E 2.01e-13, F 2.11e-14
+RESULT 2.013e-13
+
+THREADS=40 SCHEDULE=dynamic,16 CMD=['./build/particles', '7', 'check-full', '24']
+check full: отн. расхождение E 1.95e-13, F 0.00e+00
+RESULT 1.947e-13
+
+THREADS=40 SCHEDULE=dynamic,16 CMD=['./build/particles', '7', 'check-tri', '24']
+check tri: отн. расхождение E 1.91e-13, F 1.89e-14
+RESULT 1.912e-13
+
+THREADS=40 SCHEDULE=dynamic,16 CMD=['./build/particles', '7', 'check-external', '24']
+check external: отн. расхождение E 1.91e-13, F 2.19e-14
+RESULT 1.914e-13
+

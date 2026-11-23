@@ -1,0 +1,48 @@
+{
+  "created": "2026-11-24T01:47:36",
+  "hostname": "LAPTOP-N96PR75M",
+  "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "processor": "x86_64",
+  "cpu_count_logical": 20,
+  "python": "3.12.3",
+  "cmd": "./build/particles 7 {mode}",
+  "threads": [
+    40
+  ],
+  "set": {
+    "mode": [
+      "full",
+      "tri",
+      "external"
+    ]
+  },
+  "env_sweep": {
+    "OMP_SCHEDULE": [
+      "static",
+      "dynamic,16",
+      "guided"
+    ]
+  },
+  "repeat": 5,
+  "warmup": 1,
+  "omp_env": {
+    "OMP_PROC_BIND": "FALSE",
+    "OMP_DYNAMIC": "FALSE"
+  },
+  "argv": [
+    "../tools/bench.py",
+    "--cmd",
+    "./build/particles 7 {mode}",
+    "--threads",
+    "40",
+    "--set",
+    "mode=full,tri,external",
+    "--env",
+    "OMP_SCHEDULE=static;dynamic,16;guided",
+    "--repeat",
+    "5",
+    "--shuffle",
+    "--out",
+    "results/review.csv"
+  ]
+}

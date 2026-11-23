@@ -1,0 +1,12 @@
+make: Entering directory '/home/dimin/openmp/student-repo-preliminary/hw1'
+clang -g -O1 -std=c11 -fsanitize=thread -fopenmp src/newton.c -o build/newton_tsan  -lm
+clang -g -O1 -std=c11 -fsanitize=thread -fopenmp src/particles.c src/review_adapter.c -o build/particles_tsan  -lm
+TSan: OMP_NUM_THREADS=2 ./build/particles_tsan 7 check-external 6
+TSan: OMP_NUM_THREADS=4 ./build/particles_tsan 7 check-external 6
+TSan: OMP_NUM_THREADS=2 ./build/newton_tsan 7 120 120 check
+TSan: OMP_NUM_THREADS=4 ./build/newton_tsan 7 120 120 check
+TSan: OMP_NUM_THREADS=2 ./build/particles_tsan 7 check-full 7
+TSan: OMP_NUM_THREADS=4 ./build/particles_tsan 7 check-full 7
+TSan: OMP_NUM_THREADS=2 ./build/particles_tsan 7 check-tri 7
+TSan: OMP_NUM_THREADS=4 ./build/particles_tsan 7 check-tri 7
+make: Leaving directory '/home/dimin/openmp/student-repo-preliminary/hw1'

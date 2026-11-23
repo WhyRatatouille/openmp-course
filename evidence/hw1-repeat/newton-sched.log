@@ -1,0 +1,40 @@
+# Эксперимент 1: расписания на максимальном числе потоков
+python3 ../tools/bench.py --cmd "./build/newton 7 {nx} {nx} par" --threads 40 \
+    --set nx=4000 --env OMP_SCHEDULE="static;static,1;static,16;dynamic,1;dynamic,16;dynamic,256;guided" --repeat 5 --shuffle --out results/newton_sched.csv
+bench.py: 7 конфигураций x 5 повторов = 35 запусков
+[1/35] threads=40 nx=4000 OMP_SCHEDULE=static rep=1: time=0.1932 s result=164743999
+[2/35] threads=40 nx=4000 OMP_SCHEDULE=static rep=2: time=0.1999 s result=164743999
+[3/35] threads=40 nx=4000 OMP_SCHEDULE=static rep=3: time=0.2113 s result=164743999
+[4/35] threads=40 nx=4000 OMP_SCHEDULE=static rep=4: time=0.21 s result=164743999
+[5/35] threads=40 nx=4000 OMP_SCHEDULE=static rep=5: time=0.2091 s result=164743999
+[6/35] threads=40 nx=4000 OMP_SCHEDULE=guided rep=1: time=0.2084 s result=164743999
+[7/35] threads=40 nx=4000 OMP_SCHEDULE=guided rep=2: time=0.2017 s result=164743999
+[8/35] threads=40 nx=4000 OMP_SCHEDULE=guided rep=3: time=0.2018 s result=164743999
+[9/35] threads=40 nx=4000 OMP_SCHEDULE=guided rep=4: time=0.1922 s result=164743999
+[10/35] threads=40 nx=4000 OMP_SCHEDULE=guided rep=5: time=0.2381 s result=164743999
+[11/35] threads=40 nx=4000 OMP_SCHEDULE=dynamic,256 rep=1: time=0.2577 s result=164743999
+[12/35] threads=40 nx=4000 OMP_SCHEDULE=dynamic,256 rep=2: time=0.2664 s result=164743999
+[13/35] threads=40 nx=4000 OMP_SCHEDULE=dynamic,256 rep=3: time=0.2606 s result=164743999
+[14/35] threads=40 nx=4000 OMP_SCHEDULE=dynamic,256 rep=4: time=0.2546 s result=164743999
+[15/35] threads=40 nx=4000 OMP_SCHEDULE=dynamic,256 rep=5: time=0.2636 s result=164743999
+[16/35] threads=40 nx=4000 OMP_SCHEDULE=dynamic,1 rep=1: time=0.1941 s result=164743999
+[17/35] threads=40 nx=4000 OMP_SCHEDULE=dynamic,1 rep=2: time=0.1957 s result=164743999
+[18/35] threads=40 nx=4000 OMP_SCHEDULE=dynamic,1 rep=3: time=0.1973 s result=164743999
+[19/35] threads=40 nx=4000 OMP_SCHEDULE=dynamic,1 rep=4: time=0.1954 s result=164743999
+[20/35] threads=40 nx=4000 OMP_SCHEDULE=dynamic,1 rep=5: time=0.1832 s result=164743999
+[21/35] threads=40 nx=4000 OMP_SCHEDULE=static,16 rep=1: time=0.218 s result=164743999
+[22/35] threads=40 nx=4000 OMP_SCHEDULE=static,16 rep=2: time=0.2221 s result=164743999
+[23/35] threads=40 nx=4000 OMP_SCHEDULE=static,16 rep=3: time=0.2205 s result=164743999
+[24/35] threads=40 nx=4000 OMP_SCHEDULE=static,16 rep=4: time=0.2159 s result=164743999
+[25/35] threads=40 nx=4000 OMP_SCHEDULE=static,16 rep=5: time=0.2186 s result=164743999
+[26/35] threads=40 nx=4000 OMP_SCHEDULE=dynamic,16 rep=1: time=0.195 s result=164743999
+[27/35] threads=40 nx=4000 OMP_SCHEDULE=dynamic,16 rep=2: time=0.1931 s result=164743999
+[28/35] threads=40 nx=4000 OMP_SCHEDULE=dynamic,16 rep=3: time=0.1952 s result=164743999
+[29/35] threads=40 nx=4000 OMP_SCHEDULE=dynamic,16 rep=4: time=0.1931 s result=164743999
+[30/35] threads=40 nx=4000 OMP_SCHEDULE=dynamic,16 rep=5: time=0.2007 s result=164743999
+[31/35] threads=40 nx=4000 OMP_SCHEDULE=static,1 rep=1: time=0.2138 s result=164743999
+[32/35] threads=40 nx=4000 OMP_SCHEDULE=static,1 rep=2: time=0.2294 s result=164743999
+[33/35] threads=40 nx=4000 OMP_SCHEDULE=static,1 rep=3: time=0.2166 s result=164743999
+[34/35] threads=40 nx=4000 OMP_SCHEDULE=static,1 rep=4: time=0.2304 s result=164743999
+[35/35] threads=40 nx=4000 OMP_SCHEDULE=static,1 rep=5: time=0.223 s result=164743999
+bench.py: записано в results/newton_sched.csv (+ newton_sched.meta.json)

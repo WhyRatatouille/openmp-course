@@ -1,0 +1,57 @@
+make: Entering directory '/home/dimin/openmp/student-repo-preliminary/hw1'
+clang -O2 -std=c11 -Wall -Wextra -Werror -fopenmp src/newton.c -o build/newton  -lm
+clang -O2 -std=c11 -Wall -Wextra -Werror -fopenmp src/particles.c src/review_adapter.c -o build/particles  -lm
+OK   ./build/particles 7 check-external 8, потоков 1: RESULT=1.171e-14
+OK   ./build/particles 7 check-external 8, потоков 2: RESULT=9.544e-15
+OK   ./build/particles 7 check-external 8, потоков 4: RESULT=1.128e-14
+== OMP_SCHEDULE=static
+OK   ./build/newton 7 300 300 check, потоков 1: RESULT=0
+OK   ./build/newton 7 300 300 check, потоков 2: RESULT=0
+OK   ./build/newton 7 300 300 check, потоков 4: RESULT=0
+OK   ./build/particles 7 check-full 12, потоков 1: RESULT=3.566e-16
+OK   ./build/particles 7 check-full 12, потоков 2: RESULT=7.726e-15
+OK   ./build/particles 7 check-full 12, потоков 4: RESULT=1.070e-15
+OK   ./build/particles 7 check-tri 12, потоков 1: RESULT=0.000e+00
+OK   ./build/particles 7 check-tri 12, потоков 2: RESULT=2.341e-14
+OK   ./build/particles 7 check-tri 12, потоков 4: RESULT=8.557e-15
+== OMP_SCHEDULE=static,3
+OK   ./build/newton 7 300 300 check, потоков 1: RESULT=0
+OK   ./build/newton 7 300 300 check, потоков 2: RESULT=0
+OK   ./build/newton 7 300 300 check, потоков 4: RESULT=0
+OK   ./build/particles 7 check-full 12, потоков 1: RESULT=3.566e-16
+OK   ./build/particles 7 check-full 12, потоков 2: RESULT=9.508e-15
+OK   ./build/particles 7 check-full 12, потоков 4: RESULT=1.034e-14
+OK   ./build/particles 7 check-tri 12, потоков 1: RESULT=0.000e+00
+OK   ./build/particles 7 check-tri 12, потоков 2: RESULT=2.864e-14
+OK   ./build/particles 7 check-tri 12, потоков 4: RESULT=8.795e-15
+== OMP_SCHEDULE=dynamic,1
+OK   ./build/newton 7 300 300 check, потоков 1: RESULT=0
+OK   ./build/newton 7 300 300 check, потоков 2: RESULT=0
+OK   ./build/newton 7 300 300 check, потоков 4: RESULT=0
+OK   ./build/particles 7 check-full 12, потоков 1: RESULT=3.566e-16
+OK   ./build/particles 7 check-full 12, потоков 2: RESULT=1.509e-14
+OK   ./build/particles 7 check-full 12, потоков 4: RESULT=1.153e-14
+OK   ./build/particles 7 check-tri 12, потоков 1: RESULT=0.000e+00
+OK   ./build/particles 7 check-tri 12, потоков 2: RESULT=2.769e-14
+OK   ./build/particles 7 check-tri 12, потоков 4: RESULT=8.082e-15
+== OMP_SCHEDULE=dynamic,7
+OK   ./build/newton 7 300 300 check, потоков 1: RESULT=0
+OK   ./build/newton 7 300 300 check, потоков 2: RESULT=0
+OK   ./build/newton 7 300 300 check, потоков 4: RESULT=0
+OK   ./build/particles 7 check-full 12, потоков 1: RESULT=3.566e-16
+OK   ./build/particles 7 check-full 12, потоков 2: RESULT=1.248e-14
+OK   ./build/particles 7 check-full 12, потоков 4: RESULT=4.516e-15
+OK   ./build/particles 7 check-tri 12, потоков 1: RESULT=0.000e+00
+OK   ./build/particles 7 check-tri 12, потоков 2: RESULT=2.341e-14
+OK   ./build/particles 7 check-tri 12, потоков 4: RESULT=9.627e-15
+== OMP_SCHEDULE=guided
+OK   ./build/newton 7 300 300 check, потоков 1: RESULT=0
+OK   ./build/newton 7 300 300 check, потоков 2: RESULT=0
+OK   ./build/newton 7 300 300 check, потоков 4: RESULT=0
+OK   ./build/particles 7 check-full 12, потоков 1: RESULT=3.566e-16
+OK   ./build/particles 7 check-full 12, потоков 2: RESULT=4.279e-15
+OK   ./build/particles 7 check-full 12, потоков 4: RESULT=6.180e-15
+OK   ./build/particles 7 check-tri 12, потоков 1: RESULT=0.000e+00
+OK   ./build/particles 7 check-tri 12, потоков 2: RESULT=1.973e-14
+OK   ./build/particles 7 check-tri 12, потоков 4: RESULT=8.676e-15
+make: Leaving directory '/home/dimin/openmp/student-repo-preliminary/hw1'

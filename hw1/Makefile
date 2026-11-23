@@ -8,9 +8,9 @@ include $(COMMON_MK)
 # Ваш вариант (номер в журнале):
 V      ?= 7
 # Сетка newton для замеров:
-NX     ?= 2000
-# Начальное значение по прогнозу; после эксперимента 1 укажите фактическое лучшее:
-BEST   ?= dynamic,4
+NX     ?= 4000
+# Выбрано по экспериментам расписаний и порций:
+BEST   ?= dynamic,16
 # По умолчанию максимум исследуемого ряда, включая переподписку.
 TMAX   ?= $(lastword $(subst $(comma), ,$(THREADS)))
 SCHEDS ?= static;static,1;static,16;dynamic,1;dynamic,16;dynamic,256;guided
@@ -107,3 +107,13 @@ review-bench: all
 
 # Performance experiments must not run simultaneously with make -j.
 .NOTPARALLEL: bench
+
+analysis-tools: build/row_profile$(EXE) build/merge_probe$(EXE)
+
+build/row_profile$(EXE): tools/row_profile.c src/newton.c src/thread_stats.h | build
+	$(CC) $(CFLAGS) $(OMPFLAGS) tools/row_profile.c -o $@ $(OMPLIBS) $(LDLIBS)
+
+build/merge_probe$(EXE): tools/merge_probe.c | build
+	$(CC) $(CFLAGS) $(OMPFLAGS) tools/merge_probe.c -o $@ $(OMPLIBS) $(LDLIBS)
+
+.PHONY: analysis-tools

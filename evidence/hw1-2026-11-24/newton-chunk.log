@@ -1,0 +1,36 @@
+# Эксперимент 2: размер порции для dynamic
+python3 ../tools/bench.py --cmd "./build/newton 7 {nx} {nx} par" --threads 40 \
+    --set nx=4000 --env OMP_SCHEDULE="dynamic,1;dynamic,4;dynamic,16;dynamic,64;dynamic,256;dynamic,1024" \
+    --repeat 5 --shuffle --out results/newton_chunk.csv
+bench.py: 6 конфигураций x 5 повторов = 30 запусков
+[1/30] threads=40 nx=4000 OMP_SCHEDULE=dynamic,1 rep=1: time=0.1997 s result=164743999
+[2/30] threads=40 nx=4000 OMP_SCHEDULE=dynamic,1 rep=2: time=0.1937 s result=164743999
+[3/30] threads=40 nx=4000 OMP_SCHEDULE=dynamic,1 rep=3: time=0.1928 s result=164743999
+[4/30] threads=40 nx=4000 OMP_SCHEDULE=dynamic,1 rep=4: time=0.1922 s result=164743999
+[5/30] threads=40 nx=4000 OMP_SCHEDULE=dynamic,1 rep=5: time=0.1934 s result=164743999
+[6/30] threads=40 nx=4000 OMP_SCHEDULE=dynamic,256 rep=1: time=0.2996 s result=164743999
+[7/30] threads=40 nx=4000 OMP_SCHEDULE=dynamic,256 rep=2: time=0.3084 s result=164743999
+[8/30] threads=40 nx=4000 OMP_SCHEDULE=dynamic,256 rep=3: time=0.2834 s result=164743999
+[9/30] threads=40 nx=4000 OMP_SCHEDULE=dynamic,256 rep=4: time=0.2944 s result=164743999
+[10/30] threads=40 nx=4000 OMP_SCHEDULE=dynamic,256 rep=5: time=0.3089 s result=164743999
+[11/30] threads=40 nx=4000 OMP_SCHEDULE=dynamic,64 rep=1: time=0.2323 s result=164743999
+[12/30] threads=40 nx=4000 OMP_SCHEDULE=dynamic,64 rep=2: time=0.2352 s result=164743999
+[13/30] threads=40 nx=4000 OMP_SCHEDULE=dynamic,64 rep=3: time=0.2177 s result=164743999
+[14/30] threads=40 nx=4000 OMP_SCHEDULE=dynamic,64 rep=4: time=0.2231 s result=164743999
+[15/30] threads=40 nx=4000 OMP_SCHEDULE=dynamic,64 rep=5: time=0.2224 s result=164743999
+[16/30] threads=40 nx=4000 OMP_SCHEDULE=dynamic,16 rep=1: time=0.2173 s result=164743999
+[17/30] threads=40 nx=4000 OMP_SCHEDULE=dynamic,16 rep=2: time=0.214 s result=164743999
+[18/30] threads=40 nx=4000 OMP_SCHEDULE=dynamic,16 rep=3: time=0.213 s result=164743999
+[19/30] threads=40 nx=4000 OMP_SCHEDULE=dynamic,16 rep=4: time=0.2139 s result=164743999
+[20/30] threads=40 nx=4000 OMP_SCHEDULE=dynamic,16 rep=5: time=0.2071 s result=164743999
+[21/30] threads=40 nx=4000 OMP_SCHEDULE=dynamic,4 rep=1: time=0.2131 s result=164743999
+[22/30] threads=40 nx=4000 OMP_SCHEDULE=dynamic,4 rep=2: time=0.2221 s result=164743999
+[23/30] threads=40 nx=4000 OMP_SCHEDULE=dynamic,4 rep=3: time=0.2114 s result=164743999
+[24/30] threads=40 nx=4000 OMP_SCHEDULE=dynamic,4 rep=4: time=0.2153 s result=164743999
+[25/30] threads=40 nx=4000 OMP_SCHEDULE=dynamic,4 rep=5: time=0.2099 s result=164743999
+[26/30] threads=40 nx=4000 OMP_SCHEDULE=dynamic,1024 rep=1: time=0.8 s result=164743999
+[27/30] threads=40 nx=4000 OMP_SCHEDULE=dynamic,1024 rep=2: time=0.7858 s result=164743999
+[28/30] threads=40 nx=4000 OMP_SCHEDULE=dynamic,1024 rep=3: time=0.8471 s result=164743999
+[29/30] threads=40 nx=4000 OMP_SCHEDULE=dynamic,1024 rep=4: time=0.8797 s result=164743999
+[30/30] threads=40 nx=4000 OMP_SCHEDULE=dynamic,1024 rep=5: time=0.8292 s result=164743999
+bench.py: записано в results/newton_chunk.csv (+ newton_chunk.meta.json)
