@@ -1,0 +1,44 @@
+python3 ../tools/bench.py --cmd "./build/pi {n}" --threads 1,2,4,6,8,14,20,40 \
+    --set n=3200000000 --repeat 5 --shuffle --out results/pi.csv
+bench.py: 8 конфигураций x 5 повторов = 40 запусков
+[1/40] threads=20 n=3200000000 rep=1: time=0.4146 s result=3.141592653590
+[2/40] threads=20 n=3200000000 rep=2: time=0.4135 s result=3.141592653590
+[3/40] threads=20 n=3200000000 rep=3: time=0.4353 s result=3.141592653590
+[4/40] threads=20 n=3200000000 rep=4: time=0.4293 s result=3.141592653590
+[5/40] threads=20 n=3200000000 rep=5: time=0.4287 s result=3.141592653590
+[6/40] threads=4 n=3200000000 rep=1: time=0.9446 s result=3.141592653590
+[7/40] threads=4 n=3200000000 rep=2: time=0.8843 s result=3.141592653590
+[8/40] threads=4 n=3200000000 rep=3: time=0.8792 s result=3.141592653590
+[9/40] threads=4 n=3200000000 rep=4: time=0.8626 s result=3.141592653590
+[10/40] threads=4 n=3200000000 rep=5: time=0.9392 s result=3.141592653590
+[11/40] threads=40 n=3200000000 rep=1: time=0.4418 s result=3.141592653590
+[12/40] threads=40 n=3200000000 rep=2: time=0.4257 s result=3.141592653590
+[13/40] threads=40 n=3200000000 rep=3: time=0.431 s result=3.141592653590
+[14/40] threads=40 n=3200000000 rep=4: time=0.4577 s result=3.141592653590
+[15/40] threads=40 n=3200000000 rep=5: time=0.4488 s result=3.141592653590
+[16/40] threads=6 n=3200000000 rep=1: time=0.7811 s result=3.141592653590
+[17/40] threads=6 n=3200000000 rep=2: time=0.6946 s result=3.141592653590
+[18/40] threads=6 n=3200000000 rep=3: time=0.6776 s result=3.141592653590
+[19/40] threads=6 n=3200000000 rep=4: time=0.7701 s result=3.141592653590
+[20/40] threads=6 n=3200000000 rep=5: time=0.7213 s result=3.141592653590
+[21/40] threads=1 n=3200000000 rep=1: time=3.159 s result=3.141592653590
+[22/40] threads=1 n=3200000000 rep=2: time=3.13 s result=3.141592653590
+[23/40] threads=1 n=3200000000 rep=3: time=3.051 s result=3.141592653590
+[24/40] threads=1 n=3200000000 rep=4: time=3.052 s result=3.141592653590
+[25/40] threads=1 n=3200000000 rep=5: time=2.994 s result=3.141592653590
+[26/40] threads=8 n=3200000000 rep=1: time=0.6359 s result=3.141592653590
+[27/40] threads=8 n=3200000000 rep=2: time=0.6367 s result=3.141592653590
+[28/40] threads=8 n=3200000000 rep=3: time=0.7011 s result=3.141592653590
+[29/40] threads=8 n=3200000000 rep=4: time=0.6801 s result=3.141592653590
+[30/40] threads=8 n=3200000000 rep=5: time=0.7137 s result=3.141592653590
+[31/40] threads=14 n=3200000000 rep=1: time=0.5724 s result=3.141592653590
+[32/40] threads=14 n=3200000000 rep=2: time=0.5983 s result=3.141592653590
+[33/40] threads=14 n=3200000000 rep=3: time=0.5698 s result=3.141592653590
+[34/40] threads=14 n=3200000000 rep=4: time=0.5192 s result=3.141592653590
+[35/40] threads=14 n=3200000000 rep=5: time=0.521 s result=3.141592653590
+[36/40] threads=2 n=3200000000 rep=1: time=1.783 s result=3.141592653590
+[37/40] threads=2 n=3200000000 rep=2: time=1.767 s result=3.141592653590
+[38/40] threads=2 n=3200000000 rep=3: time=1.796 s result=3.141592653590
+[39/40] threads=2 n=3200000000 rep=4: time=1.684 s result=3.141592653590
+[40/40] threads=2 n=3200000000 rep=5: time=1.657 s result=3.141592653590
+bench.py: записано в results/pi.csv (+ pi.meta.json)

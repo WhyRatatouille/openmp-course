@@ -1,0 +1,4 @@
+Original report sections 1-3 preserved exactly (except removal of unfilled marker).
+Original C source files match HEAD.
+Both CSV files contain 40 successful rows; five repeats per thread count.
+All 80 RESULT values satisfy absolute error < 1e-9.

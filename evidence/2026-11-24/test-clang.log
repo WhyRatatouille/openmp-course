@@ -1,0 +1,7 @@
+make: Entering directory '/home/dimin/openmp/student-repo-preliminary/hw0'
+clang -O2 -std=c11 -Wall -Wextra -Werror -fopenmp src/hello.c -o build/hello  -lm
+clang -O2 -std=c11 -Wall -Wextra -Werror -fopenmp src/pi.c -o build/pi  -lm
+OK   ./build/pi 1000000, потоков 1: RESULT=3.141592653590
+OK   ./build/pi 1000000, потоков 2: RESULT=3.141592653590
+OK   ./build/pi 1000000, потоков 4: RESULT=3.141592653590
+make: Leaving directory '/home/dimin/openmp/student-repo-preliminary/hw0'

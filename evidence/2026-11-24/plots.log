@@ -1,0 +1,6 @@
+python3 ../tools/plot.py results/pi.csv --kind time      -o plots/pi_time.png
+plot.py: сохранено plots/pi_time.png
+python3 ../tools/plot.py results/pi.csv --kind speedup   -o plots/pi_speedup.png
+plot.py: сохранено plots/pi_speedup.png
+python3 ../tools/plot.py results/pi.csv --kind efficiency -o plots/pi_eff.png
+plot.py: сохранено plots/pi_eff.png

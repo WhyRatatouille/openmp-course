@@ -1,0 +1,10 @@
+make: Entering directory '/home/dimin/openmp/student-repo-preliminary/hw0'
+ОС:          Linux
+CC:          gcc  (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0)
+CFLAGS:      -O2 -std=c11 -Wall -Wextra 
+OMPFLAGS:    -fopenmp
+OMPLIBS:     
+TSAN_CC:     clang -g -O1 -std=c11 -fsanitize=thread -fopenmp 
+ARCHER_LIB:  /usr/lib/llvm-18/lib/clang/18/../../libarcher.so
+EXE suffix:  ''
+make: Leaving directory '/home/dimin/openmp/student-repo-preliminary/hw0'

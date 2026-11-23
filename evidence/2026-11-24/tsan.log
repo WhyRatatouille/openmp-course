@@ -1,0 +1,8 @@
+make: Entering directory '/home/dimin/openmp/student-repo-preliminary/hw0'
+clang -g -O1 -std=c11 -fsanitize=thread -fopenmp src/pi.c -o build/pi_tsan  -lm
+clang -g -O1 -std=c11 -fsanitize=thread -fopenmp src/hello.c -o build/hello_tsan  -lm
+TSan: OMP_NUM_THREADS=2 ./build/hello_tsan
+TSan: OMP_NUM_THREADS=4 ./build/hello_tsan
+TSan: OMP_NUM_THREADS=2 ./build/pi_tsan 200000
+TSan: OMP_NUM_THREADS=4 ./build/pi_tsan 200000
+make: Leaving directory '/home/dimin/openmp/student-repo-preliminary/hw0'
