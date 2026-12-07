@@ -1,0 +1,5 @@
+Host checks at the start of this run:
+BatteryStatus=2
+EstimatedChargeRemaining=79
+PowerGetEffectiveOverlayScheme status=0
+Overlay=ded574b5-45a0-4f42-8737-46345c09c238

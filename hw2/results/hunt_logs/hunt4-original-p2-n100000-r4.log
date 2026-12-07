@@ -1,0 +1,53 @@
+среднее после центрирования: 2.501e+00
+RESULT 2.5006896715
+TIME 4.742947
+==================
+WARNING: ThreadSanitizer: data race (pid=1400)
+  Read of size 8 at 0x7ffff6beca80 by main thread:
+    #0 main.omp_outlined_debug__ /home/dimin/openmp/hw2-experiment-lT9NMu6j/hw2/src/hunt4.c:28:47 (hunt4_tsan+0xdeecd) (BuildId: 284332f3b93fdacce593f9ea243836ce3d29cc68)
+    #1 main.omp_outlined /home/dimin/openmp/hw2-experiment-lT9NMu6j/hw2/src/hunt4.c:23:5 (hunt4_tsan+0xdeecd)
+    #2 __kmp_invoke_microtask <null> (libomp.so.5+0xe1122) (BuildId: e3b8758546c7ebf80540d24c1db9c78c57e4b817)
+    #3 main /home/dimin/openmp/hw2-experiment-lT9NMu6j/hw2/src/hunt4.c:23:5 (hunt4_tsan+0xded93) (BuildId: 284332f3b93fdacce593f9ea243836ce3d29cc68)
+
+  Previous write of size 8 at 0x7ffff6beca80 by thread T1:
+    #0 main.omp_outlined_debug__ /home/dimin/openmp/hw2-experiment-lT9NMu6j/hw2/src/hunt4.c:33:18 (hunt4_tsan+0xdf01e) (BuildId: 284332f3b93fdacce593f9ea243836ce3d29cc68)
+    #1 main.omp_outlined /home/dimin/openmp/hw2-experiment-lT9NMu6j/hw2/src/hunt4.c:23:5 (hunt4_tsan+0xdf01e)
+    #2 __kmp_invoke_microtask <null> (libomp.so.5+0xe1122) (BuildId: e3b8758546c7ebf80540d24c1db9c78c57e4b817)
+    #3 main /home/dimin/openmp/hw2-experiment-lT9NMu6j/hw2/src/hunt4.c:23:5 (hunt4_tsan+0xded93) (BuildId: 284332f3b93fdacce593f9ea243836ce3d29cc68)
+
+  Location is heap block of size 800000 at 0x7ffff6b8b000 allocated by main thread:
+    #0 malloc <null> (hunt4_tsan+0x5ecc0) (BuildId: 284332f3b93fdacce593f9ea243836ce3d29cc68)
+    #1 main /home/dimin/openmp/hw2-experiment-lT9NMu6j/hw2/src/hunt4.c:18:17 (hunt4_tsan+0xdecbe) (BuildId: 284332f3b93fdacce593f9ea243836ce3d29cc68)
+
+  Thread T1 (tid=1402, running) created by main thread at:
+    #0 pthread_create <null> (hunt4_tsan+0x6066f) (BuildId: 284332f3b93fdacce593f9ea243836ce3d29cc68)
+    #1 <null> <null> (libomp.so.5+0xb8f46) (BuildId: e3b8758546c7ebf80540d24c1db9c78c57e4b817)
+
+SUMMARY: ThreadSanitizer: data race /home/dimin/openmp/hw2-experiment-lT9NMu6j/hw2/src/hunt4.c:28:47 in main.omp_outlined_debug__
+==================
+/usr/bin/llvm-symbolizer-18: error: '[stack]': No such file or directory
+==================
+WARNING: ThreadSanitizer: data race (pid=1400)
+  Write of size 8 at 0x7fffffffdd70 by main thread:
+    #0 main.omp_outlined_debug__ /home/dimin/openmp/hw2-experiment-lT9NMu6j/hw2/src/hunt4.c:29:18 (hunt4_tsan+0xdeeff) (BuildId: 284332f3b93fdacce593f9ea243836ce3d29cc68)
+    #1 main.omp_outlined /home/dimin/openmp/hw2-experiment-lT9NMu6j/hw2/src/hunt4.c:23:5 (hunt4_tsan+0xdeeff)
+    #2 __kmp_invoke_microtask <null> (libomp.so.5+0xe1122) (BuildId: e3b8758546c7ebf80540d24c1db9c78c57e4b817)
+    #3 main /home/dimin/openmp/hw2-experiment-lT9NMu6j/hw2/src/hunt4.c:23:5 (hunt4_tsan+0xded93) (BuildId: 284332f3b93fdacce593f9ea243836ce3d29cc68)
+
+  Previous read of size 8 at 0x7fffffffdd70 by thread T1:
+    #0 main.omp_outlined_debug__ /home/dimin/openmp/hw2-experiment-lT9NMu6j/hw2/src/hunt4.c:33:21 (hunt4_tsan+0xdf007) (BuildId: 284332f3b93fdacce593f9ea243836ce3d29cc68)
+    #1 main.omp_outlined /home/dimin/openmp/hw2-experiment-lT9NMu6j/hw2/src/hunt4.c:23:5 (hunt4_tsan+0xdf007)
+    #2 __kmp_invoke_microtask <null> (libomp.so.5+0xe1122) (BuildId: e3b8758546c7ebf80540d24c1db9c78c57e4b817)
+    #3 main /home/dimin/openmp/hw2-experiment-lT9NMu6j/hw2/src/hunt4.c:23:5 (hunt4_tsan+0xded93) (BuildId: 284332f3b93fdacce593f9ea243836ce3d29cc68)
+
+  Location is stack of main thread.
+
+  Location is global '??' at 0x7ffffffde000 ([stack]+0x1fd70)
+
+  Thread T1 (tid=1402, running) created by main thread at:
+    #0 pthread_create <null> (hunt4_tsan+0x6066f) (BuildId: 284332f3b93fdacce593f9ea243836ce3d29cc68)
+    #1 <null> <null> (libomp.so.5+0xb8f46) (BuildId: e3b8758546c7ebf80540d24c1db9c78c57e4b817)
+
+SUMMARY: ThreadSanitizer: data race /home/dimin/openmp/hw2-experiment-lT9NMu6j/hw2/src/hunt4.c:29:18 in main.omp_outlined_debug__
+==================
+ThreadSanitizer: reported 2 warnings

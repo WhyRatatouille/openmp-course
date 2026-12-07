@@ -1,0 +1,45 @@
+{
+  "created": "2026-12-08T00:26:21",
+  "hostname": "LAPTOP-N96PR75M",
+  "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "processor": "x86_64",
+  "cpu_count_logical": 20,
+  "python": "3.12.3",
+  "cmd": "./build/{impl} {n}",
+  "threads": [
+    8
+  ],
+  "set": {
+    "impl": [
+      "fix2"
+    ],
+    "n": [
+      "1000000"
+    ]
+  },
+  "env_sweep": {},
+  "repeat": 5,
+  "warmup": 1,
+  "omp_env": {
+    "OMP_PROC_BIND": "FALSE",
+    "OMP_DYNAMIC": "FALSE",
+    "OMP_STACKSIZE": "512M"
+  },
+  "argv": [
+    "../tools/bench.py",
+    "--cmd",
+    "./build/{impl} {n}",
+    "--threads",
+    "8",
+    "--set",
+    "impl=fix2",
+    "--set",
+    "n=1000000",
+    "--repeat",
+    "5",
+    "--warmup",
+    "1",
+    "--out",
+    "results/repeats/hunt2_perf-001.csv"
+  ]
+}

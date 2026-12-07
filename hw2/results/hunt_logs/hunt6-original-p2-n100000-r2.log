@@ -1,0 +1,51 @@
+контрольная сумма 2.972837092728e+06
+RESULT 2.972837092728e+06
+TIME 0.031520
+==================
+WARNING: ThreadSanitizer: data race (pid=1597)
+  Read of size 8 at 0x7ffff6beca80 by main thread:
+    #0 main.omp_outlined_debug__ /home/dimin/openmp/hw2-experiment-lT9NMu6j/hw2/src/hunt6.c:26:58 (hunt6_tsan+0xdf01a) (BuildId: a1a67d5671aa71c46afab3caf832b49c28b9560f)
+    #1 main.omp_outlined /home/dimin/openmp/hw2-experiment-lT9NMu6j/hw2/src/hunt6.c:24:9 (hunt6_tsan+0xdf01a)
+    #2 __kmp_invoke_microtask <null> (libomp.so.5+0xe1122) (BuildId: e3b8758546c7ebf80540d24c1db9c78c57e4b817)
+    #3 main /home/dimin/openmp/hw2-experiment-lT9NMu6j/hw2/src/hunt6.c:24:9 (hunt6_tsan+0xdedc7) (BuildId: a1a67d5671aa71c46afab3caf832b49c28b9560f)
+
+  Previous write of size 8 at 0x7ffff6beca80 by thread T1:
+    #0 main.omp_outlined_debug__ /home/dimin/openmp/hw2-experiment-lT9NMu6j/hw2/src/hunt6.c:26:18 (hunt6_tsan+0xdf03e) (BuildId: a1a67d5671aa71c46afab3caf832b49c28b9560f)
+    #1 main.omp_outlined /home/dimin/openmp/hw2-experiment-lT9NMu6j/hw2/src/hunt6.c:24:9 (hunt6_tsan+0xdf03e)
+    #2 __kmp_invoke_microtask <null> (libomp.so.5+0xe1122) (BuildId: e3b8758546c7ebf80540d24c1db9c78c57e4b817)
+    #3 main /home/dimin/openmp/hw2-experiment-lT9NMu6j/hw2/src/hunt6.c:24:9 (hunt6_tsan+0xdedc7) (BuildId: a1a67d5671aa71c46afab3caf832b49c28b9560f)
+
+  Location is heap block of size 800000 at 0x7ffff6b8b000 allocated by main thread:
+    #0 malloc <null> (hunt6_tsan+0x5ec90) (BuildId: a1a67d5671aa71c46afab3caf832b49c28b9560f)
+    #1 main /home/dimin/openmp/hw2-experiment-lT9NMu6j/hw2/src/hunt6.c:19:17 (hunt6_tsan+0xdecc3) (BuildId: a1a67d5671aa71c46afab3caf832b49c28b9560f)
+
+  Thread T1 (tid=1599, running) created by main thread at:
+    #0 pthread_create <null> (hunt6_tsan+0x6063f) (BuildId: a1a67d5671aa71c46afab3caf832b49c28b9560f)
+    #1 <null> <null> (libomp.so.5+0xb8f46) (BuildId: e3b8758546c7ebf80540d24c1db9c78c57e4b817)
+
+SUMMARY: ThreadSanitizer: data race /home/dimin/openmp/hw2-experiment-lT9NMu6j/hw2/src/hunt6.c:26:58 in main.omp_outlined_debug__
+==================
+==================
+WARNING: ThreadSanitizer: data race (pid=1597)
+  Write of size 8 at 0x7ffff6beca78 by main thread:
+    #0 main.omp_outlined_debug__ /home/dimin/openmp/hw2-experiment-lT9NMu6j/hw2/src/hunt6.c:26:18 (hunt6_tsan+0xdf03e) (BuildId: a1a67d5671aa71c46afab3caf832b49c28b9560f)
+    #1 main.omp_outlined /home/dimin/openmp/hw2-experiment-lT9NMu6j/hw2/src/hunt6.c:24:9 (hunt6_tsan+0xdf03e)
+    #2 __kmp_invoke_microtask <null> (libomp.so.5+0xe1122) (BuildId: e3b8758546c7ebf80540d24c1db9c78c57e4b817)
+    #3 main /home/dimin/openmp/hw2-experiment-lT9NMu6j/hw2/src/hunt6.c:24:9 (hunt6_tsan+0xdedc7) (BuildId: a1a67d5671aa71c46afab3caf832b49c28b9560f)
+
+  Previous read of size 8 at 0x7ffff6beca78 by thread T1:
+    #0 main.omp_outlined /home/dimin/openmp/hw2-experiment-lT9NMu6j/hw2/src/hunt6.c (hunt6_tsan+0xdefbd) (BuildId: a1a67d5671aa71c46afab3caf832b49c28b9560f)
+    #1 __kmp_invoke_microtask <null> (libomp.so.5+0xe1122) (BuildId: e3b8758546c7ebf80540d24c1db9c78c57e4b817)
+    #2 main /home/dimin/openmp/hw2-experiment-lT9NMu6j/hw2/src/hunt6.c:24:9 (hunt6_tsan+0xdedc7) (BuildId: a1a67d5671aa71c46afab3caf832b49c28b9560f)
+
+  Location is heap block of size 800000 at 0x7ffff6b8b000 allocated by main thread:
+    #0 malloc <null> (hunt6_tsan+0x5ec90) (BuildId: a1a67d5671aa71c46afab3caf832b49c28b9560f)
+    #1 main /home/dimin/openmp/hw2-experiment-lT9NMu6j/hw2/src/hunt6.c:19:17 (hunt6_tsan+0xdecc3) (BuildId: a1a67d5671aa71c46afab3caf832b49c28b9560f)
+
+  Thread T1 (tid=1599, running) created by main thread at:
+    #0 pthread_create <null> (hunt6_tsan+0x6063f) (BuildId: a1a67d5671aa71c46afab3caf832b49c28b9560f)
+    #1 <null> <null> (libomp.so.5+0xb8f46) (BuildId: e3b8758546c7ebf80540d24c1db9c78c57e4b817)
+
+SUMMARY: ThreadSanitizer: data race /home/dimin/openmp/hw2-experiment-lT9NMu6j/hw2/src/hunt6.c:26:18 in main.omp_outlined_debug__
+==================
+ThreadSanitizer: reported 2 warnings

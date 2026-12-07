@@ -1,0 +1,9 @@
+HW2 verification passed.
+Prediction and original description preserved exactly (apart from the unfilled marker).
+Original C sources, fixes and headers match prediction commit f1c128f.
+Unchanged upstream procedure SHA256 verified.
+All initial observations preserved, no discarded samples.
+Performance observations: 970; groups contain five or ten repeats.
+TSan matrix: 170 runs, five repetitions per configuration, no runtime failures.
+Double adapter passes precision tolerance; native float limitation recorded separately.
+Relative report links and Python helper syntax verified.

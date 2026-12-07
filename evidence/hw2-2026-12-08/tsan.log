@@ -1,0 +1,28 @@
+make: Entering directory '/home/dimin/openmp/hw2-experiment-lT9NMu6j/hw2'
+clang -g -O1 -std=c11 -fsanitize=thread -fopenmp src/cic.c src/review_adapter.c -o build/cic_tsan  -lm
+clang -g -O1 -std=c11 -fsanitize=thread -fopenmp src/fix1.c -o build/fix1_tsan  -lm
+clang -g -O1 -std=c11 -fsanitize=thread -fopenmp src/fix2.c -o build/fix2_tsan  -lm
+clang -g -O1 -std=c11 -fsanitize=thread -fopenmp src/fix3.c -o build/fix3_tsan  -lm
+clang -g -O1 -std=c11 -fsanitize=thread -fopenmp src/fix4.c -o build/fix4_tsan  -lm
+clang -g -O1 -std=c11 -fsanitize=thread -fopenmp src/fix5.c -o build/fix5_tsan  -lm
+clang -g -O1 -std=c11 -fsanitize=thread -fopenmp src/fix6.c -o build/fix6_tsan  -lm
+clang -g -O1 -std=c11 -fsanitize=thread -fopenmp src/fix7.c -o build/fix7_tsan  -lm
+TSan: OMP_NUM_THREADS=2 ./build/cic_tsan 7 test 20000
+TSan: OMP_NUM_THREADS=4 ./build/cic_tsan 7 test 20000
+TSan: OMP_NUM_THREADS=2 ./build/cic_tsan 10 test 20000
+TSan: OMP_NUM_THREADS=4 ./build/cic_tsan 10 test 20000
+TSan: OMP_NUM_THREADS=2 ./build/fix1_tsan 1003
+TSan: OMP_NUM_THREADS=4 ./build/fix1_tsan 1003
+TSan: OMP_NUM_THREADS=2 ./build/fix2_tsan 1003
+TSan: OMP_NUM_THREADS=4 ./build/fix2_tsan 1003
+TSan: OMP_NUM_THREADS=2 ./build/fix3_tsan 1003
+TSan: OMP_NUM_THREADS=4 ./build/fix3_tsan 1003
+TSan: OMP_NUM_THREADS=2 ./build/fix4_tsan 1003
+TSan: OMP_NUM_THREADS=4 ./build/fix4_tsan 1003
+TSan: OMP_NUM_THREADS=2 ./build/fix5_tsan 1003
+TSan: OMP_NUM_THREADS=4 ./build/fix5_tsan 1003
+TSan: OMP_NUM_THREADS=2 ./build/fix6_tsan 1003
+TSan: OMP_NUM_THREADS=4 ./build/fix6_tsan 1003
+TSan: OMP_NUM_THREADS=2 ./build/fix7_tsan 1003
+TSan: OMP_NUM_THREADS=4 ./build/fix7_tsan 1003
+make: Leaving directory '/home/dimin/openmp/hw2-experiment-lT9NMu6j/hw2'

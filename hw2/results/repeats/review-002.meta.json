@@ -1,0 +1,50 @@
+{
+  "created": "2026-12-08T00:23:41",
+  "hostname": "LAPTOP-N96PR75M",
+  "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "processor": "x86_64",
+  "cpu_count_logical": 20,
+  "python": "3.12.3",
+  "cmd": "./build/cic {v} {method} {n}",
+  "threads": [
+    14
+  ],
+  "set": {
+    "v": [
+      "10"
+    ],
+    "method": [
+      "atomic"
+    ],
+    "n": [
+      "500000"
+    ]
+  },
+  "env_sweep": {},
+  "repeat": 5,
+  "warmup": 1,
+  "omp_env": {
+    "OMP_PROC_BIND": "FALSE",
+    "OMP_DYNAMIC": "FALSE",
+    "OMP_STACKSIZE": "512M"
+  },
+  "argv": [
+    "../tools/bench.py",
+    "--cmd",
+    "./build/cic {v} {method} {n}",
+    "--threads",
+    "14",
+    "--set",
+    "v=10",
+    "--set",
+    "method=atomic",
+    "--set",
+    "n=500000",
+    "--repeat",
+    "5",
+    "--warmup",
+    "1",
+    "--out",
+    "results/repeats/review-002.csv"
+  ]
+}

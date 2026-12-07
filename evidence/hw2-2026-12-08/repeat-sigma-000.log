@@ -1,0 +1,7 @@
+bench.py: 1 конфигураций x 5 повторов = 5 запусков
+[1/5] threads=14 method=reduction n=5000000 sigma=0.1 rep=1: time=0.0293 s result=499.4588764210
+[2/5] threads=14 method=reduction n=5000000 sigma=0.1 rep=2: time=0.02808 s result=499.4588764210
+[3/5] threads=14 method=reduction n=5000000 sigma=0.1 rep=3: time=0.02914 s result=499.4588764210
+[4/5] threads=14 method=reduction n=5000000 sigma=0.1 rep=4: time=0.02888 s result=499.4588764210
+[5/5] threads=14 method=reduction n=5000000 sigma=0.1 rep=5: time=0.02813 s result=499.4588764210
+bench.py: записано в results/repeats/sigma-000.csv (+ sigma-000.meta.json)

@@ -1,0 +1,7 @@
+bench.py: 1 конфигураций x 5 повторов = 5 запусков
+[1/5] threads=8 method=atomic n=5000000 rep=1: time=0.0141 s result=499.6720642027
+[2/5] threads=8 method=atomic n=5000000 rep=2: time=0.01579 s result=499.6720642027
+[3/5] threads=8 method=atomic n=5000000 rep=3: time=0.01419 s result=499.6720642027
+[4/5] threads=8 method=atomic n=5000000 rep=4: time=0.01301 s result=499.6720642027
+[5/5] threads=8 method=atomic n=5000000 rep=5: time=0.01364 s result=499.6720642027
+bench.py: записано в results/repeats/methods-019.csv (+ methods-019.meta.json)

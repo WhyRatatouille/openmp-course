@@ -1,0 +1,7 @@
+bench.py: 1 конфигураций x 5 повторов = 5 запусков
+[1/5] threads=2 method=reduction n=5000000 rep=1: time=0.008303 s result=499.6720642027
+[2/5] threads=2 method=reduction n=5000000 rep=2: time=0.008033 s result=499.6720642027
+[3/5] threads=2 method=reduction n=5000000 rep=3: time=0.00818 s result=499.6720642027
+[4/5] threads=2 method=reduction n=5000000 rep=4: time=0.007823 s result=499.6720642027
+[5/5] threads=2 method=reduction n=5000000 rep=5: time=0.008263 s result=499.6720642027
+bench.py: записано в results/repeats/methods-017.csv (+ methods-017.meta.json)

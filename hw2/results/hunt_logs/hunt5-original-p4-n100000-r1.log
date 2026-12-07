@@ -1,0 +1,84 @@
+max|f' - cos| = 4.690e+03
+RESULT 4.689910e+03
+TIME 0.022586
+==================
+WARNING: ThreadSanitizer: data race (pid=1543)
+  Write of size 8 at 0x7ffff6c1d7b8 by thread T2:
+    #0 main.omp_outlined_debug__ /home/dimin/openmp/hw2-experiment-lT9NMu6j/hw2/src/hunt5.c:27:18 (hunt5_tsan+0xdf002) (BuildId: dd6ae88c55d41c0186a44e39985cf53e15e57ebf)
+    #1 main.omp_outlined /home/dimin/openmp/hw2-experiment-lT9NMu6j/hw2/src/hunt5.c:23:5 (hunt5_tsan+0xdf002)
+    #2 __kmp_invoke_microtask <null> (libomp.so.5+0xe1122) (BuildId: e3b8758546c7ebf80540d24c1db9c78c57e4b817)
+    #3 main /home/dimin/openmp/hw2-experiment-lT9NMu6j/hw2/src/hunt5.c:23:5 (hunt5_tsan+0xded4c) (BuildId: dd6ae88c55d41c0186a44e39985cf53e15e57ebf)
+
+  Previous read of size 8 at 0x7ffff6c1d7b8 by thread T3:
+    #0 main.omp_outlined_debug__ /home/dimin/openmp/hw2-experiment-lT9NMu6j/hw2/src/hunt5.c:31:33 (hunt5_tsan+0xdf175) (BuildId: dd6ae88c55d41c0186a44e39985cf53e15e57ebf)
+    #1 main.omp_outlined /home/dimin/openmp/hw2-experiment-lT9NMu6j/hw2/src/hunt5.c:23:5 (hunt5_tsan+0xdf175)
+    #2 __kmp_invoke_microtask <null> (libomp.so.5+0xe1122) (BuildId: e3b8758546c7ebf80540d24c1db9c78c57e4b817)
+    #3 main /home/dimin/openmp/hw2-experiment-lT9NMu6j/hw2/src/hunt5.c:23:5 (hunt5_tsan+0xded4c) (BuildId: dd6ae88c55d41c0186a44e39985cf53e15e57ebf)
+
+  Location is heap block of size 800000 at 0x7ffff6b8b000 allocated by main thread:
+    #0 malloc <null> (hunt5_tsan+0x5ecb0) (BuildId: dd6ae88c55d41c0186a44e39985cf53e15e57ebf)
+    #1 main /home/dimin/openmp/hw2-experiment-lT9NMu6j/hw2/src/hunt5.c:20:17 (hunt5_tsan+0xdece8) (BuildId: dd6ae88c55d41c0186a44e39985cf53e15e57ebf)
+
+  Thread T2 (tid=1546, running) created by main thread at:
+    #0 pthread_create <null> (hunt5_tsan+0x6065f) (BuildId: dd6ae88c55d41c0186a44e39985cf53e15e57ebf)
+    #1 <null> <null> (libomp.so.5+0xb8f46) (BuildId: e3b8758546c7ebf80540d24c1db9c78c57e4b817)
+
+  Thread T3 (tid=1547, running) created by main thread at:
+    #0 pthread_create <null> (hunt5_tsan+0x6065f) (BuildId: dd6ae88c55d41c0186a44e39985cf53e15e57ebf)
+    #1 <null> <null> (libomp.so.5+0xb8f46) (BuildId: e3b8758546c7ebf80540d24c1db9c78c57e4b817)
+
+SUMMARY: ThreadSanitizer: data race /home/dimin/openmp/hw2-experiment-lT9NMu6j/hw2/src/hunt5.c:27:18 in main.omp_outlined_debug__
+==================
+==================
+WARNING: ThreadSanitizer: data race (pid=1543)
+  Read of size 8 at 0x7ffff6bbbd40 by main thread:
+    #0 main.omp_outlined_debug__ /home/dimin/openmp/hw2-experiment-lT9NMu6j/hw2/src/hunt5.c:31:22 (hunt5_tsan+0xdf160) (BuildId: dd6ae88c55d41c0186a44e39985cf53e15e57ebf)
+    #1 main.omp_outlined /home/dimin/openmp/hw2-experiment-lT9NMu6j/hw2/src/hunt5.c:23:5 (hunt5_tsan+0xdf160)
+    #2 __kmp_invoke_microtask <null> (libomp.so.5+0xe1122) (BuildId: e3b8758546c7ebf80540d24c1db9c78c57e4b817)
+    #3 main /home/dimin/openmp/hw2-experiment-lT9NMu6j/hw2/src/hunt5.c:23:5 (hunt5_tsan+0xded4c) (BuildId: dd6ae88c55d41c0186a44e39985cf53e15e57ebf)
+
+  Previous write of size 8 at 0x7ffff6bbbd40 by thread T1:
+    #0 main.omp_outlined_debug__ /home/dimin/openmp/hw2-experiment-lT9NMu6j/hw2/src/hunt5.c:27:18 (hunt5_tsan+0xdf002) (BuildId: dd6ae88c55d41c0186a44e39985cf53e15e57ebf)
+    #1 main.omp_outlined /home/dimin/openmp/hw2-experiment-lT9NMu6j/hw2/src/hunt5.c:23:5 (hunt5_tsan+0xdf002)
+    #2 __kmp_invoke_microtask <null> (libomp.so.5+0xe1122) (BuildId: e3b8758546c7ebf80540d24c1db9c78c57e4b817)
+    #3 main /home/dimin/openmp/hw2-experiment-lT9NMu6j/hw2/src/hunt5.c:23:5 (hunt5_tsan+0xded4c) (BuildId: dd6ae88c55d41c0186a44e39985cf53e15e57ebf)
+
+  Location is heap block of size 800000 at 0x7ffff6b8b000 allocated by main thread:
+    #0 malloc <null> (hunt5_tsan+0x5ecb0) (BuildId: dd6ae88c55d41c0186a44e39985cf53e15e57ebf)
+    #1 main /home/dimin/openmp/hw2-experiment-lT9NMu6j/hw2/src/hunt5.c:20:17 (hunt5_tsan+0xdece8) (BuildId: dd6ae88c55d41c0186a44e39985cf53e15e57ebf)
+
+  Thread T1 (tid=1545, running) created by main thread at:
+    #0 pthread_create <null> (hunt5_tsan+0x6065f) (BuildId: dd6ae88c55d41c0186a44e39985cf53e15e57ebf)
+    #1 <null> <null> (libomp.so.5+0xb8f46) (BuildId: e3b8758546c7ebf80540d24c1db9c78c57e4b817)
+
+SUMMARY: ThreadSanitizer: data race /home/dimin/openmp/hw2-experiment-lT9NMu6j/hw2/src/hunt5.c:31:22 in main.omp_outlined_debug__
+==================
+==================
+WARNING: ThreadSanitizer: data race (pid=1543)
+  Read of size 8 at 0x7ffff6c1d7c0 by thread T2:
+    #0 main.omp_outlined_debug__ /home/dimin/openmp/hw2-experiment-lT9NMu6j/hw2/src/hunt5.c:31:22 (hunt5_tsan+0xdf160) (BuildId: dd6ae88c55d41c0186a44e39985cf53e15e57ebf)
+    #1 main.omp_outlined /home/dimin/openmp/hw2-experiment-lT9NMu6j/hw2/src/hunt5.c:23:5 (hunt5_tsan+0xdf160)
+    #2 __kmp_invoke_microtask <null> (libomp.so.5+0xe1122) (BuildId: e3b8758546c7ebf80540d24c1db9c78c57e4b817)
+    #3 main /home/dimin/openmp/hw2-experiment-lT9NMu6j/hw2/src/hunt5.c:23:5 (hunt5_tsan+0xded4c) (BuildId: dd6ae88c55d41c0186a44e39985cf53e15e57ebf)
+
+  Previous write of size 8 at 0x7ffff6c1d7c0 by thread T3:
+    #0 main.omp_outlined_debug__ /home/dimin/openmp/hw2-experiment-lT9NMu6j/hw2/src/hunt5.c:27:18 (hunt5_tsan+0xdf002) (BuildId: dd6ae88c55d41c0186a44e39985cf53e15e57ebf)
+    #1 main.omp_outlined /home/dimin/openmp/hw2-experiment-lT9NMu6j/hw2/src/hunt5.c:23:5 (hunt5_tsan+0xdf002)
+    #2 __kmp_invoke_microtask <null> (libomp.so.5+0xe1122) (BuildId: e3b8758546c7ebf80540d24c1db9c78c57e4b817)
+    #3 main /home/dimin/openmp/hw2-experiment-lT9NMu6j/hw2/src/hunt5.c:23:5 (hunt5_tsan+0xded4c) (BuildId: dd6ae88c55d41c0186a44e39985cf53e15e57ebf)
+
+  Location is heap block of size 800000 at 0x7ffff6b8b000 allocated by main thread:
+    #0 malloc <null> (hunt5_tsan+0x5ecb0) (BuildId: dd6ae88c55d41c0186a44e39985cf53e15e57ebf)
+    #1 main /home/dimin/openmp/hw2-experiment-lT9NMu6j/hw2/src/hunt5.c:20:17 (hunt5_tsan+0xdece8) (BuildId: dd6ae88c55d41c0186a44e39985cf53e15e57ebf)
+
+  Thread T2 (tid=1546, running) created by main thread at:
+    #0 pthread_create <null> (hunt5_tsan+0x6065f) (BuildId: dd6ae88c55d41c0186a44e39985cf53e15e57ebf)
+    #1 <null> <null> (libomp.so.5+0xb8f46) (BuildId: e3b8758546c7ebf80540d24c1db9c78c57e4b817)
+
+  Thread T3 (tid=1547, running) created by main thread at:
+    #0 pthread_create <null> (hunt5_tsan+0x6065f) (BuildId: dd6ae88c55d41c0186a44e39985cf53e15e57ebf)
+    #1 <null> <null> (libomp.so.5+0xb8f46) (BuildId: e3b8758546c7ebf80540d24c1db9c78c57e4b817)
+
+SUMMARY: ThreadSanitizer: data race /home/dimin/openmp/hw2-experiment-lT9NMu6j/hw2/src/hunt5.c:31:22 in main.omp_outlined_debug__
+==================
+ThreadSanitizer: reported 3 warnings

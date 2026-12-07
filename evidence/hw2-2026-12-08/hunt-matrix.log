@@ -1,0 +1,11 @@
+make: Entering directory '/home/dimin/openmp/hw2-experiment-lT9NMu6j/hw2'
+clang -g -O1 -std=c11 -fsanitize=thread -fopenmp src/hunt1.c -o build/hunt1_tsan  -lm
+clang -g -O1 -std=c11 -fsanitize=thread -fopenmp src/hunt2.c -o build/hunt2_tsan  -lm
+clang -g -O1 -std=c11 -fsanitize=thread -fopenmp src/hunt3.c -o build/hunt3_tsan  -lm
+clang -g -O1 -std=c11 -fsanitize=thread -fopenmp src/hunt4.c -o build/hunt4_tsan  -lm
+clang -g -O1 -std=c11 -fsanitize=thread -fopenmp src/hunt5.c -o build/hunt5_tsan  -lm
+clang -g -O1 -std=c11 -fsanitize=thread -fopenmp src/hunt6.c -o build/hunt6_tsan  -lm
+clang -g -O1 -std=c11 -fsanitize=thread -fopenmp src/hunt7.c -o build/hunt7_tsan  -lm
+clang -g -O1 -std=c11 -fsanitize=thread -fopenmp src/hunt8.c -o build/hunt8_tsan  -lm
+python3 tools/hunt_matrix.py --archer "/usr/lib/llvm-18/lib/clang/18/../../libarcher.so" --cc "clang" --cflags "-g -O1 -std=c11 -fsanitize=thread -fopenmp" --ldflags " -lm"
+make: Leaving directory '/home/dimin/openmp/hw2-experiment-lT9NMu6j/hw2'

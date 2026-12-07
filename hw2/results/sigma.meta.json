@@ -1,0 +1,94 @@
+{
+  "created": "2026-12-08T00:18:18",
+  "hostname": "LAPTOP-N96PR75M",
+  "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "processor": "x86_64",
+  "cpu_count_logical": 20,
+  "python": "3.12.3",
+  "cmd": "./build/cic 7 {method} {n} {sigma}",
+  "threads": [
+    14
+  ],
+  "set": {
+    "method": [
+      "atomic",
+      "private",
+      "reduction"
+    ],
+    "n": [
+      "5000000"
+    ],
+    "sigma": [
+      "0",
+      "0.1",
+      "0.01",
+      "0.001"
+    ]
+  },
+  "env_sweep": {},
+  "repeat": 5,
+  "warmup": 1,
+  "omp_env": {
+    "OMP_PROC_BIND": "FALSE",
+    "OMP_DYNAMIC": "FALSE",
+    "OMP_STACKSIZE": "512M"
+  },
+  "argv": [
+    "../tools/bench.py",
+    "--cmd",
+    "./build/cic 7 {method} {n} {sigma}",
+    "--threads",
+    "14",
+    "--set",
+    "method=atomic,private,reduction",
+    "--set",
+    "n=5000000",
+    "--set",
+    "sigma=0,0.1,0.01,0.001",
+    "--repeat",
+    "5",
+    "--warmup",
+    "1",
+    "--shuffle",
+    "--out",
+    "results/sigma.csv"
+  ],
+  "adaptive_repeats": [
+    {
+      "dataset": "sigma",
+      "config": {
+        "threads": "14",
+        "method": "reduction",
+        "n": "5000000",
+        "sigma": "0.1"
+      },
+      "initial_spread_pct": 21.168883245338492,
+      "raw": "results/repeats/sigma-000.csv",
+      "log": "evidence/hw2-2026-12-08/repeat-sigma-000.log"
+    },
+    {
+      "dataset": "sigma",
+      "config": {
+        "threads": "14",
+        "method": "private",
+        "n": "5000000",
+        "sigma": "0.01"
+      },
+      "initial_spread_pct": 13.761467889908259,
+      "raw": "results/repeats/sigma-001.csv",
+      "log": "evidence/hw2-2026-12-08/repeat-sigma-001.log"
+    },
+    {
+      "dataset": "sigma",
+      "config": {
+        "threads": "14",
+        "method": "private",
+        "n": "5000000",
+        "sigma": "0.001"
+      },
+      "initial_spread_pct": 10.383747178329584,
+      "raw": "results/repeats/sigma-002.csv",
+      "log": "evidence/hw2-2026-12-08/repeat-sigma-002.log"
+    }
+  ]
+}

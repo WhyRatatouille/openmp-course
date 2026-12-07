@@ -1,0 +1,4 @@
+python3 tools/require_forecast.py
+Committed numeric prediction verified.
+ulimit -s 1048576 2>/dev/null || ulimit -s unlimited 2>/dev/null || true; export OMP_STACKSIZE=512M; python3 tools/collect_merge.py --variant 7 --repeat 5
+Committed numeric prediction verified.

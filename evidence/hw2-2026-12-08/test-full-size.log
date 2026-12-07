@@ -1,0 +1,14 @@
+V=7: 1D, сетка 1048576, частиц 5000000, распределение G (sigma=0.02), потоков 14
+seq          0.0076 с  max|rho-ref| = 0.00e+00  OK
+critical     0.7078 с  max|rho-ref| = 0.00e+00  OK
+atomic       0.0102 с  max|rho-ref| = 0.00e+00  OK
+private      0.0208 с  max|rho-ref| = 0.00e+00  OK
+reduction    0.0237 с  max|rho-ref| = 0.00e+00  OK
+custom     не реализовано (необязательный метод)
+V=10: 2D, сетка 64^2, частиц 500000, распределение G (sigma=0.02), потоков 14
+seq          0.0016 с  max|rho-ref| = 0.00e+00  OK
+critical     0.0466 с  max|rho-ref| = 6.91e-10  OK
+atomic       0.0322 с  max|rho-ref| = 9.02e-10  OK
+private      0.0012 с  max|rho-ref| = 5.60e-10  OK
+reduction    0.0003 с  max|rho-ref| = 5.60e-10  OK
+custom       0.0051 с  max|rho-ref| = 4.22e-10  OK

@@ -1,0 +1,8 @@
+bench.py: 1 конфигураций x 5 повторов = 5 запусков
+[1/5] threads=4 impl=hunt2 n=1000000 rep=1: time=0.07435 s result=0.74744100
+[2/5] threads=4 impl=hunt2 n=1000000 rep=2: time=0.1022 s result=0.74741700
+[3/5] threads=4 impl=hunt2 n=1000000 rep=3: time=0.07974 s result=0.74738700
+[4/5] threads=4 impl=hunt2 n=1000000 rep=4: time=0.0751 s result=0.74747400
+[5/5] threads=4 impl=hunt2 n=1000000 rep=5: time=0.075 s result=0.74708300
+bench.py: ВНИМАНИЕ: при параметрах {'impl': 'hunt2', 'n': '1000000'} программа выдала разные RESULT: 0.74708300, 0.74738700, 0.74741700, 0.74744100, 0.74747400. Это гонка или неассоциативность сложения? Разберитесь.
+bench.py: записано в results/repeats/hunt2_perf-005.csv (+ hunt2_perf-005.meta.json)

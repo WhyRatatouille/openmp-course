@@ -1,0 +1,263 @@
+{
+  "created": "2026-12-08T00:18:35",
+  "hostname": "LAPTOP-N96PR75M",
+  "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "processor": "x86_64",
+  "cpu_count_logical": 20,
+  "python": "3.12.3",
+  "cmd": "./build/cic {v} {method} {n}",
+  "threads": [
+    1,
+    14
+  ],
+  "set": {
+    "v": [
+      "9",
+      "10"
+    ],
+    "method": [
+      "seq",
+      "atomic",
+      "private",
+      "reduction",
+      "custom"
+    ],
+    "n": [
+      "500000"
+    ]
+  },
+  "env_sweep": {},
+  "repeat": 5,
+  "warmup": 1,
+  "omp_env": {
+    "OMP_PROC_BIND": "FALSE",
+    "OMP_DYNAMIC": "FALSE",
+    "OMP_STACKSIZE": "512M"
+  },
+  "argv": [
+    "../tools/bench.py",
+    "--cmd",
+    "./build/cic {v} {method} {n}",
+    "--threads",
+    "1,14",
+    "--set",
+    "v=9,10",
+    "--set",
+    "method=seq,atomic,private,reduction,custom",
+    "--set",
+    "n=500000",
+    "--repeat",
+    "5",
+    "--warmup",
+    "1",
+    "--shuffle",
+    "--out",
+    "results/review.csv"
+  ],
+  "adaptive_repeats": [
+    {
+      "dataset": "review",
+      "config": {
+        "threads": "14",
+        "v": "9",
+        "method": "custom",
+        "n": "500000"
+      },
+      "initial_spread_pct": 52.709267563527646,
+      "raw": "results/repeats/review-000.csv",
+      "log": "evidence/hw2-2026-12-08/repeat-review-000.log"
+    },
+    {
+      "dataset": "review",
+      "config": {
+        "threads": "1",
+        "v": "10",
+        "method": "reduction",
+        "n": "500000"
+      },
+      "initial_spread_pct": 19.21499707088459,
+      "raw": "results/repeats/review-001.csv",
+      "log": "evidence/hw2-2026-12-08/repeat-review-001.log"
+    },
+    {
+      "dataset": "review",
+      "config": {
+        "threads": "14",
+        "v": "10",
+        "method": "atomic",
+        "n": "500000"
+      },
+      "initial_spread_pct": 10.909320216925202,
+      "raw": "results/repeats/review-002.csv",
+      "log": "evidence/hw2-2026-12-08/repeat-review-002.log"
+    },
+    {
+      "dataset": "review",
+      "config": {
+        "threads": "14",
+        "v": "9",
+        "method": "reduction",
+        "n": "500000"
+      },
+      "initial_spread_pct": 28.861788617886187,
+      "raw": "results/repeats/review-003.csv",
+      "log": "evidence/hw2-2026-12-08/repeat-review-003.log"
+    },
+    {
+      "dataset": "review",
+      "config": {
+        "threads": "1",
+        "v": "9",
+        "method": "atomic",
+        "n": "500000"
+      },
+      "initial_spread_pct": 11.192945052815194,
+      "raw": "results/repeats/review-004.csv",
+      "log": "evidence/hw2-2026-12-08/repeat-review-004.log"
+    },
+    {
+      "dataset": "review",
+      "config": {
+        "threads": "14",
+        "v": "9",
+        "method": "private",
+        "n": "500000"
+      },
+      "initial_spread_pct": 438.07531380753136,
+      "raw": "results/repeats/review-005.csv",
+      "log": "evidence/hw2-2026-12-08/repeat-review-005.log"
+    },
+    {
+      "dataset": "review",
+      "config": {
+        "threads": "14",
+        "v": "10",
+        "method": "seq",
+        "n": "500000"
+      },
+      "initial_spread_pct": 33.20672816060771,
+      "raw": "results/repeats/review-006.csv",
+      "log": "evidence/hw2-2026-12-08/repeat-review-006.log"
+    },
+    {
+      "dataset": "review",
+      "config": {
+        "threads": "1",
+        "v": "10",
+        "method": "private",
+        "n": "500000"
+      },
+      "initial_spread_pct": 20.67457838850718,
+      "raw": "results/repeats/review-007.csv",
+      "log": "evidence/hw2-2026-12-08/repeat-review-007.log"
+    },
+    {
+      "dataset": "review",
+      "config": {
+        "threads": "14",
+        "v": "10",
+        "method": "reduction",
+        "n": "500000"
+      },
+      "initial_spread_pct": 25.18796992481203,
+      "raw": "results/repeats/review-008.csv",
+      "log": "evidence/hw2-2026-12-08/repeat-review-008.log"
+    },
+    {
+      "dataset": "review",
+      "config": {
+        "threads": "1",
+        "v": "10",
+        "method": "custom",
+        "n": "500000"
+      },
+      "initial_spread_pct": 10.243492863140222,
+      "raw": "results/repeats/review-009.csv",
+      "log": "evidence/hw2-2026-12-08/repeat-review-009.log"
+    },
+    {
+      "dataset": "review",
+      "config": {
+        "threads": "14",
+        "v": "10",
+        "method": "private",
+        "n": "500000"
+      },
+      "initial_spread_pct": 69.9248120300752,
+      "raw": "results/repeats/review-010.csv",
+      "log": "evidence/hw2-2026-12-08/repeat-review-010.log"
+    },
+    {
+      "dataset": "review",
+      "config": {
+        "threads": "14",
+        "v": "10",
+        "method": "custom",
+        "n": "500000"
+      },
+      "initial_spread_pct": 30.082342177493146,
+      "raw": "results/repeats/review-011.csv",
+      "log": "evidence/hw2-2026-12-08/repeat-review-011.log"
+    },
+    {
+      "dataset": "review",
+      "config": {
+        "threads": "1",
+        "v": "10",
+        "method": "atomic",
+        "n": "500000"
+      },
+      "initial_spread_pct": 10.15532940546332,
+      "raw": "results/repeats/review-012.csv",
+      "log": "evidence/hw2-2026-12-08/repeat-review-012.log"
+    },
+    {
+      "dataset": "review",
+      "config": {
+        "threads": "1",
+        "v": "9",
+        "method": "custom",
+        "n": "500000"
+      },
+      "initial_spread_pct": 19.70367519722918,
+      "raw": "results/repeats/review-013.csv",
+      "log": "evidence/hw2-2026-12-08/repeat-review-013.log"
+    },
+    {
+      "dataset": "review",
+      "config": {
+        "threads": "14",
+        "v": "9",
+        "method": "seq",
+        "n": "500000"
+      },
+      "initial_spread_pct": 19.352975158867707,
+      "raw": "results/repeats/review-014.csv",
+      "log": "evidence/hw2-2026-12-08/repeat-review-014.log"
+    },
+    {
+      "dataset": "review",
+      "config": {
+        "threads": "1",
+        "v": "9",
+        "method": "private",
+        "n": "500000"
+      },
+      "initial_spread_pct": 27.057274522712305,
+      "raw": "results/repeats/review-015.csv",
+      "log": "evidence/hw2-2026-12-08/repeat-review-015.log"
+    },
+    {
+      "dataset": "review",
+      "config": {
+        "threads": "1",
+        "v": "9",
+        "method": "reduction",
+        "n": "500000"
+      },
+      "initial_spread_pct": 20.03981420039814,
+      "raw": "results/repeats/review-016.csv",
+      "log": "evidence/hw2-2026-12-08/repeat-review-016.log"
+    }
+  ]
+}

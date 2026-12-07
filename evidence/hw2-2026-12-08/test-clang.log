@@ -1,0 +1,47 @@
+make: Entering directory '/home/dimin/openmp/hw2-experiment-lT9NMu6j/hw2'
+clang -O2 -std=c11 -Wall -Wextra -Werror -fopenmp src/cic.c src/review_adapter.c -o build/cic  -lm
+clang -O2 -std=c11 -Wall -Wextra -Werror -fopenmp src/hunt1.c -o build/hunt1  -lm
+clang -O2 -std=c11 -Wall -Wextra -Werror -fopenmp src/hunt2.c -o build/hunt2  -lm
+clang -O2 -std=c11 -Wall -Wextra -Werror -fopenmp src/hunt3.c -o build/hunt3  -lm
+clang -O2 -std=c11 -Wall -Wextra -Werror -fopenmp src/hunt4.c -o build/hunt4  -lm
+clang -O2 -std=c11 -Wall -Wextra -Werror -fopenmp src/hunt5.c -o build/hunt5  -lm
+clang -O2 -std=c11 -Wall -Wextra -Werror -fopenmp src/hunt6.c -o build/hunt6  -lm
+clang -O2 -std=c11 -Wall -Wextra -Werror -fopenmp src/hunt7.c -o build/hunt7  -lm
+clang -O2 -std=c11 -Wall -Wextra -Werror -fopenmp src/hunt8.c -o build/hunt8  -lm
+clang -O2 -std=c11 -Wall -Wextra -Werror -fopenmp src/fix1.c -o build/fix1  -lm
+clang -O2 -std=c11 -Wall -Wextra -Werror -fopenmp src/fix2.c -o build/fix2  -lm
+clang -O2 -std=c11 -Wall -Wextra -Werror -fopenmp src/fix3.c -o build/fix3  -lm
+clang -O2 -std=c11 -Wall -Wextra -Werror -fopenmp src/fix4.c -o build/fix4  -lm
+clang -O2 -std=c11 -Wall -Wextra -Werror -fopenmp src/fix5.c -o build/fix5  -lm
+clang -O2 -std=c11 -Wall -Wextra -Werror -fopenmp src/fix6.c -o build/fix6  -lm
+clang -O2 -std=c11 -Wall -Wextra -Werror -fopenmp src/fix7.c -o build/fix7  -lm
+clang -O2 -std=c11 -Wall -Wextra -Werror -fopenmp tools/check_boundaries.c src/review_adapter.c -o build/check_boundaries  -lm
+OK periodic CIC and tile boundaries
+OK periodic CIC and tile boundaries
+OK periodic CIC and tile boundaries
+OK CIC V=7 p=1
+OK CIC V=7 p=2
+OK CIC V=7 p=4
+OK CIC V=2 p=1
+OK CIC V=2 p=2
+OK CIC V=2 p=4
+OK CIC V=9 p=1
+OK CIC V=9 p=2
+OK CIC V=9 p=4
+OK CIC V=10 p=1
+OK CIC V=10 p=2
+OK CIC V=10 p=4
+OK CIC V=12 p=1
+OK CIC V=12 p=2
+OK CIC V=12 p=4
+OK fix1 (self-checked)
+OK fix2 (self-checked)
+OK fix3 (self-checked)
+OK fix4 (self-checked)
+OK fix5 (self-checked)
+OK fix6 (self-checked)
+OK fix7 (self-checked)
+OK   ./build/hunt8 1003, потоков 1: RESULT=3.5355339059
+OK   ./build/hunt8 1003, потоков 2: RESULT=3.5355339059
+OK   ./build/hunt8 1003, потоков 4: RESULT=3.5355339059
+make: Leaving directory '/home/dimin/openmp/hw2-experiment-lT9NMu6j/hw2'

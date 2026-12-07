@@ -1,0 +1,83 @@
+REPEATED methods {'threads': '6', 'method': 'seq', 'n': '5000000'} initial spread 12.6
+REPEATED methods {'threads': '1', 'method': 'private', 'n': '5000000'} initial spread 30.6
+REPEATED methods {'threads': '1', 'method': 'seq', 'n': '5000000'} initial spread 22.9
+REPEATED methods {'threads': '40', 'method': 'seq', 'n': '5000000'} initial spread 22.8
+REPEATED methods {'threads': '4', 'method': 'seq', 'n': '5000000'} initial spread 31.6
+REPEATED methods {'threads': '1', 'method': 'atomic', 'n': '5000000'} initial spread 10.3
+REPEATED methods {'threads': '14', 'method': 'critical', 'n': '5000000'} initial spread 31.2
+REPEATED methods {'threads': '6', 'method': 'atomic', 'n': '5000000'} initial spread 12.1
+REPEATED methods {'threads': '20', 'method': 'seq', 'n': '5000000'} initial spread 16.6
+REPEATED methods {'threads': '4', 'method': 'critical', 'n': '5000000'} initial spread 16.2
+REPEATED methods {'threads': '8', 'method': 'private', 'n': '5000000'} initial spread 10.7
+REPEATED methods {'threads': '6', 'method': 'private', 'n': '5000000'} initial spread 25.0
+REPEATED methods {'threads': '2', 'method': 'critical', 'n': '5000000'} initial spread 14.0
+REPEATED methods {'threads': '1', 'method': 'reduction', 'n': '5000000'} initial spread 23.7
+REPEATED methods {'threads': '6', 'method': 'critical', 'n': '5000000'} initial spread 36.0
+REPEATED methods {'threads': '14', 'method': 'seq', 'n': '5000000'} initial spread 14.0
+REPEATED methods {'threads': '20', 'method': 'reduction', 'n': '5000000'} initial spread 28.6
+REPEATED methods {'threads': '2', 'method': 'reduction', 'n': '5000000'} initial spread 10.0
+REPEATED methods {'threads': '4', 'method': 'reduction', 'n': '5000000'} initial spread 15.1
+REPEATED methods {'threads': '8', 'method': 'atomic', 'n': '5000000'} initial spread 23.2
+REPEATED methods {'threads': '20', 'method': 'atomic', 'n': '5000000'} initial spread 68.1
+REPEATED methods {'threads': '2', 'method': 'seq', 'n': '5000000'} initial spread 23.3
+REPEATED methods {'threads': '8', 'method': 'critical', 'n': '5000000'} initial spread 33.6
+REPEATED methods {'threads': '40', 'method': 'critical', 'n': '5000000'} initial spread 26.6
+REPEATED methods {'threads': '20', 'method': 'critical', 'n': '5000000'} initial spread 28.3
+REPEATED sigma {'threads': '14', 'method': 'reduction', 'n': '5000000', 'sigma': '0.1'} initial spread 21.2
+REPEATED sigma {'threads': '14', 'method': 'private', 'n': '5000000', 'sigma': '0.01'} initial spread 13.8
+REPEATED sigma {'threads': '14', 'method': 'private', 'n': '5000000', 'sigma': '0.001'} initial spread 10.4
+REPEATED review {'threads': '14', 'v': '9', 'method': 'custom', 'n': '500000'} initial spread 52.7
+REPEATED review {'threads': '1', 'v': '10', 'method': 'reduction', 'n': '500000'} initial spread 19.2
+REPEATED review {'threads': '14', 'v': '10', 'method': 'atomic', 'n': '500000'} initial spread 10.9
+REPEATED review {'threads': '14', 'v': '9', 'method': 'reduction', 'n': '500000'} initial spread 28.9
+REPEATED review {'threads': '1', 'v': '9', 'method': 'atomic', 'n': '500000'} initial spread 11.2
+REPEATED review {'threads': '14', 'v': '9', 'method': 'private', 'n': '500000'} initial spread 438.1
+REPEATED review {'threads': '14', 'v': '10', 'method': 'seq', 'n': '500000'} initial spread 33.2
+REPEATED review {'threads': '1', 'v': '10', 'method': 'private', 'n': '500000'} initial spread 20.7
+REPEATED review {'threads': '14', 'v': '10', 'method': 'reduction', 'n': '500000'} initial spread 25.2
+REPEATED review {'threads': '1', 'v': '10', 'method': 'custom', 'n': '500000'} initial spread 10.2
+REPEATED review {'threads': '14', 'v': '10', 'method': 'private', 'n': '500000'} initial spread 69.9
+REPEATED review {'threads': '14', 'v': '10', 'method': 'custom', 'n': '500000'} initial spread 30.1
+REPEATED review {'threads': '1', 'v': '10', 'method': 'atomic', 'n': '500000'} initial spread 10.2
+REPEATED review {'threads': '1', 'v': '9', 'method': 'custom', 'n': '500000'} initial spread 19.7
+REPEATED review {'threads': '14', 'v': '9', 'method': 'seq', 'n': '500000'} initial spread 19.4
+REPEATED review {'threads': '1', 'v': '9', 'method': 'private', 'n': '500000'} initial spread 27.1
+REPEATED review {'threads': '1', 'v': '9', 'method': 'reduction', 'n': '500000'} initial spread 20.0
+REPEATED methods_long {'threads': '14', 'method': 'reduction', 'n': '200000000'} initial spread 11.3
+REPEATED methods_long {'threads': '14', 'method': 'seq', 'n': '200000000'} initial spread 25.4
+REPEATED methods_long {'threads': '1', 'method': 'reduction', 'n': '200000000'} initial spread 38.0
+REPEATED methods_long {'threads': '1', 'method': 'seq', 'n': '200000000'} initial spread 40.5
+REPEATED methods_long {'threads': '1', 'method': 'private', 'n': '200000000'} initial spread 26.9
+REPEATED methods_long {'threads': '14', 'method': 'private', 'n': '200000000'} initial spread 20.4
+REPEATED hunt2_perf {'threads': '2', 'impl': 'fix2', 'n': '1000000'} initial spread 17.9
+REPEATED hunt2_perf {'threads': '8', 'impl': 'fix2', 'n': '1000000'} initial spread 17.7
+REPEATED hunt2_perf {'threads': '1', 'impl': 'hunt2', 'n': '1000000'} initial spread 12.3
+REPEATED hunt2_perf {'threads': '4', 'impl': 'fix2', 'n': '1000000'} initial spread 21.0
+REPEATED hunt2_perf {'threads': '1', 'impl': 'fix2', 'n': '1000000'} initial spread 12.2
+REPEATED hunt2_perf {'threads': '4', 'impl': 'hunt2', 'n': '1000000'} initial spread 14.6
+REPEATED hunt2_perf {'threads': '2', 'impl': 'hunt2', 'n': '1000000'} initial spread 51.8
+REPEATED merge {'threads': '2', 'n': '10000', 'variant': '7'} initial spread 37.1
+REPEATED merge {'threads': '4', 'n': '5000000', 'variant': '7'} initial spread 52.7
+REPEATED merge {'threads': '4', 'n': '20000000', 'variant': '7'} initial spread 37.7
+REPEATED merge {'threads': '8', 'n': '1000000', 'variant': '7'} initial spread 70.8
+REPEATED merge {'threads': '8', 'n': '10000', 'variant': '7'} initial spread 54.5
+REPEATED merge {'threads': '4', 'n': '1000000', 'variant': '7'} initial spread 36.9
+REPEATED merge {'threads': '8', 'n': '20000000', 'variant': '7'} initial spread 31.9
+REPEATED merge {'threads': '2', 'n': '20000000', 'variant': '7'} initial spread 82.1
+REPEATED merge {'threads': '4', 'n': '10000', 'variant': '7'} initial spread 26.3
+REPEATED merge {'threads': '8', 'n': '5000000', 'variant': '7'} initial spread 47.8
+REPEATED merge {'threads': '2', 'n': '1000000', 'variant': '7'} initial spread 40.1
+REPEATED merge {'threads': '1', 'n': '5000000', 'variant': '7'} initial spread 31.8
+REPEATED merge {'threads': '1', 'n': '100000', 'variant': '7'} initial spread 50.6
+REPEATED merge {'threads': '1', 'n': '1000', 'variant': '7'} initial spread 57.2
+REPEATED merge {'threads': '2', 'n': '100000', 'variant': '7'} initial spread 43.0
+REPEATED merge {'threads': '8', 'n': '100000', 'variant': '7'} initial spread 40.8
+REPEATED merge {'threads': '8', 'n': '1000', 'variant': '7'} initial spread 37.9
+REPEATED merge {'threads': '2', 'n': '5000000', 'variant': '7'} initial spread 27.3
+REPEATED merge {'threads': '4', 'n': '1000', 'variant': '7'} initial spread 17.0
+REPEATED merge {'threads': '2', 'n': '1000', 'variant': '7'} initial spread 223.2
+REPEATED merge {'threads': '1', 'n': '20000000', 'variant': '7'} initial spread 75.5
+REPEATED merge {'threads': '1', 'n': '1000000', 'variant': '7'} initial spread 49.1
+REPEATED merge {'threads': '1', 'n': '10000', 'variant': '7'} initial spread 86.1
+REPEATED merge {'threads': '4', 'n': '100000', 'variant': '7'} initial spread 21.2
+ADAPTIVE_REPEATS_COMPLETE 82

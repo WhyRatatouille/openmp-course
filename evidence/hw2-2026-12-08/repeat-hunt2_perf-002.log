@@ -1,0 +1,7 @@
+bench.py: 1 конфигураций x 5 повторов = 5 запусков
+[1/5] threads=1 impl=hunt2 n=1000000 rep=1: time=0.02445 s result=0.74751100
+[2/5] threads=1 impl=hunt2 n=1000000 rep=2: time=0.02353 s result=0.74751100
+[3/5] threads=1 impl=hunt2 n=1000000 rep=3: time=0.027 s result=0.74751100
+[4/5] threads=1 impl=hunt2 n=1000000 rep=4: time=0.0242 s result=0.74751100
+[5/5] threads=1 impl=hunt2 n=1000000 rep=5: time=0.03222 s result=0.74751100
+bench.py: записано в results/repeats/hunt2_perf-002.csv (+ hunt2_perf-002.meta.json)

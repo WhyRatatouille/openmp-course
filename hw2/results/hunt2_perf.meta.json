@@ -1,0 +1,129 @@
+{
+  "created": "2026-12-08T00:18:38",
+  "hostname": "LAPTOP-N96PR75M",
+  "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "processor": "x86_64",
+  "cpu_count_logical": 20,
+  "python": "3.12.3",
+  "cmd": "./build/{impl} {n}",
+  "threads": [
+    1,
+    2,
+    4,
+    8
+  ],
+  "set": {
+    "impl": [
+      "hunt2",
+      "fix2"
+    ],
+    "n": [
+      "1000000"
+    ]
+  },
+  "env_sweep": {},
+  "repeat": 5,
+  "warmup": 1,
+  "omp_env": {
+    "OMP_PROC_BIND": "FALSE",
+    "OMP_DYNAMIC": "FALSE",
+    "OMP_STACKSIZE": "512M"
+  },
+  "argv": [
+    "../tools/bench.py",
+    "--cmd",
+    "./build/{impl} {n}",
+    "--threads",
+    "1,2,4,8",
+    "--set",
+    "impl=hunt2,fix2",
+    "--set",
+    "n=1000000",
+    "--repeat",
+    "5",
+    "--warmup",
+    "1",
+    "--shuffle",
+    "--out",
+    "results/hunt2_perf.csv"
+  ],
+  "adaptive_repeats": [
+    {
+      "dataset": "hunt2_perf",
+      "config": {
+        "threads": "2",
+        "impl": "fix2",
+        "n": "1000000"
+      },
+      "initial_spread_pct": 17.93655499555292,
+      "raw": "results/repeats/hunt2_perf-000.csv",
+      "log": "evidence/hw2-2026-12-08/repeat-hunt2_perf-000.log"
+    },
+    {
+      "dataset": "hunt2_perf",
+      "config": {
+        "threads": "8",
+        "impl": "fix2",
+        "n": "1000000"
+      },
+      "initial_spread_pct": 17.730844793713164,
+      "raw": "results/repeats/hunt2_perf-001.csv",
+      "log": "evidence/hw2-2026-12-08/repeat-hunt2_perf-001.log"
+    },
+    {
+      "dataset": "hunt2_perf",
+      "config": {
+        "threads": "1",
+        "impl": "hunt2",
+        "n": "1000000"
+      },
+      "initial_spread_pct": 12.30888030888032,
+      "raw": "results/repeats/hunt2_perf-002.csv",
+      "log": "evidence/hw2-2026-12-08/repeat-hunt2_perf-002.log"
+    },
+    {
+      "dataset": "hunt2_perf",
+      "config": {
+        "threads": "4",
+        "impl": "fix2",
+        "n": "1000000"
+      },
+      "initial_spread_pct": 20.979356697071545,
+      "raw": "results/repeats/hunt2_perf-003.csv",
+      "log": "evidence/hw2-2026-12-08/repeat-hunt2_perf-003.log"
+    },
+    {
+      "dataset": "hunt2_perf",
+      "config": {
+        "threads": "1",
+        "impl": "fix2",
+        "n": "1000000"
+      },
+      "initial_spread_pct": 12.2224050008225,
+      "raw": "results/repeats/hunt2_perf-004.csv",
+      "log": "evidence/hw2-2026-12-08/repeat-hunt2_perf-004.log"
+    },
+    {
+      "dataset": "hunt2_perf",
+      "config": {
+        "threads": "4",
+        "impl": "hunt2",
+        "n": "1000000"
+      },
+      "initial_spread_pct": 14.62517782653775,
+      "raw": "results/repeats/hunt2_perf-005.csv",
+      "log": "evidence/hw2-2026-12-08/repeat-hunt2_perf-005.log"
+    },
+    {
+      "dataset": "hunt2_perf",
+      "config": {
+        "threads": "2",
+        "impl": "hunt2",
+        "n": "1000000"
+      },
+      "initial_spread_pct": 51.75856571171605,
+      "raw": "results/repeats/hunt2_perf-006.csv",
+      "log": "evidence/hw2-2026-12-08/repeat-hunt2_perf-006.log"
+    }
+  ]
+}

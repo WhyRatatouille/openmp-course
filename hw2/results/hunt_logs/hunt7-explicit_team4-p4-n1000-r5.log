@@ -1,0 +1,53 @@
+сумма 499500 (ожидалось 499500)
+RESULT 499500.0
+TIME 0.064479
+/usr/bin/llvm-symbolizer-18: error: '[stack]': No such file or directory
+==================
+WARNING: ThreadSanitizer: data race (pid=1973)
+  Read of size 4 at 0x7fffffffdd3c by thread T1:
+    #0 main.omp_outlined_debug__ /home/dimin/openmp/hw2-experiment-lT9NMu6j/hw2/build/hunt7_team4.c:35:21 (hunt7_team4_tsan+0xdeee3) (BuildId: d56f983d5317b97d92b8d323a8158057c2468a64)
+    #1 main.omp_outlined /home/dimin/openmp/hw2-experiment-lT9NMu6j/hw2/build/hunt7_team4.c:23:5 (hunt7_team4_tsan+0xdeee3)
+    #2 __kmp_invoke_microtask <null> (libomp.so.5+0xe1122) (BuildId: e3b8758546c7ebf80540d24c1db9c78c57e4b817)
+    #3 main /home/dimin/openmp/hw2-experiment-lT9NMu6j/hw2/build/hunt7_team4.c:23:5 (hunt7_team4_tsan+0xded44) (BuildId: d56f983d5317b97d92b8d323a8158057c2468a64)
+
+  Previous write of size 4 at 0x7fffffffdd3c by main thread:
+    #0 main.omp_outlined_debug__ /home/dimin/openmp/hw2-experiment-lT9NMu6j/hw2/build/hunt7_team4.c:28:19 (hunt7_team4_tsan+0xdee95) (BuildId: d56f983d5317b97d92b8d323a8158057c2468a64)
+    #1 main.omp_outlined /home/dimin/openmp/hw2-experiment-lT9NMu6j/hw2/build/hunt7_team4.c:23:5 (hunt7_team4_tsan+0xdee95)
+    #2 __kmp_invoke_microtask <null> (libomp.so.5+0xe1122) (BuildId: e3b8758546c7ebf80540d24c1db9c78c57e4b817)
+    #3 main /home/dimin/openmp/hw2-experiment-lT9NMu6j/hw2/build/hunt7_team4.c:23:5 (hunt7_team4_tsan+0xded44) (BuildId: d56f983d5317b97d92b8d323a8158057c2468a64)
+
+  Location is stack of main thread.
+
+  Location is global '??' at 0x7ffffffde000 ([stack]+0x1fd3c)
+
+  Thread T1 (tid=1975, running) created by main thread at:
+    #0 pthread_create <null> (hunt7_team4_tsan+0x6065f) (BuildId: d56f983d5317b97d92b8d323a8158057c2468a64)
+    #1 <null> <null> (libomp.so.5+0xb8f46) (BuildId: e3b8758546c7ebf80540d24c1db9c78c57e4b817)
+
+SUMMARY: ThreadSanitizer: data race /home/dimin/openmp/hw2-experiment-lT9NMu6j/hw2/build/hunt7_team4.c:35:21 in main.omp_outlined_debug__
+==================
+==================
+WARNING: ThreadSanitizer: data race (pid=1973)
+  Read of size 8 at 0x729000000000 by thread T1:
+    #0 main.omp_outlined_debug__ /home/dimin/openmp/hw2-experiment-lT9NMu6j/hw2/build/hunt7_team4.c:38:47 (hunt7_team4_tsan+0xdef17) (BuildId: d56f983d5317b97d92b8d323a8158057c2468a64)
+    #1 main.omp_outlined /home/dimin/openmp/hw2-experiment-lT9NMu6j/hw2/build/hunt7_team4.c:23:5 (hunt7_team4_tsan+0xdef17)
+    #2 __kmp_invoke_microtask <null> (libomp.so.5+0xe1122) (BuildId: e3b8758546c7ebf80540d24c1db9c78c57e4b817)
+    #3 main /home/dimin/openmp/hw2-experiment-lT9NMu6j/hw2/build/hunt7_team4.c:23:5 (hunt7_team4_tsan+0xded44) (BuildId: d56f983d5317b97d92b8d323a8158057c2468a64)
+
+  Previous write of size 8 at 0x729000000000 by main thread:
+    #0 main.omp_outlined_debug__ /home/dimin/openmp/hw2-experiment-lT9NMu6j/hw2/build/hunt7_team4.c:27:50 (hunt7_team4_tsan+0xdee75) (BuildId: d56f983d5317b97d92b8d323a8158057c2468a64)
+    #1 main.omp_outlined /home/dimin/openmp/hw2-experiment-lT9NMu6j/hw2/build/hunt7_team4.c:23:5 (hunt7_team4_tsan+0xdee75)
+    #2 __kmp_invoke_microtask <null> (libomp.so.5+0xe1122) (BuildId: e3b8758546c7ebf80540d24c1db9c78c57e4b817)
+    #3 main /home/dimin/openmp/hw2-experiment-lT9NMu6j/hw2/build/hunt7_team4.c:23:5 (hunt7_team4_tsan+0xded44) (BuildId: d56f983d5317b97d92b8d323a8158057c2468a64)
+
+  Location is heap block of size 8000 at 0x729000000000 allocated by main thread:
+    #0 malloc <null> (hunt7_team4_tsan+0x5ecb0) (BuildId: d56f983d5317b97d92b8d323a8158057c2468a64)
+    #1 main /home/dimin/openmp/hw2-experiment-lT9NMu6j/hw2/build/hunt7_team4.c:18:20 (hunt7_team4_tsan+0xdecbf) (BuildId: d56f983d5317b97d92b8d323a8158057c2468a64)
+
+  Thread T1 (tid=1975, running) created by main thread at:
+    #0 pthread_create <null> (hunt7_team4_tsan+0x6065f) (BuildId: d56f983d5317b97d92b8d323a8158057c2468a64)
+    #1 <null> <null> (libomp.so.5+0xb8f46) (BuildId: e3b8758546c7ebf80540d24c1db9c78c57e4b817)
+
+SUMMARY: ThreadSanitizer: data race /home/dimin/openmp/hw2-experiment-lT9NMu6j/hw2/build/hunt7_team4.c:38:47 in main.omp_outlined_debug__
+==================
+ThreadSanitizer: reported 2 warnings

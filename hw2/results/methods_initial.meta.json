@@ -1,0 +1,57 @@
+{
+  "created": "2026-12-08T00:18:13",
+  "hostname": "LAPTOP-N96PR75M",
+  "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "processor": "x86_64",
+  "cpu_count_logical": 20,
+  "python": "3.12.3",
+  "cmd": "./build/cic 7 {method} {n}",
+  "threads": [
+    1,
+    2,
+    4,
+    6,
+    8,
+    14,
+    20,
+    40
+  ],
+  "set": {
+    "method": [
+      "seq",
+      "critical",
+      "atomic",
+      "private",
+      "reduction"
+    ],
+    "n": [
+      "5000000"
+    ]
+  },
+  "env_sweep": {},
+  "repeat": 5,
+  "warmup": 1,
+  "omp_env": {
+    "OMP_PROC_BIND": "FALSE",
+    "OMP_DYNAMIC": "FALSE",
+    "OMP_STACKSIZE": "512M"
+  },
+  "argv": [
+    "../tools/bench.py",
+    "--cmd",
+    "./build/cic 7 {method} {n}",
+    "--threads",
+    "1,2,4,6,8,14,20,40",
+    "--set",
+    "method=seq,critical,atomic,private,reduction",
+    "--set",
+    "n=5000000",
+    "--repeat",
+    "5",
+    "--warmup",
+    "1",
+    "--shuffle",
+    "--out",
+    "results/methods.csv"
+  ]
+}

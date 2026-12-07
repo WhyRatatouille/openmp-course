@@ -1,0 +1,46 @@
+python3 tools/require_forecast.py
+Committed numeric prediction verified.
+python3 ../tools/bench.py --cmd "./build/{impl} {n}" --threads 1,2,4,8 --set impl=hunt2,fix2 --set n=1000000 --repeat 5 --warmup 1 --shuffle --out results/hunt2_perf.csv
+bench.py: 8 конфигураций x 5 повторов = 40 запусков
+[1/40] threads=4 impl=fix2 n=1000000 rep=1: time=0.002005 s result=0.74652700
+[2/40] threads=4 impl=fix2 n=1000000 rep=2: time=0.002406 s result=0.74652700
+[3/40] threads=4 impl=fix2 n=1000000 rep=3: time=0.002092 s result=0.74652700
+[4/40] threads=4 impl=fix2 n=1000000 rep=4: time=0.001969 s result=0.74652700
+[5/40] threads=4 impl=fix2 n=1000000 rep=5: time=0.002083 s result=0.74652700
+[6/40] threads=8 impl=hunt2 n=1000000 rep=1: time=0.1109 s result=0.74772100
+[7/40] threads=8 impl=hunt2 n=1000000 rep=2: time=0.1141 s result=0.74726500
+[8/40] threads=8 impl=hunt2 n=1000000 rep=3: time=0.1166 s result=0.74698100
+[9/40] threads=8 impl=hunt2 n=1000000 rep=4: time=0.1137 s result=0.74734100
+[10/40] threads=8 impl=hunt2 n=1000000 rep=5: time=0.117 s result=0.74737000
+[11/40] threads=4 impl=hunt2 n=1000000 rep=1: time=0.08546 s result=0.74714500
+[12/40] threads=4 impl=hunt2 n=1000000 rep=2: time=0.0881 s result=0.74742700
+[13/40] threads=4 impl=hunt2 n=1000000 rep=3: time=0.07597 s result=0.74679700
+[14/40] threads=4 impl=hunt2 n=1000000 rep=4: time=0.08295 s result=0.74756700
+[15/40] threads=4 impl=hunt2 n=1000000 rep=5: time=0.08072 s result=0.74753600
+[16/40] threads=2 impl=hunt2 n=1000000 rep=1: time=0.2202 s result=0.74722600
+[17/40] threads=2 impl=hunt2 n=1000000 rep=2: time=0.1854 s result=0.74739300
+[18/40] threads=2 impl=hunt2 n=1000000 rep=3: time=0.2412 s result=0.74703000
+[19/40] threads=2 impl=hunt2 n=1000000 rep=4: time=0.2993 s result=0.74707300
+[20/40] threads=2 impl=hunt2 n=1000000 rep=5: time=0.193 s result=0.74711300
+[21/40] threads=1 impl=fix2 n=1000000 rep=1: time=0.006591 s result=0.74652700
+[22/40] threads=1 impl=fix2 n=1000000 rep=2: time=0.005969 s result=0.74652700
+[23/40] threads=1 impl=fix2 n=1000000 rep=3: time=0.006295 s result=0.74652700
+[24/40] threads=1 impl=fix2 n=1000000 rep=4: time=0.006079 s result=0.74652700
+[25/40] threads=1 impl=fix2 n=1000000 rep=5: time=0.005848 s result=0.74652700
+[26/40] threads=1 impl=hunt2 n=1000000 rep=1: time=0.02432 s result=0.74751100
+[27/40] threads=1 impl=hunt2 n=1000000 rep=2: time=0.02498 s result=0.74751100
+[28/40] threads=1 impl=hunt2 n=1000000 rep=3: time=0.0259 s result=0.74751100
+[29/40] threads=1 impl=hunt2 n=1000000 rep=4: time=0.02751 s result=0.74751100
+[30/40] threads=1 impl=hunt2 n=1000000 rep=5: time=0.02678 s result=0.74751100
+[31/40] threads=2 impl=fix2 n=1000000 rep=1: time=0.002967 s result=0.74652700
+[32/40] threads=2 impl=fix2 n=1000000 rep=2: time=0.003562 s result=0.74652700
+[33/40] threads=2 impl=fix2 n=1000000 rep=3: time=0.003429 s result=0.74652700
+[34/40] threads=2 impl=fix2 n=1000000 rep=4: time=0.003373 s result=0.74652700
+[35/40] threads=2 impl=fix2 n=1000000 rep=5: time=0.002957 s result=0.74652700
+[36/40] threads=8 impl=fix2 n=1000000 rep=1: time=0.00202 s result=0.74652700
+[37/40] threads=8 impl=fix2 n=1000000 rep=2: time=0.001896 s result=0.74652700
+[38/40] threads=8 impl=fix2 n=1000000 rep=3: time=0.002103 s result=0.74652700
+[39/40] threads=8 impl=fix2 n=1000000 rep=4: time=0.002257 s result=0.74652700
+[40/40] threads=8 impl=fix2 n=1000000 rep=5: time=0.002036 s result=0.74652700
+bench.py: ВНИМАНИЕ: при параметрах {'impl': 'hunt2', 'n': '1000000'} программа выдала разные RESULT: 0.74679700, 0.74698100, 0.74703000, 0.74707300, 0.74711300. Это гонка или неассоциативность сложения? Разберитесь.
+bench.py: записано в results/hunt2_perf.csv (+ hunt2_perf.meta.json)

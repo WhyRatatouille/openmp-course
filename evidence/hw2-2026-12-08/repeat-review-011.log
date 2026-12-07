@@ -1,0 +1,7 @@
+bench.py: 1 конфигураций x 5 повторов = 5 запусков
+[1/5] threads=14 v=10 method=custom n=500000 rep=1: time=0.005642 s result=207.2726753324
+[2/5] threads=14 v=10 method=custom n=500000 rep=2: time=0.006921 s result=207.2726753324
+[3/5] threads=14 v=10 method=custom n=500000 rep=3: time=0.006262 s result=207.2726753324
+[4/5] threads=14 v=10 method=custom n=500000 rep=4: time=0.006277 s result=207.2726753324
+[5/5] threads=14 v=10 method=custom n=500000 rep=5: time=0.005857 s result=207.2726753324
+bench.py: записано в results/repeats/review-011.csv (+ review-011.meta.json)

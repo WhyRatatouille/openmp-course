@@ -1,0 +1,7 @@
+python3 ../tools/plot.py results/methods.csv --kind time --group method --logy -o plots/methods_time.png
+plot.py: сохранено plots/methods_time.png
+python3 ../tools/plot.py results/methods.csv --kind speedup --group method -o plots/methods_speedup.png
+plot.py: сохранено plots/methods_speedup.png
+python3 ../tools/plot.py results/sigma.csv --kind time --x sigma --group method --no-ideal -o plots/sigma_time.png
+plot.py: сохранено plots/sigma_time.png
+python3 tools/analyze.py

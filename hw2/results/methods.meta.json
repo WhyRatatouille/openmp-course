@@ -1,0 +1,334 @@
+{
+  "created": "2026-12-08T00:18:13",
+  "hostname": "LAPTOP-N96PR75M",
+  "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "processor": "x86_64",
+  "cpu_count_logical": 20,
+  "python": "3.12.3",
+  "cmd": "./build/cic 7 {method} {n}",
+  "threads": [
+    1,
+    2,
+    4,
+    6,
+    8,
+    14,
+    20,
+    40
+  ],
+  "set": {
+    "method": [
+      "seq",
+      "critical",
+      "atomic",
+      "private",
+      "reduction"
+    ],
+    "n": [
+      "5000000"
+    ]
+  },
+  "env_sweep": {},
+  "repeat": 5,
+  "warmup": 1,
+  "omp_env": {
+    "OMP_PROC_BIND": "FALSE",
+    "OMP_DYNAMIC": "FALSE",
+    "OMP_STACKSIZE": "512M"
+  },
+  "argv": [
+    "../tools/bench.py",
+    "--cmd",
+    "./build/cic 7 {method} {n}",
+    "--threads",
+    "1,2,4,6,8,14,20,40",
+    "--set",
+    "method=seq,critical,atomic,private,reduction",
+    "--set",
+    "n=5000000",
+    "--repeat",
+    "5",
+    "--warmup",
+    "1",
+    "--shuffle",
+    "--out",
+    "results/methods.csv"
+  ],
+  "adaptive_repeats": [
+    {
+      "dataset": "methods",
+      "config": {
+        "threads": "6",
+        "method": "seq",
+        "n": "5000000"
+      },
+      "initial_spread_pct": 12.644046094750323,
+      "raw": "results/repeats/methods-000.csv",
+      "log": "evidence/hw2-2026-12-08/repeat-methods-000.log"
+    },
+    {
+      "dataset": "methods",
+      "config": {
+        "threads": "1",
+        "method": "private",
+        "n": "5000000"
+      },
+      "initial_spread_pct": 30.616113744075825,
+      "raw": "results/repeats/methods-001.csv",
+      "log": "evidence/hw2-2026-12-08/repeat-methods-001.log"
+    },
+    {
+      "dataset": "methods",
+      "config": {
+        "threads": "1",
+        "method": "seq",
+        "n": "5000000"
+      },
+      "initial_spread_pct": 22.880658436214,
+      "raw": "results/repeats/methods-002.csv",
+      "log": "evidence/hw2-2026-12-08/repeat-methods-002.log"
+    },
+    {
+      "dataset": "methods",
+      "config": {
+        "threads": "40",
+        "method": "seq",
+        "n": "5000000"
+      },
+      "initial_spread_pct": 22.80167061745117,
+      "raw": "results/repeats/methods-003.csv",
+      "log": "evidence/hw2-2026-12-08/repeat-methods-003.log"
+    },
+    {
+      "dataset": "methods",
+      "config": {
+        "threads": "4",
+        "method": "seq",
+        "n": "5000000"
+      },
+      "initial_spread_pct": 31.558782012502512,
+      "raw": "results/repeats/methods-004.csv",
+      "log": "evidence/hw2-2026-12-08/repeat-methods-004.log"
+    },
+    {
+      "dataset": "methods",
+      "config": {
+        "threads": "1",
+        "method": "atomic",
+        "n": "5000000"
+      },
+      "initial_spread_pct": 10.289891290765965,
+      "raw": "results/repeats/methods-005.csv",
+      "log": "evidence/hw2-2026-12-08/repeat-methods-005.log"
+    },
+    {
+      "dataset": "methods",
+      "config": {
+        "threads": "14",
+        "method": "critical",
+        "n": "5000000"
+      },
+      "initial_spread_pct": 31.205167025902263,
+      "raw": "results/repeats/methods-006.csv",
+      "log": "evidence/hw2-2026-12-08/repeat-methods-006.log"
+    },
+    {
+      "dataset": "methods",
+      "config": {
+        "threads": "6",
+        "method": "atomic",
+        "n": "5000000"
+      },
+      "initial_spread_pct": 12.113418633061146,
+      "raw": "results/repeats/methods-007.csv",
+      "log": "evidence/hw2-2026-12-08/repeat-methods-007.log"
+    },
+    {
+      "dataset": "methods",
+      "config": {
+        "threads": "20",
+        "method": "seq",
+        "n": "5000000"
+      },
+      "initial_spread_pct": 16.55172413793104,
+      "raw": "results/repeats/methods-008.csv",
+      "log": "evidence/hw2-2026-12-08/repeat-methods-008.log"
+    },
+    {
+      "dataset": "methods",
+      "config": {
+        "threads": "4",
+        "method": "critical",
+        "n": "5000000"
+      },
+      "initial_spread_pct": 16.192590959038494,
+      "raw": "results/repeats/methods-009.csv",
+      "log": "evidence/hw2-2026-12-08/repeat-methods-009.log"
+    },
+    {
+      "dataset": "methods",
+      "config": {
+        "threads": "8",
+        "method": "private",
+        "n": "5000000"
+      },
+      "initial_spread_pct": 10.66189131482885,
+      "raw": "results/repeats/methods-010.csv",
+      "log": "evidence/hw2-2026-12-08/repeat-methods-010.log"
+    },
+    {
+      "dataset": "methods",
+      "config": {
+        "threads": "6",
+        "method": "private",
+        "n": "5000000"
+      },
+      "initial_spread_pct": 25.0025979424296,
+      "raw": "results/repeats/methods-011.csv",
+      "log": "evidence/hw2-2026-12-08/repeat-methods-011.log"
+    },
+    {
+      "dataset": "methods",
+      "config": {
+        "threads": "2",
+        "method": "critical",
+        "n": "5000000"
+      },
+      "initial_spread_pct": 13.98684477413,
+      "raw": "results/repeats/methods-012.csv",
+      "log": "evidence/hw2-2026-12-08/repeat-methods-012.log"
+    },
+    {
+      "dataset": "methods",
+      "config": {
+        "threads": "1",
+        "method": "reduction",
+        "n": "5000000"
+      },
+      "initial_spread_pct": 23.68819721801405,
+      "raw": "results/repeats/methods-013.csv",
+      "log": "evidence/hw2-2026-12-08/repeat-methods-013.log"
+    },
+    {
+      "dataset": "methods",
+      "config": {
+        "threads": "6",
+        "method": "critical",
+        "n": "5000000"
+      },
+      "initial_spread_pct": 36.02995690976694,
+      "raw": "results/repeats/methods-014.csv",
+      "log": "evidence/hw2-2026-12-08/repeat-methods-014.log"
+    },
+    {
+      "dataset": "methods",
+      "config": {
+        "threads": "14",
+        "method": "seq",
+        "n": "5000000"
+      },
+      "initial_spread_pct": 13.95109153939849,
+      "raw": "results/repeats/methods-015.csv",
+      "log": "evidence/hw2-2026-12-08/repeat-methods-015.log"
+    },
+    {
+      "dataset": "methods",
+      "config": {
+        "threads": "20",
+        "method": "reduction",
+        "n": "5000000"
+      },
+      "initial_spread_pct": 28.59466128308658,
+      "raw": "results/repeats/methods-016.csv",
+      "log": "evidence/hw2-2026-12-08/repeat-methods-016.log"
+    },
+    {
+      "dataset": "methods",
+      "config": {
+        "threads": "2",
+        "method": "reduction",
+        "n": "5000000"
+      },
+      "initial_spread_pct": 10.037794575366823,
+      "raw": "results/repeats/methods-017.csv",
+      "log": "evidence/hw2-2026-12-08/repeat-methods-017.log"
+    },
+    {
+      "dataset": "methods",
+      "config": {
+        "threads": "4",
+        "method": "reduction",
+        "n": "5000000"
+      },
+      "initial_spread_pct": 15.112540192926044,
+      "raw": "results/repeats/methods-018.csv",
+      "log": "evidence/hw2-2026-12-08/repeat-methods-018.log"
+    },
+    {
+      "dataset": "methods",
+      "config": {
+        "threads": "8",
+        "method": "atomic",
+        "n": "5000000"
+      },
+      "initial_spread_pct": 23.248045486851467,
+      "raw": "results/repeats/methods-019.csv",
+      "log": "evidence/hw2-2026-12-08/repeat-methods-019.log"
+    },
+    {
+      "dataset": "methods",
+      "config": {
+        "threads": "20",
+        "method": "atomic",
+        "n": "5000000"
+      },
+      "initial_spread_pct": 68.06358381502889,
+      "raw": "results/repeats/methods-020.csv",
+      "log": "evidence/hw2-2026-12-08/repeat-methods-020.log"
+    },
+    {
+      "dataset": "methods",
+      "config": {
+        "threads": "2",
+        "method": "seq",
+        "n": "5000000"
+      },
+      "initial_spread_pct": 23.267564966313763,
+      "raw": "results/repeats/methods-021.csv",
+      "log": "evidence/hw2-2026-12-08/repeat-methods-021.log"
+    },
+    {
+      "dataset": "methods",
+      "config": {
+        "threads": "8",
+        "method": "critical",
+        "n": "5000000"
+      },
+      "initial_spread_pct": 33.63039775000858,
+      "raw": "results/repeats/methods-022.csv",
+      "log": "evidence/hw2-2026-12-08/repeat-methods-022.log"
+    },
+    {
+      "dataset": "methods",
+      "config": {
+        "threads": "40",
+        "method": "critical",
+        "n": "5000000"
+      },
+      "initial_spread_pct": 26.59799396642859,
+      "raw": "results/repeats/methods-023.csv",
+      "log": "evidence/hw2-2026-12-08/repeat-methods-023.log"
+    },
+    {
+      "dataset": "methods",
+      "config": {
+        "threads": "20",
+        "method": "critical",
+        "n": "5000000"
+      },
+      "initial_spread_pct": 28.28014356178777,
+      "raw": "results/repeats/methods-024.csv",
+      "log": "evidence/hw2-2026-12-08/repeat-methods-024.log"
+    }
+  ]
+}
