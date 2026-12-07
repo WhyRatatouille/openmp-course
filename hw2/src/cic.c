@@ -1,0 +1,331 @@
+/* cic.c — ДЗ2: перенос заряда частиц на сетку (Cloud-in-Cell), 1D и 2D.
+ * Четыре стратегии CIC и внешний 2D-алгоритм через custom.
+ *
+ *   ./cic V method [N] [sigma]
+ *     V      — номер варианта 1..17 (задаёт размерность, сетку, распределение)
+ *     method — seq | critical | atomic | private | reduction | custom | all | test
+ *     N      — число частиц (0 или нет аргумента: 2e7 в 1D, 1e7 в 2D)
+ *     sigma  — переопределить распределение: 0 = равномерное,
+ *              >0 = гауссов сгусток ширины sigma*L в центре
+ *
+ * Вывод: RESULT <контрольная сумма>, TIME <с> — время только переноса заряда.
+ * Режим test: все методы сравниваются с seq, код возврата 1 при ошибке.
+ * Функции-стратегии возвращают 0 (успех), 1 (ошибка), NOT_IMPL (не реализовано).
+ */
+#include <math.h>
+#include <omp.h>
+#include <stdint.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include "review_adapter.h"
+
+#ifndef M_PI
+#define M_PI 3.14159265358979323846
+#endif
+
+/* ---------- варианты ---------- */
+typedef struct { int dim; int m; char dist; } variant_t;
+static const variant_t VARIANTS[18] = {
+    {0, 0, 0},
+    {1, 1024, 'U'}, {1, 1024, 'G'}, {1, 65536, 'U'}, {1, 65536, 'G'}, {1, 65536, 'C'},
+    {1, 1048576, 'U'}, {1, 1048576, 'G'}, {1, 1048576, 'C'},
+    {2, 64, 'U'}, {2, 64, 'G'}, {2, 512, 'U'}, {2, 512, 'G'}, {2, 512, 'C'},
+    {2, 2048, 'U'}, {2, 2048, 'G'}, {2, 2048, 'C'}, {2, 128, 'C'}};
+
+/* ---------- детерминированный ГСЧ по индексу ---------- */
+static inline uint64_t mix(uint64_t x)
+{
+    x += 0x9E3779B97F4A7C15ULL;
+    x = (x ^ (x >> 30)) * 0xBF58476D1CE4E5B9ULL;
+    x = (x ^ (x >> 27)) * 0x94D049BB133111EBULL;
+    return x ^ (x >> 31);
+}
+static inline double u01(uint64_t k) { return (mix(k) >> 11) * 0x1.0p-53; }
+static inline double gauss(uint64_t k)
+{
+    double r = sqrt(-2.0 * log(1.0 - u01(2 * k)));
+    return r * cos(2.0 * M_PI * u01(2 * k + 1));
+}
+static inline double wrap(double s, int m)
+{
+    s = fmod(s, (double)m);
+    if (s < 0) s += m;
+    if (s >= m) s = 0.0;
+    return s;
+}
+
+/* координата частицы p по оси axis в единицах шага сетки, [0, m) */
+static double coord(long p, int axis, int m, char dist, double sigma)
+{
+    uint64_t k = (uint64_t)p * 4 + axis * 2 + 0x1234567ULL;
+    switch (dist) {
+    case 'U': return wrap(u01(k) * m, m);
+    case 'G': return wrap(0.5 * m + sigma * m * gauss(k), m);
+    default: {                                       /* 'C': 8 кластеров */
+        int c = (int)(mix((uint64_t)p ^ 0xC1u) % 8);
+        double center = u01(1000 + 2 * c + axis) * m;
+        return wrap(center + 0.005 * m * gauss(k), m);
+    }
+    }
+}
+
+/* ---------- данные задачи ---------- */
+typedef struct {
+    int dim, m;
+    long np;
+    double *x, *y;          /* y == NULL в 1D */
+    size_t ng;              /* число узлов сетки: m или m*m */
+} problem_t;
+
+/* Вклад одной частицы: 2 узла в 1D, 4 узла в 2D (периодическая сетка).
+   Эту функцию НЕЛЬЗЯ вызывать параллельно для одной сетки без защиты. */
+static inline void deposit_one(const problem_t *P, long p, double *rho)
+{
+    int m = P->m;
+    double sx = P->x[p];
+    int i = (int)sx;
+    double wx = sx - i;
+    int i1 = (i + 1 == m) ? 0 : i + 1;
+    if (P->dim == 1) {
+        rho[i] += 1.0 - wx;
+        rho[i1] += wx;
+    } else {
+        double sy = P->y[p];
+        int j = (int)sy;
+        double wy = sy - j;
+        int j1 = (j + 1 == m) ? 0 : j + 1;
+        rho[(size_t)i * m + j] += (1.0 - wx) * (1.0 - wy);
+        rho[(size_t)i * m + j1] += (1.0 - wx) * wy;
+        rho[(size_t)i1 * m + j] += wx * (1.0 - wy);
+        rho[(size_t)i1 * m + j1] += wx * wy;
+    }
+}
+
+/* Phases of the explicit private-grid strategy, printed only with CIC_PROFILE=1.
+ * Barriers between phases are included; these are wall-clock phase costs.
+ */
+typedef struct { double init, deposit, merge, release; } phase_t;
+static phase_t private_phase;
+
+/* ---------- стратегии ---------- */
+#define NOT_IMPL 2
+static int dep_seq(const problem_t *P, double *rho)
+{
+    for (long p = 0; p < P->np; p++) deposit_one(P, p, rho);
+    return 0;
+}
+
+/* 1. critical. Реализация: parallel for по частицам; вклад частицы (deposit_one)
+   защитить критической секцией. Ожидайте, что это будет медленно. */
+static int dep_critical(const problem_t *P, double *rho)
+{
+#pragma omp parallel for default(none) shared(P, rho) schedule(static)
+    for (long p = 0; p < P->np; ++p) {
+#pragma omp critical(cic_deposit)
+        deposit_one(P, p, rho);
+    }
+    return 0;
+}
+
+/* 2. atomic. Реализация: parallel for по частицам; каждое из 2 (1D) или 4 (2D)
+   обновлений rho — отдельный #pragma omp atomic. Нельзя просто вызвать
+   deposit_one: внутри неё обновления не атомарные — разверните её код здесь. */
+static int dep_atomic(const problem_t *P, double *rho)
+{
+#pragma omp parallel for default(none) shared(P, rho) schedule(static)
+    for (long p = 0; p < P->np; ++p) {
+        int m = P->m, i = (int)P->x[p];
+        int i1 = i + 1 == m ? 0 : i + 1;
+        double wx = P->x[p] - i;
+        if (P->dim == 1) {
+#pragma omp atomic update
+            rho[i] += 1.0 - wx;
+#pragma omp atomic update
+            rho[i1] += wx;
+        } else {
+            int j = (int)P->y[p], j1 = j + 1 == m ? 0 : j + 1;
+            double wy = P->y[p] - j;
+#pragma omp atomic update
+            rho[(size_t)i*m+j] += (1.0-wx)*(1.0-wy);
+#pragma omp atomic update
+            rho[(size_t)i*m+j1] += (1.0-wx)*wy;
+#pragma omp atomic update
+            rho[(size_t)i1*m+j] += wx*(1.0-wy);
+#pragma omp atomic update
+            rho[(size_t)i1*m+j1] += wx*wy;
+        }
+    }
+    return 0;
+}
+
+/* 3. Приватные сетки. Реализация: у каждого потока своя копия сетки (P->ng узлов),
+   частицы раскладываются в неё без синхронизации, затем копии суммируются
+   в rho. Слияние тоже распараллельте (по узлам). Подумайте, сколько это
+   стоит памяти на вашем варианте и где копию лучше обнулять. */
+static int dep_private(const problem_t *P, double *rho)
+{
+    private_phase = (phase_t){0};
+    double start = omp_get_wtime(), initialized = start, deposited = start, merged = start;
+    int cap = omp_get_max_threads(), actual = 0, failed = 0;
+    double **grids = calloc((size_t)cap, sizeof *grids);
+    if (!grids) return 1;
+#pragma omp parallel default(none) shared(P,rho,grids,actual,failed,initialized,deposited,merged)
+    {
+        int tid = omp_get_thread_num();
+#pragma omp master
+        actual = omp_get_num_threads();
+        grids[tid] = malloc(P->ng * sizeof **grids);
+        if (!grids[tid]) {
+#pragma omp atomic write
+            failed = 1;
+        } else {
+            memset(grids[tid], 0, P->ng * sizeof **grids);
+        }
+#pragma omp barrier
+        /* All workers take the same branch after the allocation barrier. */
+        if (!failed) {
+#pragma omp master
+            initialized = omp_get_wtime();
+#pragma omp barrier
+#pragma omp for schedule(static)
+            for (long p = 0; p < P->np; ++p)
+                deposit_one(P, p, grids[tid]);
+#pragma omp master
+            deposited = omp_get_wtime();
+#pragma omp barrier
+#pragma omp for schedule(static)
+            for (size_t g = 0; g < P->ng; ++g) {
+                double sum = 0.0;
+                for (int t = 0; t < actual; ++t) sum += grids[t][g];
+                rho[g] += sum;
+            }
+#pragma omp master
+            merged = omp_get_wtime();
+        }
+        /* The merge's implicit barrier precedes freeing any input grid. */
+        free(grids[tid]);
+    }
+    free(grids);
+    if (failed) return 1;
+    private_phase = (phase_t){initialized-start, deposited-initialized,
+                             merged-deposited, omp_get_wtime()-merged};
+    return 0;
+}
+
+/* 4. Редукция по массиву (OpenMP 4.5). Реализация: одна директива
+   parallel for с reduction(+ : rho[:ng]). Если на вашем варианте программа
+   падает с Segmentation fault — разберитесь почему (это вопрос защиты). */
+static int dep_reduction(const problem_t *P, double *rho)
+{
+    size_t ng = P->ng;
+#pragma omp parallel for default(none) shared(P) firstprivate(ng) reduction(+:rho[:ng]) schedule(static)
+    for (long p = 0; p < P->np; ++p) deposit_one(P, p, rho);
+    return 0;
+}
+
+/* 5. (Необязательно, бонус) Своя стратегия без atomic и без копий сетки:
+   например, сортировка частиц по полосам сетки и двухцветная раскраска
+   полос («чётные полосы параллельно, потом нечётные»). */
+static int dep_custom(const problem_t *P, double *rho)
+{
+    /* Required external 2D audit kernel, not the optional no-atomic bonus.
+     * It is deliberately not re-labelled as a 1D implementation.
+     */
+    if (P->dim != 2) return NOT_IMPL;
+    return review_deposit_2d(P->m, P->np, P->x, P->y, rho);
+}
+
+/* ---------- инфраструктура ---------- */
+typedef int (*dep_fn)(const problem_t *, double *);
+static const char *NAMES[] = {"seq", "critical", "atomic", "private", "reduction", "custom"};
+static dep_fn FNS[] = {dep_seq, dep_critical, dep_atomic, dep_private, dep_reduction, dep_custom};
+#define NMETH 6
+
+static double checksum(const problem_t *P, const double *rho)
+{
+    double s = 0.0;                    /* «первый момент» — чувствителен к положению */
+    for (size_t g = 0; g < P->ng; g++) s += (double)(g % 1000) * rho[g];
+    return s / P->np;
+}
+
+static double max_diff(const problem_t *P, const double *a, const double *b)
+{
+    double d = 0.0;
+    for (size_t g = 0; g < P->ng; g++) d = fmax(d, fabs(a[g] - b[g]));
+    return d;
+}
+
+int main(int argc, char **argv)
+{
+    if (argc < 3) {
+        fprintf(stderr, "использование: %s V method [N] [sigma]\n", argv[0]);
+        return 2;
+    }
+    int V = atoi(argv[1]);
+    if (V < 1 || V > 17) { fprintf(stderr, "V должен быть 1..17\n"); return 2; }
+    const char *method = argv[2];
+    variant_t var = VARIANTS[V];
+    problem_t P = {.dim = var.dim, .m = var.m};
+    P.np = (argc > 3) ? (long)atof(argv[3]) : 0;
+    if (P.np <= 0) P.np = (var.dim == 1) ? 20000000L : 10000000L;
+    char dist = var.dist;
+    double sigma = 0.02;
+    if (argc > 4) {
+        sigma = atof(argv[4]);
+        dist = sigma > 0 ? 'G' : 'U';
+    }
+    P.ng = (var.dim == 1) ? (size_t)var.m : (size_t)var.m * var.m;
+
+    P.x = malloc(P.np * sizeof *P.x);
+    P.y = (P.dim == 2) ? malloc(P.np * sizeof *P.y) : NULL;
+    if (!P.x || (P.dim == 2 && !P.y)) { free(P.x); free(P.y); return 1; }
+    #pragma omp parallel for
+    for (long p = 0; p < P.np; p++) {
+        P.x[p] = coord(p, 0, P.m, dist, sigma);
+        if (P.dim == 2) P.y[p] = coord(p, 1, P.m, dist, sigma);
+    }
+
+    double *rho = malloc(P.ng * sizeof *rho);
+    double *ref = calloc(P.ng, sizeof *ref);
+    if (!rho || !ref) { free(P.x); free(P.y); free(rho); free(ref); return 1; }
+    int test = strcmp(method, "test") == 0, all = strcmp(method, "all") == 0;
+    printf("V=%d: %dD, сетка %d%s, частиц %ld, распределение %c", V, P.dim, P.m,
+           P.dim == 2 ? "^2" : "", P.np, dist);
+    if (dist == 'G') printf(" (sigma=%g)", sigma);
+    printf(", потоков %d\n", omp_get_max_threads());
+
+    if (test || all) dep_seq(&P, ref);
+    /* допуск: другой порядок сложения меняет младшие биты */
+    double tol = 1e-12 * (double)P.np + 1e-9;
+    int failed = 0, found = 0;
+    for (int k = 0; k < NMETH; k++) {
+        if (!test && !all && strcmp(method, NAMES[k]) != 0) continue;
+        found = 1;
+        memset(rho, 0, P.ng * sizeof *rho);
+        double t0 = omp_get_wtime();
+        int rc = FNS[k](&P, rho);
+        double t = omp_get_wtime() - t0;
+        if (rc == NOT_IMPL) {
+            printf("%-10s не реализовано%s\n", NAMES[k], k == 5 ? " (необязательный метод)" : "");
+            if (k != 5) failed |= test;
+            continue;
+        }
+        if (k == 3 && rc == 0 && getenv("CIC_PROFILE"))
+            printf("PHASE INIT %.9f DEPOSIT %.9f MERGE %.9f RELEASE %.9f\n",
+                   private_phase.init, private_phase.deposit, private_phase.merge, private_phase.release);
+        if (rc) { printf("%-10s ошибка выполнения\n", NAMES[k]); failed = 1; continue; }
+        if (test || all) {
+            double d = max_diff(&P, rho, ref);
+            int ok = d <= tol;
+            failed |= !ok;
+            printf("%-10s %8.4f с  max|rho-ref| = %.2e  %s\n", NAMES[k], t, d, ok ? "OK" : "ОШИБКА");
+        } else {
+            printf("%-10s %8.4f с", NAMES[k], t);
+            printf("\nRESULT %.10f\nTIME %.6f\n", checksum(&P, rho), t);
+        }
+    }
+    if (!found) { fprintf(stderr, "неизвестный метод %s\n", method); return 2; }
+    free(P.x); free(P.y); free(rho); free(ref);
+    return failed;
+}
