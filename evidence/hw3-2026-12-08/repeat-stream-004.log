@@ -1,0 +1,8 @@
+bench.py: 1 конфигураций x 5 повторов = 5 запусков
+[1/5] threads=1 OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=1: time=0.0294 s result=13.7
+[2/5] threads=1 OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=2: time=0.03022 s result=13.3
+[3/5] threads=1 OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=3: time=0.02974 s result=13.5
+[4/5] threads=1 OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=4: time=0.03291 s result=12.2
+[5/5] threads=1 OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=5: time=0.03064 s result=13.1
+bench.py: ВНИМАНИЕ: при параметрах (без параметров) программа выдала разные RESULT: 12.2, 13.1, 13.3, 13.5, 13.7. Это гонка или неассоциативность сложения? Разберитесь.
+bench.py: записано в /home/dimin/openmp/hw3-experiment-4R1BLE85/hw3/results/repeats/stream-004.csv (+ stream-004.meta.json)

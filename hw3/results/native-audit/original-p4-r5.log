@@ -1,0 +1,27 @@
+/usr/bin/llvm-symbolizer-18: error: '[stack]': No such file or directory
+==================
+WARNING: ThreadSanitizer: data race (pid=4843)
+  Write of size 4 at 0x7fffffffdcbc by thread T3:
+    #0 initialize /home/dimin/openmp/hw3-experiment-4R1BLE85/hw3/build/native-audit/c/solution/setup.c:33:13 (original_tsan+0xdf651) (BuildId: 0ce7e3cb53d5e58f7713f1cb4c044160553d28df)
+    #1 main.omp_outlined_debug__ /home/dimin/openmp/hw3-experiment-4R1BLE85/hw3/build/native-audit/c/solution/main.c:30:5 (original_tsan+0xdee23) (BuildId: 0ce7e3cb53d5e58f7713f1cb4c044160553d28df)
+    #2 main.omp_outlined /home/dimin/openmp/hw3-experiment-4R1BLE85/hw3/build/native-audit/c/solution/main.c:28:1 (original_tsan+0xdee23)
+    #3 __kmp_invoke_microtask <null> (libomp.so.5+0xe1122) (BuildId: e3b8758546c7ebf80540d24c1db9c78c57e4b817)
+    #4 main /home/dimin/openmp/hw3-experiment-4R1BLE85/hw3/build/native-audit/c/solution/main.c:28:1 (original_tsan+0xded48) (BuildId: 0ce7e3cb53d5e58f7713f1cb4c044160553d28df)
+
+  Previous write of size 4 at 0x7fffffffdcbc by main thread:
+    #0 initialize /home/dimin/openmp/hw3-experiment-4R1BLE85/hw3/build/native-audit/c/solution/setup.c:57:17 (original_tsan+0xdf73b) (BuildId: 0ce7e3cb53d5e58f7713f1cb4c044160553d28df)
+    #1 main.omp_outlined_debug__ /home/dimin/openmp/hw3-experiment-4R1BLE85/hw3/build/native-audit/c/solution/main.c:30:5 (original_tsan+0xdee23) (BuildId: 0ce7e3cb53d5e58f7713f1cb4c044160553d28df)
+    #2 main.omp_outlined /home/dimin/openmp/hw3-experiment-4R1BLE85/hw3/build/native-audit/c/solution/main.c:28:1 (original_tsan+0xdee23)
+    #3 __kmp_invoke_microtask <null> (libomp.so.5+0xe1122) (BuildId: e3b8758546c7ebf80540d24c1db9c78c57e4b817)
+    #4 main /home/dimin/openmp/hw3-experiment-4R1BLE85/hw3/build/native-audit/c/solution/main.c:28:1 (original_tsan+0xded48) (BuildId: 0ce7e3cb53d5e58f7713f1cb4c044160553d28df)
+
+  Location is stack of main thread.
+
+  Location is global '??' at 0x7ffffffde000 ([stack]+0x1fcbc)
+
+  Thread T3 (tid=4847, running) created by main thread at:
+    #0 pthread_create <null> (original_tsan+0x6068f) (BuildId: 0ce7e3cb53d5e58f7713f1cb4c044160553d28df)
+    #1 <null> <null> (libomp.so.5+0xb8f46) (BuildId: e3b8758546c7ebf80540d24c1db9c78c57e4b817)
+
+SUMMARY: ThreadSanitizer: data race /home/dimin/openmp/hw3-experiment-4R1BLE85/hw3/build/native-audit/c/solution/setup.c:33:13 in initialize
+==================

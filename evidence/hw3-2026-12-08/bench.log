@@ -1,0 +1,581 @@
+make: Entering directory '/home/dimin/openmp/hw3-experiment-4R1BLE85/hw3'
+python3 tools/require_forecast.py
+Текущий прогноз ДЗ3 найден в HEAD.
+OK V=7 p=1: A/B bitwise, external tolerance, convergence
+OK V=7 p=2: A/B bitwise, external tolerance, convergence
+OK V=7 p=4: A/B bitwise, external tolerance, convergence
+OK V=9 p=1: A/B bitwise, external tolerance, convergence
+OK V=9 p=2: A/B bitwise, external tolerance, convergence
+OK V=9 p=4: A/B bitwise, external tolerance, convergence
+OK V=12 p=1: A/B bitwise, external tolerance, convergence
+OK V=12 p=2: A/B bitwise, external tolerance, convergence
+OK V=12 p=4: A/B bitwise, external tolerance, convergence
+OK V=17 p=1: A/B bitwise, external tolerance, convergence
+OK V=17 p=2: A/B bitwise, external tolerance, convergence
+OK V=17 p=4: A/B bitwise, external tolerance, convergence
+gcc -O2 -std=c11 -Wall -Wextra  -fopenmp tools/stability.c -o build/stability  -lm
+OMP_DYNAMIC=FALSE OMP_NUM_THREADS=1 ./build/heat 7 conv 32 > results/convergence.log
+V=7: ГУ D, мода (2,2), a = 1, N = 32, потоков 1
+  N =    32  max ошибка = 1.3315e-03
+  N =    64  max ошибка = 3.4017e-04  порядок 1.969
+  N =   128  max ошибка = 8.5221e-05  порядок 1.997
+RESULT 1.9970
+OMP_DYNAMIC=FALSE OMP_NUM_THREADS=1 ./build/stability > results/stability.log
+r=0.2, N=64, initial perturbation=1e-12, high-mode gain=-0.59903636
+  step=25 max_error=9.8601265051e-05
+  step=50 max_error=1.7907310430e-04
+  step=75 max_error=2.4391555751e-04
+  step=100 max_error=2.9532221608e-04
+  step=125 max_error=3.3521543899e-04
+  step=150 max_error=3.6527768364e-04
+  step=175 max_error=3.8697936854e-04
+  step=200 max_error=4.0160364037e-04
+r=0.3, N=64, initial perturbation=1e-12, high-mode gain=-1.39855455
+  step=25 max_error=2.6208483693e-04
+  step=50 max_error=4.6315401475e-04
+  step=75 max_error=8.4324957666e-02
+  step=100 max_error=3.6977833239e+02
+  step=125 max_error=1.6215366993e+06
+  step=150 max_error=7.1106955517e+09
+  step=175 max_error=3.1181526081e+13
+  step=200 max_error=1.3673592505e+17
+stability verification: OK
+python3 ../tools/bench.py --cmd "./build/stream" --threads 1,2,4,6,8,14,19,20 --repeat 5 --warmup 1 --shuffle --env OMP_DYNAMIC=FALSE --env OMP_PROC_BIND=FALSE --env OMP_PLACES=cores --out results/stream.csv
+bench.py: 8 конфигураций x 5 повторов = 40 запусков
+[1/40] threads=8 OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=1: time=0.008793 s result=45.8
+[2/40] threads=8 OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=2: time=0.008782 s result=45.9
+[3/40] threads=8 OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=3: time=0.008996 s result=44.8
+[4/40] threads=8 OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=4: time=0.009154 s result=44.0
+[5/40] threads=8 OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=5: time=0.008733 s result=46.1
+[6/40] threads=14 OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=1: time=0.009489 s result=42.4
+[7/40] threads=14 OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=2: time=0.009752 s result=41.3
+[8/40] threads=14 OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=3: time=0.009561 s result=42.1
+[9/40] threads=14 OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=4: time=0.008893 s result=45.3
+[10/40] threads=14 OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=5: time=0.009702 s result=41.5
+[11/40] threads=2 OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=1: time=0.01304 s result=30.9
+[12/40] threads=2 OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=2: time=0.01305 s result=30.9
+[13/40] threads=2 OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=3: time=0.01326 s result=30.4
+[14/40] threads=2 OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=4: time=0.0134 s result=30.1
+[15/40] threads=2 OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=5: time=0.01316 s result=30.6
+[16/40] threads=6 OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=1: time=0.007726 s result=52.1
+[17/40] threads=6 OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=2: time=0.00752 s result=53.5
+[18/40] threads=6 OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=3: time=0.007492 s result=53.7
+[19/40] threads=6 OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=4: time=0.007499 s result=53.7
+[20/40] threads=6 OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=5: time=0.007732 s result=52.1
+[21/40] threads=1 OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=1: time=0.0176 s result=22.9
+[22/40] threads=1 OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=2: time=0.01766 s result=22.8
+[23/40] threads=1 OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=3: time=0.01764 s result=22.8
+[24/40] threads=1 OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=4: time=0.01961 s result=20.5
+[25/40] threads=1 OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=5: time=0.01806 s result=22.3
+[26/40] threads=4 OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=1: time=0.008751 s result=46.0
+[27/40] threads=4 OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=2: time=0.008784 s result=45.8
+[28/40] threads=4 OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=3: time=0.008716 s result=46.2
+[29/40] threads=4 OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=4: time=0.008804 s result=45.7
+[30/40] threads=4 OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=5: time=0.008503 s result=47.4
+[31/40] threads=19 OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=1: time=0.009045 s result=44.5
+[32/40] threads=19 OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=2: time=0.009112 s result=44.2
+[33/40] threads=19 OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=3: time=0.00913 s result=44.1
+[34/40] threads=19 OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=4: time=0.009483 s result=42.5
+[35/40] threads=19 OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=5: time=0.00887 s result=45.4
+[36/40] threads=20 OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=1: time=0.008785 s result=45.8
+[37/40] threads=20 OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=2: time=0.008816 s result=45.7
+[38/40] threads=20 OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=3: time=0.008779 s result=45.9
+[39/40] threads=20 OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=4: time=0.008851 s result=45.5
+[40/40] threads=20 OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=5: time=0.01068 s result=37.7
+bench.py: ВНИМАНИЕ: при параметрах (без параметров) программа выдала разные RESULT: 20.5, 22.3, 22.8, 22.9, 30.1. Это гонка или неассоциативность сложения? Разберитесь.
+bench.py: записано в results/stream.csv (+ stream.meta.json)
+python3 ../tools/bench.py --cmd "./build/heat 7 {method} strong 50" --set method=seq,A,B,external --threads 1,2,4,6,8,14,19,20 --repeat 5 --warmup 1 --shuffle --env OMP_DYNAMIC=FALSE --env OMP_PROC_BIND=FALSE --env OMP_PLACES=cores --out results/strong.csv
+bench.py: 32 конфигураций x 5 повторов = 160 запусков
+[1/160] threads=8 method=B OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=1: time=0.2389 s result=4.0829672976e-11
+[2/160] threads=8 method=B OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=2: time=0.2208 s result=4.0829672976e-11
+[3/160] threads=8 method=B OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=3: time=0.2429 s result=4.0829672976e-11
+[4/160] threads=8 method=B OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=4: time=0.2621 s result=4.0829672976e-11
+[5/160] threads=8 method=B OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=5: time=0.2475 s result=4.0829672976e-11
+[6/160] threads=8 method=seq OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=1: time=0.7545 s result=4.0829672976e-11
+[7/160] threads=8 method=seq OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=2: time=0.706 s result=4.0829672976e-11
+[8/160] threads=8 method=seq OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=3: time=0.7016 s result=4.0829672976e-11
+[9/160] threads=8 method=seq OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=4: time=0.7139 s result=4.0829672976e-11
+[10/160] threads=8 method=seq OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=5: time=0.684 s result=4.0829672976e-11
+[11/160] threads=2 method=B OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=1: time=0.3822 s result=4.0829672976e-11
+[12/160] threads=2 method=B OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=2: time=0.3724 s result=4.0829672976e-11
+[13/160] threads=2 method=B OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=3: time=0.3511 s result=4.0829672976e-11
+[14/160] threads=2 method=B OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=4: time=0.3981 s result=4.0829672976e-11
+[15/160] threads=2 method=B OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=5: time=0.4128 s result=4.0829672976e-11
+[16/160] threads=14 method=external OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=1: time=0.2614 s result=4.0829672976e-11
+[17/160] threads=14 method=external OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=2: time=0.268 s result=4.0829672976e-11
+[18/160] threads=14 method=external OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=3: time=0.2658 s result=4.0829672976e-11
+[19/160] threads=14 method=external OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=4: time=0.2691 s result=4.0829672976e-11
+[20/160] threads=14 method=external OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=5: time=0.2665 s result=4.0829672976e-11
+[21/160] threads=14 method=seq OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=1: time=0.7386 s result=4.0829672976e-11
+[22/160] threads=14 method=seq OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=2: time=0.7815 s result=4.0829672976e-11
+[23/160] threads=14 method=seq OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=3: time=0.7381 s result=4.0829672976e-11
+[24/160] threads=14 method=seq OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=4: time=0.7481 s result=4.0829672976e-11
+[25/160] threads=14 method=seq OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=5: time=0.7385 s result=4.0829672976e-11
+[26/160] threads=8 method=external OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=1: time=0.3304 s result=4.0829672976e-11
+[27/160] threads=8 method=external OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=2: time=0.3378 s result=4.0829672976e-11
+[28/160] threads=8 method=external OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=3: time=0.3368 s result=4.0829672976e-11
+[29/160] threads=8 method=external OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=4: time=0.3438 s result=4.0829672976e-11
+[30/160] threads=8 method=external OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=5: time=0.3432 s result=4.0829672976e-11
+[31/160] threads=2 method=A OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=1: time=0.3794 s result=4.0829672976e-11
+[32/160] threads=2 method=A OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=2: time=0.3773 s result=4.0829672976e-11
+[33/160] threads=2 method=A OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=3: time=0.4098 s result=4.0829672976e-11
+[34/160] threads=2 method=A OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=4: time=0.3858 s result=4.0829672976e-11
+[35/160] threads=2 method=A OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=5: time=0.4029 s result=4.0829672976e-11
+[36/160] threads=19 method=seq OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=1: time=0.6864 s result=4.0829672976e-11
+[37/160] threads=19 method=seq OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=2: time=0.6854 s result=4.0829672976e-11
+[38/160] threads=19 method=seq OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=3: time=0.7002 s result=4.0829672976e-11
+[39/160] threads=19 method=seq OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=4: time=0.7033 s result=4.0829672976e-11
+[40/160] threads=19 method=seq OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=5: time=0.6895 s result=4.0829672976e-11
+[41/160] threads=6 method=external OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=1: time=0.2855 s result=4.0829672976e-11
+[42/160] threads=6 method=external OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=2: time=0.2646 s result=4.0829672976e-11
+[43/160] threads=6 method=external OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=3: time=0.2653 s result=4.0829672976e-11
+[44/160] threads=6 method=external OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=4: time=0.2656 s result=4.0829672976e-11
+[45/160] threads=6 method=external OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=5: time=0.2775 s result=4.0829672976e-11
+[46/160] threads=8 method=A OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=1: time=0.2537 s result=4.0829672976e-11
+[47/160] threads=8 method=A OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=2: time=0.2567 s result=4.0829672976e-11
+[48/160] threads=8 method=A OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=3: time=0.2519 s result=4.0829672976e-11
+[49/160] threads=8 method=A OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=4: time=0.2517 s result=4.0829672976e-11
+[50/160] threads=8 method=A OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=5: time=0.274 s result=4.0829672976e-11
+[51/160] threads=2 method=external OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=1: time=0.5861 s result=4.0829672976e-11
+[52/160] threads=2 method=external OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=2: time=0.5717 s result=4.0829672976e-11
+[53/160] threads=2 method=external OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=3: time=0.5575 s result=4.0829672976e-11
+[54/160] threads=2 method=external OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=4: time=0.5752 s result=4.0829672976e-11
+[55/160] threads=2 method=external OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=5: time=0.5844 s result=4.0829672976e-11
+[56/160] threads=1 method=external OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=1: time=1.131 s result=4.0829672976e-11
+[57/160] threads=1 method=external OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=2: time=1.206 s result=4.0829672976e-11
+[58/160] threads=1 method=external OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=3: time=1.162 s result=4.0829672976e-11
+[59/160] threads=1 method=external OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=4: time=1.149 s result=4.0829672976e-11
+[60/160] threads=1 method=external OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=5: time=1.099 s result=4.0829672976e-11
+[61/160] threads=1 method=B OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=1: time=0.6586 s result=4.0829672976e-11
+[62/160] threads=1 method=B OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=2: time=0.6716 s result=4.0829672976e-11
+[63/160] threads=1 method=B OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=3: time=0.641 s result=4.0829672976e-11
+[64/160] threads=1 method=B OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=4: time=0.6247 s result=4.0829672976e-11
+[65/160] threads=1 method=B OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=5: time=0.639 s result=4.0829672976e-11
+[66/160] threads=14 method=A OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=1: time=0.2239 s result=4.0829672976e-11
+[67/160] threads=14 method=A OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=2: time=0.22 s result=4.0829672976e-11
+[68/160] threads=14 method=A OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=3: time=0.2104 s result=4.0829672976e-11
+[69/160] threads=14 method=A OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=4: time=0.2354 s result=4.0829672976e-11
+[70/160] threads=14 method=A OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=5: time=0.2387 s result=4.0829672976e-11
+[71/160] threads=20 method=seq OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=1: time=0.7038 s result=4.0829672976e-11
+[72/160] threads=20 method=seq OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=2: time=0.6774 s result=4.0829672976e-11
+[73/160] threads=20 method=seq OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=3: time=0.6355 s result=4.0829672976e-11
+[74/160] threads=20 method=seq OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=4: time=0.6684 s result=4.0829672976e-11
+[75/160] threads=20 method=seq OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=5: time=0.622 s result=4.0829672976e-11
+[76/160] threads=20 method=external OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=1: time=0.2692 s result=4.0829672976e-11
+[77/160] threads=20 method=external OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=2: time=0.254 s result=4.0829672976e-11
+[78/160] threads=20 method=external OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=3: time=0.2637 s result=4.0829672976e-11
+[79/160] threads=20 method=external OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=4: time=0.2454 s result=4.0829672976e-11
+[80/160] threads=20 method=external OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=5: time=0.2788 s result=4.0829672976e-11
+[81/160] threads=4 method=A OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=1: time=0.2438 s result=4.0829672976e-11
+[82/160] threads=4 method=A OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=2: time=0.2543 s result=4.0829672976e-11
+[83/160] threads=4 method=A OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=3: time=0.2539 s result=4.0829672976e-11
+[84/160] threads=4 method=A OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=4: time=0.2341 s result=4.0829672976e-11
+[85/160] threads=4 method=A OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=5: time=0.2562 s result=4.0829672976e-11
+[86/160] threads=6 method=seq OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=1: time=0.7179 s result=4.0829672976e-11
+[87/160] threads=6 method=seq OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=2: time=0.6508 s result=4.0829672976e-11
+[88/160] threads=6 method=seq OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=3: time=0.7095 s result=4.0829672976e-11
+[89/160] threads=6 method=seq OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=4: time=0.6463 s result=4.0829672976e-11
+[90/160] threads=6 method=seq OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=5: time=0.6638 s result=4.0829672976e-11
+[91/160] threads=20 method=A OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=1: time=0.2164 s result=4.0829672976e-11
+[92/160] threads=20 method=A OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=2: time=0.2384 s result=4.0829672976e-11
+[93/160] threads=20 method=A OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=3: time=0.2586 s result=4.0829672976e-11
+[94/160] threads=20 method=A OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=4: time=0.22 s result=4.0829672976e-11
+[95/160] threads=20 method=A OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=5: time=0.2268 s result=4.0829672976e-11
+[96/160] threads=4 method=external OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=1: time=0.3329 s result=4.0829672976e-11
+[97/160] threads=4 method=external OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=2: time=0.3803 s result=4.0829672976e-11
+[98/160] threads=4 method=external OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=3: time=0.3503 s result=4.0829672976e-11
+[99/160] threads=4 method=external OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=4: time=0.327 s result=4.0829672976e-11
+[100/160] threads=4 method=external OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=5: time=0.3224 s result=4.0829672976e-11
+[101/160] threads=14 method=B OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=1: time=0.2368 s result=4.0829672976e-11
+[102/160] threads=14 method=B OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=2: time=0.2362 s result=4.0829672976e-11
+[103/160] threads=14 method=B OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=3: time=0.2256 s result=4.0829672976e-11
+[104/160] threads=14 method=B OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=4: time=0.2276 s result=4.0829672976e-11
+[105/160] threads=14 method=B OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=5: time=0.2245 s result=4.0829672976e-11
+[106/160] threads=19 method=A OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=1: time=0.2279 s result=4.0829672976e-11
+[107/160] threads=19 method=A OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=2: time=0.2244 s result=4.0829672976e-11
+[108/160] threads=19 method=A OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=3: time=0.2203 s result=4.0829672976e-11
+[109/160] threads=19 method=A OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=4: time=0.223 s result=4.0829672976e-11
+[110/160] threads=19 method=A OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=5: time=0.2221 s result=4.0829672976e-11
+[111/160] threads=4 method=seq OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=1: time=0.6971 s result=4.0829672976e-11
+[112/160] threads=4 method=seq OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=2: time=0.6746 s result=4.0829672976e-11
+[113/160] threads=4 method=seq OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=3: time=0.6321 s result=4.0829672976e-11
+[114/160] threads=4 method=seq OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=4: time=0.6054 s result=4.0829672976e-11
+[115/160] threads=4 method=seq OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=5: time=0.6148 s result=4.0829672976e-11
+[116/160] threads=1 method=A OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=1: time=0.6301 s result=4.0829672976e-11
+[117/160] threads=1 method=A OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=2: time=0.5906 s result=4.0829672976e-11
+[118/160] threads=1 method=A OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=3: time=0.5267 s result=4.0829672976e-11
+[119/160] threads=1 method=A OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=4: time=0.6441 s result=4.0829672976e-11
+[120/160] threads=1 method=A OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=5: time=0.6579 s result=4.0829672976e-11
+[121/160] threads=19 method=B OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=1: time=0.2275 s result=4.0829672976e-11
+[122/160] threads=19 method=B OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=2: time=0.2234 s result=4.0829672976e-11
+[123/160] threads=19 method=B OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=3: time=0.2162 s result=4.0829672976e-11
+[124/160] threads=19 method=B OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=4: time=0.2349 s result=4.0829672976e-11
+[125/160] threads=19 method=B OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=5: time=0.2188 s result=4.0829672976e-11
+[126/160] threads=6 method=B OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=1: time=0.2081 s result=4.0829672976e-11
+[127/160] threads=6 method=B OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=2: time=0.1923 s result=4.0829672976e-11
+[128/160] threads=6 method=B OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=3: time=0.1883 s result=4.0829672976e-11
+[129/160] threads=6 method=B OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=4: time=0.1844 s result=4.0829672976e-11
+[130/160] threads=6 method=B OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=5: time=0.1886 s result=4.0829672976e-11
+[131/160] threads=2 method=seq OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=1: time=0.6426 s result=4.0829672976e-11
+[132/160] threads=2 method=seq OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=2: time=0.6193 s result=4.0829672976e-11
+[133/160] threads=2 method=seq OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=3: time=0.6011 s result=4.0829672976e-11
+[134/160] threads=2 method=seq OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=4: time=0.6307 s result=4.0829672976e-11
+[135/160] threads=2 method=seq OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=5: time=0.5942 s result=4.0829672976e-11
+[136/160] threads=19 method=external OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=1: time=0.2442 s result=4.0829672976e-11
+[137/160] threads=19 method=external OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=2: time=0.2553 s result=4.0829672976e-11
+[138/160] threads=19 method=external OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=3: time=0.2608 s result=4.0829672976e-11
+[139/160] threads=19 method=external OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=4: time=0.2394 s result=4.0829672976e-11
+[140/160] threads=19 method=external OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=5: time=0.2499 s result=4.0829672976e-11
+[141/160] threads=1 method=seq OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=1: time=0.629 s result=4.0829672976e-11
+[142/160] threads=1 method=seq OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=2: time=0.604 s result=4.0829672976e-11
+[143/160] threads=1 method=seq OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=3: time=0.6024 s result=4.0829672976e-11
+[144/160] threads=1 method=seq OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=4: time=0.593 s result=4.0829672976e-11
+[145/160] threads=1 method=seq OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=5: time=0.6208 s result=4.0829672976e-11
+[146/160] threads=4 method=B OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=1: time=0.256 s result=4.0829672976e-11
+[147/160] threads=4 method=B OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=2: time=0.2855 s result=4.0829672976e-11
+[148/160] threads=4 method=B OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=3: time=0.2534 s result=4.0829672976e-11
+[149/160] threads=4 method=B OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=4: time=0.2192 s result=4.0829672976e-11
+[150/160] threads=4 method=B OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=5: time=0.2265 s result=4.0829672976e-11
+[151/160] threads=6 method=A OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=1: time=0.2129 s result=4.0829672976e-11
+[152/160] threads=6 method=A OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=2: time=0.2 s result=4.0829672976e-11
+[153/160] threads=6 method=A OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=3: time=0.2226 s result=4.0829672976e-11
+[154/160] threads=6 method=A OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=4: time=0.2231 s result=4.0829672976e-11
+[155/160] threads=6 method=A OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=5: time=0.1942 s result=4.0829672976e-11
+[156/160] threads=20 method=B OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=1: time=0.2921 s result=4.0829672976e-11
+[157/160] threads=20 method=B OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=2: time=0.2523 s result=4.0829672976e-11
+[158/160] threads=20 method=B OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=3: time=0.2339 s result=4.0829672976e-11
+[159/160] threads=20 method=B OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=4: time=0.2251 s result=4.0829672976e-11
+[160/160] threads=20 method=B OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=5: time=0.2734 s result=4.0829672976e-11
+bench.py: записано в results/strong.csv (+ strong.meta.json)
+python3 ../tools/bench.py --cmd "./build/heat 7 {method} weak 50" --set method=A,B --threads 1,2,4,6,8,14,19,20 --repeat 5 --warmup 1 --shuffle --env OMP_DYNAMIC=FALSE --env OMP_PROC_BIND=FALSE --env OMP_PLACES=cores --out results/weak.csv
+bench.py: 16 конфигураций x 5 повторов = 80 запусков
+[1/80] threads=2 method=A OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=1: time=0.1461 s result=2.0667856315e-10
+[2/80] threads=2 method=A OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=2: time=0.1417 s result=2.0667856315e-10
+[3/80] threads=2 method=A OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=3: time=0.1502 s result=2.0667856315e-10
+[4/80] threads=2 method=A OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=4: time=0.1585 s result=2.0667856315e-10
+[5/80] threads=2 method=A OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=5: time=0.1577 s result=2.0667856315e-10
+[6/80] threads=1 method=B OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=1: time=0.1182 s result=8.2691342662e-10
+[7/80] threads=1 method=B OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=2: time=0.1309 s result=8.2691342662e-10
+[8/80] threads=1 method=B OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=3: time=0.1224 s result=8.2691342662e-10
+[9/80] threads=1 method=B OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=4: time=0.1408 s result=8.2691342662e-10
+[10/80] threads=1 method=B OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=5: time=0.1243 s result=8.2691342662e-10
+[11/80] threads=19 method=B OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=1: time=0.9605 s result=2.2913893005e-12
+[12/80] threads=19 method=B OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=2: time=0.9592 s result=2.2913893005e-12
+[13/80] threads=19 method=B OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=3: time=0.9751 s result=2.2913893005e-12
+[14/80] threads=19 method=B OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=4: time=0.9463 s result=2.2913893005e-12
+[15/80] threads=19 method=B OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=5: time=1.07 s result=2.2913893005e-12
+[16/80] threads=1 method=A OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=1: time=0.1402 s result=8.2691342662e-10
+[17/80] threads=1 method=A OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=2: time=0.1588 s result=8.2691342662e-10
+[18/80] threads=1 method=A OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=3: time=0.1245 s result=8.2691342662e-10
+[19/80] threads=1 method=A OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=4: time=0.1296 s result=8.2691342662e-10
+[20/80] threads=1 method=A OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=5: time=0.1263 s result=8.2691342662e-10
+[21/80] threads=14 method=A OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=1: time=0.7293 s result=4.2202907835e-12
+[22/80] threads=14 method=A OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=2: time=0.7145 s result=4.2202907835e-12
+[23/80] threads=14 method=A OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=3: time=0.719 s result=4.2202907835e-12
+[24/80] threads=14 method=A OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=4: time=0.743 s result=4.2202907835e-12
+[25/80] threads=14 method=A OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=5: time=0.7343 s result=4.2202907835e-12
+[26/80] threads=4 method=A OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=1: time=0.218 s result=5.1696535941e-11
+[27/80] threads=4 method=A OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=2: time=0.2195 s result=5.1696535941e-11
+[28/80] threads=4 method=A OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=3: time=0.2283 s result=5.1696535941e-11
+[29/80] threads=4 method=A OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=4: time=0.2428 s result=5.1696535941e-11
+[30/80] threads=4 method=A OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=5: time=0.2163 s result=5.1696535941e-11
+[31/80] threads=6 method=B OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=1: time=0.2994 s result=2.2973400959e-11
+[32/80] threads=6 method=B OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=2: time=0.2803 s result=2.2973400959e-11
+[33/80] threads=6 method=B OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=3: time=0.2685 s result=2.2973400959e-11
+[34/80] threads=6 method=B OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=4: time=0.287 s result=2.2973400959e-11
+[35/80] threads=6 method=B OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=5: time=0.2484 s result=2.2973400959e-11
+[36/80] threads=19 method=A OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=1: time=1.02 s result=2.2913893005e-12
+[37/80] threads=19 method=A OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=2: time=0.9635 s result=2.2913893005e-12
+[38/80] threads=19 method=A OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=3: time=1.108 s result=2.2913893005e-12
+[39/80] threads=19 method=A OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=4: time=1.024 s result=2.2913893005e-12
+[40/80] threads=19 method=A OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=5: time=1.18 s result=2.2913893005e-12
+[41/80] threads=8 method=B OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=1: time=0.4463 s result=1.2919443293e-11
+[42/80] threads=8 method=B OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=2: time=0.4524 s result=1.2919443293e-11
+[43/80] threads=8 method=B OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=3: time=0.4477 s result=1.2919443293e-11
+[44/80] threads=8 method=B OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=4: time=0.4618 s result=1.2919443293e-11
+[45/80] threads=8 method=B OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=5: time=0.4425 s result=1.2919443293e-11
+[46/80] threads=20 method=B OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=1: time=1.128 s result=2.0676793611e-12
+[47/80] threads=20 method=B OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=2: time=1.035 s result=2.0676793611e-12
+[48/80] threads=20 method=B OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=3: time=1.035 s result=2.0676793611e-12
+[49/80] threads=20 method=B OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=4: time=1.021 s result=2.0676793611e-12
+[50/80] threads=20 method=B OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=5: time=1.023 s result=2.0676793611e-12
+[51/80] threads=2 method=B OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=1: time=0.1819 s result=2.0667856315e-10
+[52/80] threads=2 method=B OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=2: time=0.1767 s result=2.0667856315e-10
+[53/80] threads=2 method=B OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=3: time=0.1495 s result=2.0667856315e-10
+[54/80] threads=2 method=B OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=4: time=0.1488 s result=2.0667856315e-10
+[55/80] threads=2 method=B OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=5: time=0.1452 s result=2.0667856315e-10
+[56/80] threads=14 method=B OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=1: time=0.748 s result=4.2202907835e-12
+[57/80] threads=14 method=B OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=2: time=0.748 s result=4.2202907835e-12
+[58/80] threads=14 method=B OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=3: time=0.7208 s result=4.2202907835e-12
+[59/80] threads=14 method=B OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=4: time=0.7538 s result=4.2202907835e-12
+[60/80] threads=14 method=B OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=5: time=0.7344 s result=4.2202907835e-12
+[61/80] threads=20 method=A OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=1: time=1.154 s result=2.0676793611e-12
+[62/80] threads=20 method=A OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=2: time=1.172 s result=2.0676793611e-12
+[63/80] threads=20 method=A OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=3: time=1.087 s result=2.0676793611e-12
+[64/80] threads=20 method=A OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=4: time=1.008 s result=2.0676793611e-12
+[65/80] threads=20 method=A OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=5: time=1.092 s result=2.0676793611e-12
+[66/80] threads=8 method=A OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=1: time=0.4565 s result=1.2919443293e-11
+[67/80] threads=8 method=A OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=2: time=0.4374 s result=1.2919443293e-11
+[68/80] threads=8 method=A OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=3: time=0.4089 s result=1.2919443293e-11
+[69/80] threads=8 method=A OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=4: time=0.4475 s result=1.2919443293e-11
+[70/80] threads=8 method=A OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=5: time=0.3922 s result=1.2919443293e-11
+[71/80] threads=6 method=A OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=1: time=0.2811 s result=2.2973400959e-11
+[72/80] threads=6 method=A OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=2: time=0.3308 s result=2.2973400959e-11
+[73/80] threads=6 method=A OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=3: time=0.2835 s result=2.2973400959e-11
+[74/80] threads=6 method=A OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=4: time=0.3145 s result=2.2973400959e-11
+[75/80] threads=6 method=A OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=5: time=0.2479 s result=2.2973400959e-11
+[76/80] threads=4 method=B OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=1: time=0.2266 s result=5.1696535941e-11
+[77/80] threads=4 method=B OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=2: time=0.2294 s result=5.1696535941e-11
+[78/80] threads=4 method=B OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=3: time=0.2101 s result=5.1696535941e-11
+[79/80] threads=4 method=B OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=4: time=0.2107 s result=5.1696535941e-11
+[80/80] threads=4 method=B OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=5: time=0.2086 s result=5.1696535941e-11
+bench.py: ВНИМАНИЕ: при параметрах {'method': 'A'} программа выдала разные RESULT: 1.2919443293e-11, 2.0667856315e-10, 2.0676793611e-12, 2.2913893005e-12, 2.2973400959e-11. Это гонка или неассоциативность сложения? Разберитесь.
+bench.py: ВНИМАНИЕ: при параметрах {'method': 'B'} программа выдала разные RESULT: 1.2919443293e-11, 2.0667856315e-10, 2.0676793611e-12, 2.2913893005e-12, 2.2973400959e-11. Это гонка или неассоциативность сложения? Разберитесь.
+bench.py: записано в results/weak.csv (+ weak.meta.json)
+python3 ../tools/bench.py --cmd "./build/heat 7 {method} 128 5000" --set method=A,B,external --threads 1,2,4,6,8,14,19,20 --repeat 5 --warmup 1 --shuffle --env OMP_DYNAMIC=FALSE --env OMP_PROC_BIND=FALSE --env OMP_PLACES=cores --out results/small.csv
+bench.py: 24 конфигураций x 5 повторов = 120 запусков
+[1/120] threads=8 method=external OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=1: time=0.06207 s result=1.0935517866e-05
+[2/120] threads=8 method=external OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=2: time=0.06556 s result=1.0935517866e-05
+[3/120] threads=8 method=external OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=3: time=0.07051 s result=1.0935517866e-05
+[4/120] threads=8 method=external OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=4: time=0.0856 s result=1.0935517866e-05
+[5/120] threads=8 method=external OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=5: time=0.06601 s result=1.0935517866e-05
+[6/120] threads=6 method=A OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=1: time=0.03838 s result=1.0935517866e-05
+[7/120] threads=6 method=A OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=2: time=0.0226 s result=1.0935517866e-05
+[8/120] threads=6 method=A OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=3: time=0.03272 s result=1.0935517866e-05
+[9/120] threads=6 method=A OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=4: time=0.03607 s result=1.0935517866e-05
+[10/120] threads=6 method=A OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=5: time=0.02338 s result=1.0935517866e-05
+[11/120] threads=8 method=B OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=1: time=0.01995 s result=1.0935517866e-05
+[12/120] threads=8 method=B OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=2: time=0.01953 s result=1.0935517866e-05
+[13/120] threads=8 method=B OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=3: time=0.01981 s result=1.0935517866e-05
+[14/120] threads=8 method=B OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=4: time=0.03147 s result=1.0935517866e-05
+[15/120] threads=8 method=B OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=5: time=0.03293 s result=1.0935517866e-05
+[16/120] threads=2 method=A OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=1: time=0.03838 s result=1.0935517866e-05
+[17/120] threads=2 method=A OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=2: time=0.03651 s result=1.0935517866e-05
+[18/120] threads=2 method=A OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=3: time=0.03831 s result=1.0935517866e-05
+[19/120] threads=2 method=A OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=4: time=0.05214 s result=1.0935517866e-05
+[20/120] threads=2 method=A OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=5: time=0.03685 s result=1.0935517866e-05
+[21/120] threads=6 method=external OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=1: time=0.06183 s result=1.0935517866e-05
+[22/120] threads=6 method=external OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=2: time=0.04672 s result=1.0935517866e-05
+[23/120] threads=6 method=external OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=3: time=0.06591 s result=1.0935517866e-05
+[24/120] threads=6 method=external OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=4: time=0.0956 s result=1.0935517866e-05
+[25/120] threads=6 method=external OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=5: time=0.06128 s result=1.0935517866e-05
+[26/120] threads=19 method=external OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=1: time=0.05338 s result=1.0935517866e-05
+[27/120] threads=19 method=external OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=2: time=0.0425 s result=1.0935517866e-05
+[28/120] threads=19 method=external OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=3: time=0.04402 s result=1.0935517866e-05
+[29/120] threads=19 method=external OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=4: time=0.06157 s result=1.0935517866e-05
+[30/120] threads=19 method=external OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=5: time=0.04849 s result=1.0935517866e-05
+[31/120] threads=2 method=B OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=1: time=0.03852 s result=1.0935517866e-05
+[32/120] threads=2 method=B OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=2: time=0.0391 s result=1.0935517866e-05
+[33/120] threads=2 method=B OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=3: time=0.03934 s result=1.0935517866e-05
+[34/120] threads=2 method=B OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=4: time=0.03923 s result=1.0935517866e-05
+[35/120] threads=2 method=B OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=5: time=0.03942 s result=1.0935517866e-05
+[36/120] threads=2 method=external OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=1: time=0.09107 s result=1.0935517866e-05
+[37/120] threads=2 method=external OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=2: time=0.09092 s result=1.0935517866e-05
+[38/120] threads=2 method=external OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=3: time=0.09105 s result=1.0935517866e-05
+[39/120] threads=2 method=external OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=4: time=0.1262 s result=1.0935517866e-05
+[40/120] threads=2 method=external OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=5: time=0.09007 s result=1.0935517866e-05
+[41/120] threads=1 method=A OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=1: time=0.07002 s result=1.0935517866e-05
+[42/120] threads=1 method=A OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=2: time=0.09218 s result=1.0935517866e-05
+[43/120] threads=1 method=A OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=3: time=0.07003 s result=1.0935517866e-05
+[44/120] threads=1 method=A OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=4: time=0.0645 s result=1.0935517866e-05
+[45/120] threads=1 method=A OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=5: time=0.0662 s result=1.0935517866e-05
+[46/120] threads=20 method=A OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=1: time=0.1407 s result=1.0935517866e-05
+[47/120] threads=20 method=A OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=2: time=0.1605 s result=1.0935517866e-05
+[48/120] threads=20 method=A OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=3: time=0.1463 s result=1.0935517866e-05
+[49/120] threads=20 method=A OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=4: time=0.05683 s result=1.0935517866e-05
+[50/120] threads=20 method=A OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=5: time=0.02193 s result=1.0935517866e-05
+[51/120] threads=14 method=A OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=1: time=0.02072 s result=1.0935517866e-05
+[52/120] threads=14 method=A OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=2: time=0.03964 s result=1.0935517866e-05
+[53/120] threads=14 method=A OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=3: time=0.01998 s result=1.0935517866e-05
+[54/120] threads=14 method=A OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=4: time=0.02056 s result=1.0935517866e-05
+[55/120] threads=14 method=A OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=5: time=0.0196 s result=1.0935517866e-05
+[56/120] threads=4 method=A OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=1: time=0.02362 s result=1.0935517866e-05
+[57/120] threads=4 method=A OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=2: time=0.02543 s result=1.0935517866e-05
+[58/120] threads=4 method=A OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=3: time=0.02152 s result=1.0935517866e-05
+[59/120] threads=4 method=A OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=4: time=0.02207 s result=1.0935517866e-05
+[60/120] threads=4 method=A OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=5: time=0.02257 s result=1.0935517866e-05
+[61/120] threads=20 method=external OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=1: time=0.05804 s result=1.0935517866e-05
+[62/120] threads=20 method=external OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=2: time=0.1657 s result=1.0935517866e-05
+[63/120] threads=20 method=external OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=3: time=0.2156 s result=1.0935517866e-05
+[64/120] threads=20 method=external OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=4: time=0.05507 s result=1.0935517866e-05
+[65/120] threads=20 method=external OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=5: time=0.05324 s result=1.0935517866e-05
+[66/120] threads=19 method=A OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=1: time=0.02274 s result=1.0935517866e-05
+[67/120] threads=19 method=A OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=2: time=0.02205 s result=1.0935517866e-05
+[68/120] threads=19 method=A OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=3: time=0.02286 s result=1.0935517866e-05
+[69/120] threads=19 method=A OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=4: time=0.03528 s result=1.0935517866e-05
+[70/120] threads=19 method=A OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=5: time=0.05759 s result=1.0935517866e-05
+[71/120] threads=1 method=B OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=1: time=0.06982 s result=1.0935517866e-05
+[72/120] threads=1 method=B OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=2: time=0.06722 s result=1.0935517866e-05
+[73/120] threads=1 method=B OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=3: time=0.0697 s result=1.0935517866e-05
+[74/120] threads=1 method=B OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=4: time=0.0642 s result=1.0935517866e-05
+[75/120] threads=1 method=B OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=5: time=0.07379 s result=1.0935517866e-05
+[76/120] threads=1 method=external OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=1: time=0.187 s result=1.0935517866e-05
+[77/120] threads=1 method=external OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=2: time=0.1703 s result=1.0935517866e-05
+[78/120] threads=1 method=external OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=3: time=0.1628 s result=1.0935517866e-05
+[79/120] threads=1 method=external OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=4: time=0.1823 s result=1.0935517866e-05
+[80/120] threads=1 method=external OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=5: time=0.1675 s result=1.0935517866e-05
+[81/120] threads=19 method=B OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=1: time=0.01441 s result=1.0935517866e-05
+[82/120] threads=19 method=B OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=2: time=0.07402 s result=1.0935517866e-05
+[83/120] threads=19 method=B OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=3: time=0.01595 s result=1.0935517866e-05
+[84/120] threads=19 method=B OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=4: time=0.016 s result=1.0935517866e-05
+[85/120] threads=19 method=B OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=5: time=0.04051 s result=1.0935517866e-05
+[86/120] threads=8 method=A OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=1: time=0.03659 s result=1.0935517866e-05
+[87/120] threads=8 method=A OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=2: time=0.02147 s result=1.0935517866e-05
+[88/120] threads=8 method=A OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=3: time=0.02633 s result=1.0935517866e-05
+[89/120] threads=8 method=A OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=4: time=0.02415 s result=1.0935517866e-05
+[90/120] threads=8 method=A OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=5: time=0.02288 s result=1.0935517866e-05
+[91/120] threads=14 method=external OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=1: time=0.05221 s result=1.0935517866e-05
+[92/120] threads=14 method=external OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=2: time=0.04767 s result=1.0935517866e-05
+[93/120] threads=14 method=external OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=3: time=0.04872 s result=1.0935517866e-05
+[94/120] threads=14 method=external OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=4: time=0.04958 s result=1.0935517866e-05
+[95/120] threads=14 method=external OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=5: time=0.05767 s result=1.0935517866e-05
+[96/120] threads=20 method=B OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=1: time=0.1473 s result=1.0935517866e-05
+[97/120] threads=20 method=B OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=2: time=0.2569 s result=1.0935517866e-05
+[98/120] threads=20 method=B OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=3: time=1.041 s result=1.0935517866e-05
+[99/120] threads=20 method=B OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=4: time=0.6341 s result=1.0935517866e-05
+[100/120] threads=20 method=B OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=5: time=0.1484 s result=1.0935517866e-05
+[101/120] threads=4 method=external OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=1: time=0.124 s result=1.0935517866e-05
+[102/120] threads=4 method=external OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=2: time=0.1287 s result=1.0935517866e-05
+[103/120] threads=4 method=external OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=3: time=0.1227 s result=1.0935517866e-05
+[104/120] threads=4 method=external OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=4: time=0.1201 s result=1.0935517866e-05
+[105/120] threads=4 method=external OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=5: time=0.1264 s result=1.0935517866e-05
+[106/120] threads=6 method=B OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=1: time=0.04409 s result=1.0935517866e-05
+[107/120] threads=6 method=B OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=2: time=0.04321 s result=1.0935517866e-05
+[108/120] threads=6 method=B OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=3: time=0.04549 s result=1.0935517866e-05
+[109/120] threads=6 method=B OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=4: time=0.05139 s result=1.0935517866e-05
+[110/120] threads=6 method=B OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=5: time=0.04998 s result=1.0935517866e-05
+[111/120] threads=4 method=B OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=1: time=0.06856 s result=1.0935517866e-05
+[112/120] threads=4 method=B OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=2: time=0.1217 s result=1.0935517866e-05
+[113/120] threads=4 method=B OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=3: time=0.09953 s result=1.0935517866e-05
+[114/120] threads=4 method=B OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=4: time=0.0788 s result=1.0935517866e-05
+[115/120] threads=4 method=B OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=5: time=0.07604 s result=1.0935517866e-05
+[116/120] threads=14 method=B OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=1: time=0.1438 s result=1.0935517866e-05
+[117/120] threads=14 method=B OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=2: time=0.07996 s result=1.0935517866e-05
+[118/120] threads=14 method=B OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=3: time=0.08799 s result=1.0935517866e-05
+[119/120] threads=14 method=B OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=4: time=0.1044 s result=1.0935517866e-05
+[120/120] threads=14 method=B OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=5: time=0.163 s result=1.0935517866e-05
+bench.py: записано в results/small.csv (+ small.meta.json)
+python3 ../tools/bench.py --cmd "./build/heat 7 B strong 50" --threads 1,2,4,6,8,14,19,20 --repeat 5 --warmup 1 --shuffle --env OMP_DYNAMIC=FALSE --env OMP_PROC_BIND="false;close;spread" --env OMP_PLACES=cores --out results/bind.csv
+bench.py: 24 конфигураций x 5 повторов = 120 запусков
+[1/120] threads=4 OMP_DYNAMIC=FALSE OMP_PROC_BIND=close OMP_PLACES=cores rep=1: time=0.5694 s result=4.0829672976e-11
+[2/120] threads=4 OMP_DYNAMIC=FALSE OMP_PROC_BIND=close OMP_PLACES=cores rep=2: time=0.5739 s result=4.0829672976e-11
+[3/120] threads=4 OMP_DYNAMIC=FALSE OMP_PROC_BIND=close OMP_PLACES=cores rep=3: time=0.6128 s result=4.0829672976e-11
+[4/120] threads=4 OMP_DYNAMIC=FALSE OMP_PROC_BIND=close OMP_PLACES=cores rep=4: time=0.826 s result=4.0829672976e-11
+[5/120] threads=4 OMP_DYNAMIC=FALSE OMP_PROC_BIND=close OMP_PLACES=cores rep=5: time=1.23 s result=4.0829672976e-11
+[6/120] threads=8 OMP_DYNAMIC=FALSE OMP_PROC_BIND=spread OMP_PLACES=cores rep=1: time=0.6658 s result=4.0829672976e-11
+[7/120] threads=8 OMP_DYNAMIC=FALSE OMP_PROC_BIND=spread OMP_PLACES=cores rep=2: time=0.7192 s result=4.0829672976e-11
+[8/120] threads=8 OMP_DYNAMIC=FALSE OMP_PROC_BIND=spread OMP_PLACES=cores rep=3: time=0.6063 s result=4.0829672976e-11
+[9/120] threads=8 OMP_DYNAMIC=FALSE OMP_PROC_BIND=spread OMP_PLACES=cores rep=4: time=0.5456 s result=4.0829672976e-11
+[10/120] threads=8 OMP_DYNAMIC=FALSE OMP_PROC_BIND=spread OMP_PLACES=cores rep=5: time=0.5892 s result=4.0829672976e-11
+[11/120] threads=8 OMP_DYNAMIC=FALSE OMP_PROC_BIND=false OMP_PLACES=cores rep=1: time=0.647 s result=4.0829672976e-11
+[12/120] threads=8 OMP_DYNAMIC=FALSE OMP_PROC_BIND=false OMP_PLACES=cores rep=2: time=0.611 s result=4.0829672976e-11
+[13/120] threads=8 OMP_DYNAMIC=FALSE OMP_PROC_BIND=false OMP_PLACES=cores rep=3: time=0.4813 s result=4.0829672976e-11
+[14/120] threads=8 OMP_DYNAMIC=FALSE OMP_PROC_BIND=false OMP_PLACES=cores rep=4: time=0.5427 s result=4.0829672976e-11
+[15/120] threads=8 OMP_DYNAMIC=FALSE OMP_PROC_BIND=false OMP_PLACES=cores rep=5: time=0.5588 s result=4.0829672976e-11
+[16/120] threads=6 OMP_DYNAMIC=FALSE OMP_PROC_BIND=spread OMP_PLACES=cores rep=1: time=0.5607 s result=4.0829672976e-11
+[17/120] threads=6 OMP_DYNAMIC=FALSE OMP_PROC_BIND=spread OMP_PLACES=cores rep=2: time=0.5147 s result=4.0829672976e-11
+[18/120] threads=6 OMP_DYNAMIC=FALSE OMP_PROC_BIND=spread OMP_PLACES=cores rep=3: time=0.5009 s result=4.0829672976e-11
+[19/120] threads=6 OMP_DYNAMIC=FALSE OMP_PROC_BIND=spread OMP_PLACES=cores rep=4: time=0.4706 s result=4.0829672976e-11
+[20/120] threads=6 OMP_DYNAMIC=FALSE OMP_PROC_BIND=spread OMP_PLACES=cores rep=5: time=0.4917 s result=4.0829672976e-11
+[21/120] threads=20 OMP_DYNAMIC=FALSE OMP_PROC_BIND=spread OMP_PLACES=cores rep=1: time=0.645 s result=4.0829672976e-11
+[22/120] threads=20 OMP_DYNAMIC=FALSE OMP_PROC_BIND=spread OMP_PLACES=cores rep=2: time=0.5978 s result=4.0829672976e-11
+[23/120] threads=20 OMP_DYNAMIC=FALSE OMP_PROC_BIND=spread OMP_PLACES=cores rep=3: time=0.5676 s result=4.0829672976e-11
+[24/120] threads=20 OMP_DYNAMIC=FALSE OMP_PROC_BIND=spread OMP_PLACES=cores rep=4: time=0.8026 s result=4.0829672976e-11
+[25/120] threads=20 OMP_DYNAMIC=FALSE OMP_PROC_BIND=spread OMP_PLACES=cores rep=5: time=0.8541 s result=4.0829672976e-11
+[26/120] threads=2 OMP_DYNAMIC=FALSE OMP_PROC_BIND=spread OMP_PLACES=cores rep=1: time=0.7641 s result=4.0829672976e-11
+[27/120] threads=2 OMP_DYNAMIC=FALSE OMP_PROC_BIND=spread OMP_PLACES=cores rep=2: time=0.6874 s result=4.0829672976e-11
+[28/120] threads=2 OMP_DYNAMIC=FALSE OMP_PROC_BIND=spread OMP_PLACES=cores rep=3: time=0.6518 s result=4.0829672976e-11
+[29/120] threads=2 OMP_DYNAMIC=FALSE OMP_PROC_BIND=spread OMP_PLACES=cores rep=4: time=0.6511 s result=4.0829672976e-11
+[30/120] threads=2 OMP_DYNAMIC=FALSE OMP_PROC_BIND=spread OMP_PLACES=cores rep=5: time=0.5794 s result=4.0829672976e-11
+[31/120] threads=19 OMP_DYNAMIC=FALSE OMP_PROC_BIND=close OMP_PLACES=cores rep=1: time=0.6719 s result=4.0829672976e-11
+[32/120] threads=19 OMP_DYNAMIC=FALSE OMP_PROC_BIND=close OMP_PLACES=cores rep=2: time=0.5049 s result=4.0829672976e-11
+[33/120] threads=19 OMP_DYNAMIC=FALSE OMP_PROC_BIND=close OMP_PLACES=cores rep=3: time=0.819 s result=4.0829672976e-11
+[34/120] threads=19 OMP_DYNAMIC=FALSE OMP_PROC_BIND=close OMP_PLACES=cores rep=4: time=0.6929 s result=4.0829672976e-11
+[35/120] threads=19 OMP_DYNAMIC=FALSE OMP_PROC_BIND=close OMP_PLACES=cores rep=5: time=0.8228 s result=4.0829672976e-11
+[36/120] threads=8 OMP_DYNAMIC=FALSE OMP_PROC_BIND=close OMP_PLACES=cores rep=1: time=0.5416 s result=4.0829672976e-11
+[37/120] threads=8 OMP_DYNAMIC=FALSE OMP_PROC_BIND=close OMP_PLACES=cores rep=2: time=0.5445 s result=4.0829672976e-11
+[38/120] threads=8 OMP_DYNAMIC=FALSE OMP_PROC_BIND=close OMP_PLACES=cores rep=3: time=0.5782 s result=4.0829672976e-11
+[39/120] threads=8 OMP_DYNAMIC=FALSE OMP_PROC_BIND=close OMP_PLACES=cores rep=4: time=0.5653 s result=4.0829672976e-11
+[40/120] threads=8 OMP_DYNAMIC=FALSE OMP_PROC_BIND=close OMP_PLACES=cores rep=5: time=0.5113 s result=4.0829672976e-11
+[41/120] threads=1 OMP_DYNAMIC=FALSE OMP_PROC_BIND=close OMP_PLACES=cores rep=1: time=1.02 s result=4.0829672976e-11
+[42/120] threads=1 OMP_DYNAMIC=FALSE OMP_PROC_BIND=close OMP_PLACES=cores rep=2: time=0.906 s result=4.0829672976e-11
+[43/120] threads=1 OMP_DYNAMIC=FALSE OMP_PROC_BIND=close OMP_PLACES=cores rep=3: time=0.8834 s result=4.0829672976e-11
+[44/120] threads=1 OMP_DYNAMIC=FALSE OMP_PROC_BIND=close OMP_PLACES=cores rep=4: time=0.9205 s result=4.0829672976e-11
+[45/120] threads=1 OMP_DYNAMIC=FALSE OMP_PROC_BIND=close OMP_PLACES=cores rep=5: time=0.9017 s result=4.0829672976e-11
+[46/120] threads=19 OMP_DYNAMIC=FALSE OMP_PROC_BIND=spread OMP_PLACES=cores rep=1: time=0.7661 s result=4.0829672976e-11
+[47/120] threads=19 OMP_DYNAMIC=FALSE OMP_PROC_BIND=spread OMP_PLACES=cores rep=2: time=0.7628 s result=4.0829672976e-11
+[48/120] threads=19 OMP_DYNAMIC=FALSE OMP_PROC_BIND=spread OMP_PLACES=cores rep=3: time=0.5438 s result=4.0829672976e-11
+[49/120] threads=19 OMP_DYNAMIC=FALSE OMP_PROC_BIND=spread OMP_PLACES=cores rep=4: time=0.6701 s result=4.0829672976e-11
+[50/120] threads=19 OMP_DYNAMIC=FALSE OMP_PROC_BIND=spread OMP_PLACES=cores rep=5: time=0.8738 s result=4.0829672976e-11
+[51/120] threads=2 OMP_DYNAMIC=FALSE OMP_PROC_BIND=close OMP_PLACES=cores rep=1: time=0.5883 s result=4.0829672976e-11
+[52/120] threads=2 OMP_DYNAMIC=FALSE OMP_PROC_BIND=close OMP_PLACES=cores rep=2: time=0.5233 s result=4.0829672976e-11
+[53/120] threads=2 OMP_DYNAMIC=FALSE OMP_PROC_BIND=close OMP_PLACES=cores rep=3: time=0.6614 s result=4.0829672976e-11
+[54/120] threads=2 OMP_DYNAMIC=FALSE OMP_PROC_BIND=close OMP_PLACES=cores rep=4: time=0.6651 s result=4.0829672976e-11
+[55/120] threads=2 OMP_DYNAMIC=FALSE OMP_PROC_BIND=close OMP_PLACES=cores rep=5: time=0.6554 s result=4.0829672976e-11
+[56/120] threads=14 OMP_DYNAMIC=FALSE OMP_PROC_BIND=spread OMP_PLACES=cores rep=1: time=0.5414 s result=4.0829672976e-11
+[57/120] threads=14 OMP_DYNAMIC=FALSE OMP_PROC_BIND=spread OMP_PLACES=cores rep=2: time=0.525 s result=4.0829672976e-11
+[58/120] threads=14 OMP_DYNAMIC=FALSE OMP_PROC_BIND=spread OMP_PLACES=cores rep=3: time=0.9781 s result=4.0829672976e-11
+[59/120] threads=14 OMP_DYNAMIC=FALSE OMP_PROC_BIND=spread OMP_PLACES=cores rep=4: time=0.5828 s result=4.0829672976e-11
+[60/120] threads=14 OMP_DYNAMIC=FALSE OMP_PROC_BIND=spread OMP_PLACES=cores rep=5: time=0.5395 s result=4.0829672976e-11
+[61/120] threads=19 OMP_DYNAMIC=FALSE OMP_PROC_BIND=false OMP_PLACES=cores rep=1: time=0.6909 s result=4.0829672976e-11
+[62/120] threads=19 OMP_DYNAMIC=FALSE OMP_PROC_BIND=false OMP_PLACES=cores rep=2: time=0.6399 s result=4.0829672976e-11
+[63/120] threads=19 OMP_DYNAMIC=FALSE OMP_PROC_BIND=false OMP_PLACES=cores rep=3: time=0.6648 s result=4.0829672976e-11
+[64/120] threads=19 OMP_DYNAMIC=FALSE OMP_PROC_BIND=false OMP_PLACES=cores rep=4: time=0.5276 s result=4.0829672976e-11
+[65/120] threads=19 OMP_DYNAMIC=FALSE OMP_PROC_BIND=false OMP_PLACES=cores rep=5: time=0.5831 s result=4.0829672976e-11
+[66/120] threads=1 OMP_DYNAMIC=FALSE OMP_PROC_BIND=spread OMP_PLACES=cores rep=1: time=0.8595 s result=4.0829672976e-11
+[67/120] threads=1 OMP_DYNAMIC=FALSE OMP_PROC_BIND=spread OMP_PLACES=cores rep=2: time=0.848 s result=4.0829672976e-11
+[68/120] threads=1 OMP_DYNAMIC=FALSE OMP_PROC_BIND=spread OMP_PLACES=cores rep=3: time=0.8616 s result=4.0829672976e-11
+[69/120] threads=1 OMP_DYNAMIC=FALSE OMP_PROC_BIND=spread OMP_PLACES=cores rep=4: time=0.9108 s result=4.0829672976e-11
+[70/120] threads=1 OMP_DYNAMIC=FALSE OMP_PROC_BIND=spread OMP_PLACES=cores rep=5: time=1.787 s result=4.0829672976e-11
+[71/120] threads=4 OMP_DYNAMIC=FALSE OMP_PROC_BIND=false OMP_PLACES=cores rep=1: time=0.5851 s result=4.0829672976e-11
+[72/120] threads=4 OMP_DYNAMIC=FALSE OMP_PROC_BIND=false OMP_PLACES=cores rep=2: time=0.6199 s result=4.0829672976e-11
+[73/120] threads=4 OMP_DYNAMIC=FALSE OMP_PROC_BIND=false OMP_PLACES=cores rep=3: time=0.8187 s result=4.0829672976e-11
+[74/120] threads=4 OMP_DYNAMIC=FALSE OMP_PROC_BIND=false OMP_PLACES=cores rep=4: time=0.6365 s result=4.0829672976e-11
+[75/120] threads=4 OMP_DYNAMIC=FALSE OMP_PROC_BIND=false OMP_PLACES=cores rep=5: time=0.679 s result=4.0829672976e-11
+[76/120] threads=14 OMP_DYNAMIC=FALSE OMP_PROC_BIND=false OMP_PLACES=cores rep=1: time=0.672 s result=4.0829672976e-11
+[77/120] threads=14 OMP_DYNAMIC=FALSE OMP_PROC_BIND=false OMP_PLACES=cores rep=2: time=0.5614 s result=4.0829672976e-11
+[78/120] threads=14 OMP_DYNAMIC=FALSE OMP_PROC_BIND=false OMP_PLACES=cores rep=3: time=0.5931 s result=4.0829672976e-11
+[79/120] threads=14 OMP_DYNAMIC=FALSE OMP_PROC_BIND=false OMP_PLACES=cores rep=4: time=0.5664 s result=4.0829672976e-11
+[80/120] threads=14 OMP_DYNAMIC=FALSE OMP_PROC_BIND=false OMP_PLACES=cores rep=5: time=0.5627 s result=4.0829672976e-11
+[81/120] threads=6 OMP_DYNAMIC=FALSE OMP_PROC_BIND=close OMP_PLACES=cores rep=1: time=0.6687 s result=4.0829672976e-11
+[82/120] threads=6 OMP_DYNAMIC=FALSE OMP_PROC_BIND=close OMP_PLACES=cores rep=2: time=0.6118 s result=4.0829672976e-11
+[83/120] threads=6 OMP_DYNAMIC=FALSE OMP_PROC_BIND=close OMP_PLACES=cores rep=3: time=0.6063 s result=4.0829672976e-11
+[84/120] threads=6 OMP_DYNAMIC=FALSE OMP_PROC_BIND=close OMP_PLACES=cores rep=4: time=0.634 s result=4.0829672976e-11
+[85/120] threads=6 OMP_DYNAMIC=FALSE OMP_PROC_BIND=close OMP_PLACES=cores rep=5: time=0.5879 s result=4.0829672976e-11
+[86/120] threads=2 OMP_DYNAMIC=FALSE OMP_PROC_BIND=false OMP_PLACES=cores rep=1: time=0.5936 s result=4.0829672976e-11
+[87/120] threads=2 OMP_DYNAMIC=FALSE OMP_PROC_BIND=false OMP_PLACES=cores rep=2: time=0.611 s result=4.0829672976e-11
+[88/120] threads=2 OMP_DYNAMIC=FALSE OMP_PROC_BIND=false OMP_PLACES=cores rep=3: time=0.6057 s result=4.0829672976e-11
+[89/120] threads=2 OMP_DYNAMIC=FALSE OMP_PROC_BIND=false OMP_PLACES=cores rep=4: time=0.6329 s result=4.0829672976e-11
+[90/120] threads=2 OMP_DYNAMIC=FALSE OMP_PROC_BIND=false OMP_PLACES=cores rep=5: time=0.8176 s result=4.0829672976e-11
+[91/120] threads=14 OMP_DYNAMIC=FALSE OMP_PROC_BIND=close OMP_PLACES=cores rep=1: time=0.6558 s result=4.0829672976e-11
+[92/120] threads=14 OMP_DYNAMIC=FALSE OMP_PROC_BIND=close OMP_PLACES=cores rep=2: time=0.5549 s result=4.0829672976e-11
+[93/120] threads=14 OMP_DYNAMIC=FALSE OMP_PROC_BIND=close OMP_PLACES=cores rep=3: time=0.712 s result=4.0829672976e-11
+[94/120] threads=14 OMP_DYNAMIC=FALSE OMP_PROC_BIND=close OMP_PLACES=cores rep=4: time=0.8003 s result=4.0829672976e-11
+[95/120] threads=14 OMP_DYNAMIC=FALSE OMP_PROC_BIND=close OMP_PLACES=cores rep=5: time=0.9651 s result=4.0829672976e-11
+[96/120] threads=20 OMP_DYNAMIC=FALSE OMP_PROC_BIND=close OMP_PLACES=cores rep=1: time=0.7712 s result=4.0829672976e-11
+[97/120] threads=20 OMP_DYNAMIC=FALSE OMP_PROC_BIND=close OMP_PLACES=cores rep=2: time=0.7281 s result=4.0829672976e-11
+[98/120] threads=20 OMP_DYNAMIC=FALSE OMP_PROC_BIND=close OMP_PLACES=cores rep=3: time=0.7746 s result=4.0829672976e-11
+[99/120] threads=20 OMP_DYNAMIC=FALSE OMP_PROC_BIND=close OMP_PLACES=cores rep=4: time=0.7042 s result=4.0829672976e-11
+[100/120] threads=20 OMP_DYNAMIC=FALSE OMP_PROC_BIND=close OMP_PLACES=cores rep=5: time=0.7143 s result=4.0829672976e-11
+[101/120] threads=4 OMP_DYNAMIC=FALSE OMP_PROC_BIND=spread OMP_PLACES=cores rep=1: time=0.7258 s result=4.0829672976e-11
+[102/120] threads=4 OMP_DYNAMIC=FALSE OMP_PROC_BIND=spread OMP_PLACES=cores rep=2: time=0.6156 s result=4.0829672976e-11
+[103/120] threads=4 OMP_DYNAMIC=FALSE OMP_PROC_BIND=spread OMP_PLACES=cores rep=3: time=0.7436 s result=4.0829672976e-11
+[104/120] threads=4 OMP_DYNAMIC=FALSE OMP_PROC_BIND=spread OMP_PLACES=cores rep=4: time=0.6094 s result=4.0829672976e-11
+[105/120] threads=4 OMP_DYNAMIC=FALSE OMP_PROC_BIND=spread OMP_PLACES=cores rep=5: time=0.6752 s result=4.0829672976e-11
+[106/120] threads=20 OMP_DYNAMIC=FALSE OMP_PROC_BIND=false OMP_PLACES=cores rep=1: time=0.7141 s result=4.0829672976e-11
+[107/120] threads=20 OMP_DYNAMIC=FALSE OMP_PROC_BIND=false OMP_PLACES=cores rep=2: time=0.6962 s result=4.0829672976e-11
+[108/120] threads=20 OMP_DYNAMIC=FALSE OMP_PROC_BIND=false OMP_PLACES=cores rep=3: time=0.7464 s result=4.0829672976e-11
+[109/120] threads=20 OMP_DYNAMIC=FALSE OMP_PROC_BIND=false OMP_PLACES=cores rep=4: time=0.8986 s result=4.0829672976e-11
+[110/120] threads=20 OMP_DYNAMIC=FALSE OMP_PROC_BIND=false OMP_PLACES=cores rep=5: time=0.8221 s result=4.0829672976e-11
+[111/120] threads=6 OMP_DYNAMIC=FALSE OMP_PROC_BIND=false OMP_PLACES=cores rep=1: time=0.5043 s result=4.0829672976e-11
+[112/120] threads=6 OMP_DYNAMIC=FALSE OMP_PROC_BIND=false OMP_PLACES=cores rep=2: time=0.56 s result=4.0829672976e-11
+[113/120] threads=6 OMP_DYNAMIC=FALSE OMP_PROC_BIND=false OMP_PLACES=cores rep=3: time=0.6353 s result=4.0829672976e-11
+[114/120] threads=6 OMP_DYNAMIC=FALSE OMP_PROC_BIND=false OMP_PLACES=cores rep=4: time=0.6517 s result=4.0829672976e-11
+[115/120] threads=6 OMP_DYNAMIC=FALSE OMP_PROC_BIND=false OMP_PLACES=cores rep=5: time=0.5572 s result=4.0829672976e-11
+[116/120] threads=1 OMP_DYNAMIC=FALSE OMP_PROC_BIND=false OMP_PLACES=cores rep=1: time=0.8238 s result=4.0829672976e-11
+[117/120] threads=1 OMP_DYNAMIC=FALSE OMP_PROC_BIND=false OMP_PLACES=cores rep=2: time=0.7856 s result=4.0829672976e-11
+[118/120] threads=1 OMP_DYNAMIC=FALSE OMP_PROC_BIND=false OMP_PLACES=cores rep=3: time=0.8842 s result=4.0829672976e-11
+[119/120] threads=1 OMP_DYNAMIC=FALSE OMP_PROC_BIND=false OMP_PLACES=cores rep=4: time=0.8839 s result=4.0829672976e-11
+[120/120] threads=1 OMP_DYNAMIC=FALSE OMP_PROC_BIND=false OMP_PLACES=cores rep=5: time=0.8056 s result=4.0829672976e-11
+bench.py: записано в results/bind.csv (+ bind.meta.json)
+make: Leaving directory '/home/dimin/openmp/hw3-experiment-4R1BLE85/hw3'

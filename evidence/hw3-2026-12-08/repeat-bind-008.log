@@ -1,0 +1,7 @@
+bench.py: 1 конфигураций x 5 повторов = 5 запусков
+[1/5] threads=1 OMP_DYNAMIC=FALSE OMP_PROC_BIND=close OMP_PLACES=cores rep=1: time=0.6767 s result=4.0829672976e-11
+[2/5] threads=1 OMP_DYNAMIC=FALSE OMP_PROC_BIND=close OMP_PLACES=cores rep=2: time=0.6806 s result=4.0829672976e-11
+[3/5] threads=1 OMP_DYNAMIC=FALSE OMP_PROC_BIND=close OMP_PLACES=cores rep=3: time=0.674 s result=4.0829672976e-11
+[4/5] threads=1 OMP_DYNAMIC=FALSE OMP_PROC_BIND=close OMP_PLACES=cores rep=4: time=0.7104 s result=4.0829672976e-11
+[5/5] threads=1 OMP_DYNAMIC=FALSE OMP_PROC_BIND=close OMP_PLACES=cores rep=5: time=0.6262 s result=4.0829672976e-11
+bench.py: записано в /home/dimin/openmp/hw3-experiment-4R1BLE85/hw3/results/repeats/bind-008.csv (+ bind-008.meta.json)

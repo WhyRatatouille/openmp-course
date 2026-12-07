@@ -1,0 +1,4 @@
+make: Entering directory '/home/dimin/openmp/hw3-experiment-4R1BLE85/hw3'
+gcc -O2 -std=c11 -Wall -Wextra -Werror -fopenmp src/heat.c -o build/heat  -lm
+gcc -O2 -std=c11 -Wall -Wextra -Werror -fopenmp src/stream.c -o build/stream  -lm
+make: Leaving directory '/home/dimin/openmp/hw3-experiment-4R1BLE85/hw3'

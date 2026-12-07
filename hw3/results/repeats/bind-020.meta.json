@@ -1,0 +1,46 @@
+{
+  "created": "2026-12-08T02:00:56",
+  "hostname": "LAPTOP-N96PR75M",
+  "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "processor": "x86_64",
+  "cpu_count_logical": 20,
+  "python": "3.12.3",
+  "cmd": "./build/heat 7 B strong 50",
+  "threads": [
+    4
+  ],
+  "set": {},
+  "env_sweep": {
+    "OMP_DYNAMIC": [
+      "FALSE"
+    ],
+    "OMP_PROC_BIND": [
+      "spread"
+    ],
+    "OMP_PLACES": [
+      "cores"
+    ]
+  },
+  "repeat": 5,
+  "warmup": 1,
+  "omp_env": {},
+  "argv": [
+    "../tools/bench.py",
+    "--threads",
+    "4",
+    "--repeat",
+    "5",
+    "--warmup",
+    "1",
+    "--out",
+    "/home/dimin/openmp/hw3-experiment-4R1BLE85/hw3/results/repeats/bind-020.csv",
+    "--cmd",
+    "./build/heat 7 B strong 50",
+    "--env",
+    "OMP_DYNAMIC=FALSE",
+    "--env",
+    "OMP_PROC_BIND=spread",
+    "--env",
+    "OMP_PLACES=cores"
+  ]
+}

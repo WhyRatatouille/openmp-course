@@ -1,0 +1,7 @@
+make: Entering directory '/home/dimin/openmp/hw3-experiment-4R1BLE85/hw3'
+clang-18 -g -O1 -std=c11 -fsanitize=thread -fopenmp src/heat.c -o build/heat_tsan  -lm
+TSan: OMP_NUM_THREADS=2 ./build/heat_tsan 7 test 33 51
+TSan: OMP_NUM_THREADS=4 ./build/heat_tsan 7 test 33 51
+TSan: OMP_NUM_THREADS=2 ./build/heat_tsan 12 test 33 50
+TSan: OMP_NUM_THREADS=4 ./build/heat_tsan 12 test 33 50
+make: Leaving directory '/home/dimin/openmp/hw3-experiment-4R1BLE85/hw3'

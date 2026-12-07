@@ -1,0 +1,1120 @@
+{
+  "runs": [
+    {
+      "created": "2026-12-08T01:55:04",
+      "hostname": "LAPTOP-N96PR75M",
+      "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+      "processor": "x86_64",
+      "cpu_count_logical": 20,
+      "python": "3.12.3",
+      "cmd": "./build/heat 7 B strong 50",
+      "threads": [
+        1,
+        2,
+        4,
+        6,
+        8,
+        14,
+        19,
+        20
+      ],
+      "set": {},
+      "env_sweep": {
+        "OMP_DYNAMIC": [
+          "FALSE"
+        ],
+        "OMP_PROC_BIND": [
+          "false",
+          "close",
+          "spread"
+        ],
+        "OMP_PLACES": [
+          "cores"
+        ]
+      },
+      "repeat": 5,
+      "warmup": 1,
+      "omp_env": {},
+      "argv": [
+        "../tools/bench.py",
+        "--cmd",
+        "./build/heat 7 B strong 50",
+        "--threads",
+        "1,2,4,6,8,14,19,20",
+        "--repeat",
+        "5",
+        "--warmup",
+        "1",
+        "--shuffle",
+        "--env",
+        "OMP_DYNAMIC=FALSE",
+        "--env",
+        "OMP_PROC_BIND=false;close;spread",
+        "--env",
+        "OMP_PLACES=cores",
+        "--out",
+        "results/bind.csv"
+      ]
+    },
+    {
+      "created": "2026-12-08T01:59:18",
+      "hostname": "LAPTOP-N96PR75M",
+      "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+      "processor": "x86_64",
+      "cpu_count_logical": 20,
+      "python": "3.12.3",
+      "cmd": "./build/heat 7 B strong 50",
+      "threads": [
+        4
+      ],
+      "set": {},
+      "env_sweep": {
+        "OMP_DYNAMIC": [
+          "FALSE"
+        ],
+        "OMP_PROC_BIND": [
+          "close"
+        ],
+        "OMP_PLACES": [
+          "cores"
+        ]
+      },
+      "repeat": 5,
+      "warmup": 1,
+      "omp_env": {},
+      "argv": [
+        "../tools/bench.py",
+        "--threads",
+        "4",
+        "--repeat",
+        "5",
+        "--warmup",
+        "1",
+        "--out",
+        "/home/dimin/openmp/hw3-experiment-4R1BLE85/hw3/results/repeats/bind-000.csv",
+        "--cmd",
+        "./build/heat 7 B strong 50",
+        "--env",
+        "OMP_DYNAMIC=FALSE",
+        "--env",
+        "OMP_PROC_BIND=close",
+        "--env",
+        "OMP_PLACES=cores"
+      ]
+    },
+    {
+      "created": "2026-12-08T01:59:22",
+      "hostname": "LAPTOP-N96PR75M",
+      "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+      "processor": "x86_64",
+      "cpu_count_logical": 20,
+      "python": "3.12.3",
+      "cmd": "./build/heat 7 B strong 50",
+      "threads": [
+        8
+      ],
+      "set": {},
+      "env_sweep": {
+        "OMP_DYNAMIC": [
+          "FALSE"
+        ],
+        "OMP_PROC_BIND": [
+          "spread"
+        ],
+        "OMP_PLACES": [
+          "cores"
+        ]
+      },
+      "repeat": 5,
+      "warmup": 1,
+      "omp_env": {},
+      "argv": [
+        "../tools/bench.py",
+        "--threads",
+        "8",
+        "--repeat",
+        "5",
+        "--warmup",
+        "1",
+        "--out",
+        "/home/dimin/openmp/hw3-experiment-4R1BLE85/hw3/results/repeats/bind-001.csv",
+        "--cmd",
+        "./build/heat 7 B strong 50",
+        "--env",
+        "OMP_DYNAMIC=FALSE",
+        "--env",
+        "OMP_PROC_BIND=spread",
+        "--env",
+        "OMP_PLACES=cores"
+      ]
+    },
+    {
+      "created": "2026-12-08T01:59:27",
+      "hostname": "LAPTOP-N96PR75M",
+      "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+      "processor": "x86_64",
+      "cpu_count_logical": 20,
+      "python": "3.12.3",
+      "cmd": "./build/heat 7 B strong 50",
+      "threads": [
+        8
+      ],
+      "set": {},
+      "env_sweep": {
+        "OMP_DYNAMIC": [
+          "FALSE"
+        ],
+        "OMP_PROC_BIND": [
+          "false"
+        ],
+        "OMP_PLACES": [
+          "cores"
+        ]
+      },
+      "repeat": 5,
+      "warmup": 1,
+      "omp_env": {},
+      "argv": [
+        "../tools/bench.py",
+        "--threads",
+        "8",
+        "--repeat",
+        "5",
+        "--warmup",
+        "1",
+        "--out",
+        "/home/dimin/openmp/hw3-experiment-4R1BLE85/hw3/results/repeats/bind-002.csv",
+        "--cmd",
+        "./build/heat 7 B strong 50",
+        "--env",
+        "OMP_DYNAMIC=FALSE",
+        "--env",
+        "OMP_PROC_BIND=false",
+        "--env",
+        "OMP_PLACES=cores"
+      ]
+    },
+    {
+      "created": "2026-12-08T01:59:31",
+      "hostname": "LAPTOP-N96PR75M",
+      "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+      "processor": "x86_64",
+      "cpu_count_logical": 20,
+      "python": "3.12.3",
+      "cmd": "./build/heat 7 B strong 50",
+      "threads": [
+        6
+      ],
+      "set": {},
+      "env_sweep": {
+        "OMP_DYNAMIC": [
+          "FALSE"
+        ],
+        "OMP_PROC_BIND": [
+          "spread"
+        ],
+        "OMP_PLACES": [
+          "cores"
+        ]
+      },
+      "repeat": 5,
+      "warmup": 1,
+      "omp_env": {},
+      "argv": [
+        "../tools/bench.py",
+        "--threads",
+        "6",
+        "--repeat",
+        "5",
+        "--warmup",
+        "1",
+        "--out",
+        "/home/dimin/openmp/hw3-experiment-4R1BLE85/hw3/results/repeats/bind-003.csv",
+        "--cmd",
+        "./build/heat 7 B strong 50",
+        "--env",
+        "OMP_DYNAMIC=FALSE",
+        "--env",
+        "OMP_PROC_BIND=spread",
+        "--env",
+        "OMP_PLACES=cores"
+      ]
+    },
+    {
+      "created": "2026-12-08T01:59:36",
+      "hostname": "LAPTOP-N96PR75M",
+      "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+      "processor": "x86_64",
+      "cpu_count_logical": 20,
+      "python": "3.12.3",
+      "cmd": "./build/heat 7 B strong 50",
+      "threads": [
+        20
+      ],
+      "set": {},
+      "env_sweep": {
+        "OMP_DYNAMIC": [
+          "FALSE"
+        ],
+        "OMP_PROC_BIND": [
+          "spread"
+        ],
+        "OMP_PLACES": [
+          "cores"
+        ]
+      },
+      "repeat": 5,
+      "warmup": 1,
+      "omp_env": {},
+      "argv": [
+        "../tools/bench.py",
+        "--threads",
+        "20",
+        "--repeat",
+        "5",
+        "--warmup",
+        "1",
+        "--out",
+        "/home/dimin/openmp/hw3-experiment-4R1BLE85/hw3/results/repeats/bind-004.csv",
+        "--cmd",
+        "./build/heat 7 B strong 50",
+        "--env",
+        "OMP_DYNAMIC=FALSE",
+        "--env",
+        "OMP_PROC_BIND=spread",
+        "--env",
+        "OMP_PLACES=cores"
+      ]
+    },
+    {
+      "created": "2026-12-08T01:59:42",
+      "hostname": "LAPTOP-N96PR75M",
+      "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+      "processor": "x86_64",
+      "cpu_count_logical": 20,
+      "python": "3.12.3",
+      "cmd": "./build/heat 7 B strong 50",
+      "threads": [
+        2
+      ],
+      "set": {},
+      "env_sweep": {
+        "OMP_DYNAMIC": [
+          "FALSE"
+        ],
+        "OMP_PROC_BIND": [
+          "spread"
+        ],
+        "OMP_PLACES": [
+          "cores"
+        ]
+      },
+      "repeat": 5,
+      "warmup": 1,
+      "omp_env": {},
+      "argv": [
+        "../tools/bench.py",
+        "--threads",
+        "2",
+        "--repeat",
+        "5",
+        "--warmup",
+        "1",
+        "--out",
+        "/home/dimin/openmp/hw3-experiment-4R1BLE85/hw3/results/repeats/bind-005.csv",
+        "--cmd",
+        "./build/heat 7 B strong 50",
+        "--env",
+        "OMP_DYNAMIC=FALSE",
+        "--env",
+        "OMP_PROC_BIND=spread",
+        "--env",
+        "OMP_PLACES=cores"
+      ]
+    },
+    {
+      "created": "2026-12-08T01:59:47",
+      "hostname": "LAPTOP-N96PR75M",
+      "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+      "processor": "x86_64",
+      "cpu_count_logical": 20,
+      "python": "3.12.3",
+      "cmd": "./build/heat 7 B strong 50",
+      "threads": [
+        19
+      ],
+      "set": {},
+      "env_sweep": {
+        "OMP_DYNAMIC": [
+          "FALSE"
+        ],
+        "OMP_PROC_BIND": [
+          "close"
+        ],
+        "OMP_PLACES": [
+          "cores"
+        ]
+      },
+      "repeat": 5,
+      "warmup": 1,
+      "omp_env": {},
+      "argv": [
+        "../tools/bench.py",
+        "--threads",
+        "19",
+        "--repeat",
+        "5",
+        "--warmup",
+        "1",
+        "--out",
+        "/home/dimin/openmp/hw3-experiment-4R1BLE85/hw3/results/repeats/bind-006.csv",
+        "--cmd",
+        "./build/heat 7 B strong 50",
+        "--env",
+        "OMP_DYNAMIC=FALSE",
+        "--env",
+        "OMP_PROC_BIND=close",
+        "--env",
+        "OMP_PLACES=cores"
+      ]
+    },
+    {
+      "created": "2026-12-08T01:59:52",
+      "hostname": "LAPTOP-N96PR75M",
+      "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+      "processor": "x86_64",
+      "cpu_count_logical": 20,
+      "python": "3.12.3",
+      "cmd": "./build/heat 7 B strong 50",
+      "threads": [
+        8
+      ],
+      "set": {},
+      "env_sweep": {
+        "OMP_DYNAMIC": [
+          "FALSE"
+        ],
+        "OMP_PROC_BIND": [
+          "close"
+        ],
+        "OMP_PLACES": [
+          "cores"
+        ]
+      },
+      "repeat": 5,
+      "warmup": 1,
+      "omp_env": {},
+      "argv": [
+        "../tools/bench.py",
+        "--threads",
+        "8",
+        "--repeat",
+        "5",
+        "--warmup",
+        "1",
+        "--out",
+        "/home/dimin/openmp/hw3-experiment-4R1BLE85/hw3/results/repeats/bind-007.csv",
+        "--cmd",
+        "./build/heat 7 B strong 50",
+        "--env",
+        "OMP_DYNAMIC=FALSE",
+        "--env",
+        "OMP_PROC_BIND=close",
+        "--env",
+        "OMP_PLACES=cores"
+      ]
+    },
+    {
+      "created": "2026-12-08T01:59:59",
+      "hostname": "LAPTOP-N96PR75M",
+      "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+      "processor": "x86_64",
+      "cpu_count_logical": 20,
+      "python": "3.12.3",
+      "cmd": "./build/heat 7 B strong 50",
+      "threads": [
+        1
+      ],
+      "set": {},
+      "env_sweep": {
+        "OMP_DYNAMIC": [
+          "FALSE"
+        ],
+        "OMP_PROC_BIND": [
+          "close"
+        ],
+        "OMP_PLACES": [
+          "cores"
+        ]
+      },
+      "repeat": 5,
+      "warmup": 1,
+      "omp_env": {},
+      "argv": [
+        "../tools/bench.py",
+        "--threads",
+        "1",
+        "--repeat",
+        "5",
+        "--warmup",
+        "1",
+        "--out",
+        "/home/dimin/openmp/hw3-experiment-4R1BLE85/hw3/results/repeats/bind-008.csv",
+        "--cmd",
+        "./build/heat 7 B strong 50",
+        "--env",
+        "OMP_DYNAMIC=FALSE",
+        "--env",
+        "OMP_PROC_BIND=close",
+        "--env",
+        "OMP_PLACES=cores"
+      ]
+    },
+    {
+      "created": "2026-12-08T02:00:04",
+      "hostname": "LAPTOP-N96PR75M",
+      "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+      "processor": "x86_64",
+      "cpu_count_logical": 20,
+      "python": "3.12.3",
+      "cmd": "./build/heat 7 B strong 50",
+      "threads": [
+        19
+      ],
+      "set": {},
+      "env_sweep": {
+        "OMP_DYNAMIC": [
+          "FALSE"
+        ],
+        "OMP_PROC_BIND": [
+          "spread"
+        ],
+        "OMP_PLACES": [
+          "cores"
+        ]
+      },
+      "repeat": 5,
+      "warmup": 1,
+      "omp_env": {},
+      "argv": [
+        "../tools/bench.py",
+        "--threads",
+        "19",
+        "--repeat",
+        "5",
+        "--warmup",
+        "1",
+        "--out",
+        "/home/dimin/openmp/hw3-experiment-4R1BLE85/hw3/results/repeats/bind-009.csv",
+        "--cmd",
+        "./build/heat 7 B strong 50",
+        "--env",
+        "OMP_DYNAMIC=FALSE",
+        "--env",
+        "OMP_PROC_BIND=spread",
+        "--env",
+        "OMP_PLACES=cores"
+      ]
+    },
+    {
+      "created": "2026-12-08T02:00:10",
+      "hostname": "LAPTOP-N96PR75M",
+      "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+      "processor": "x86_64",
+      "cpu_count_logical": 20,
+      "python": "3.12.3",
+      "cmd": "./build/heat 7 B strong 50",
+      "threads": [
+        2
+      ],
+      "set": {},
+      "env_sweep": {
+        "OMP_DYNAMIC": [
+          "FALSE"
+        ],
+        "OMP_PROC_BIND": [
+          "close"
+        ],
+        "OMP_PLACES": [
+          "cores"
+        ]
+      },
+      "repeat": 5,
+      "warmup": 1,
+      "omp_env": {},
+      "argv": [
+        "../tools/bench.py",
+        "--threads",
+        "2",
+        "--repeat",
+        "5",
+        "--warmup",
+        "1",
+        "--out",
+        "/home/dimin/openmp/hw3-experiment-4R1BLE85/hw3/results/repeats/bind-010.csv",
+        "--cmd",
+        "./build/heat 7 B strong 50",
+        "--env",
+        "OMP_DYNAMIC=FALSE",
+        "--env",
+        "OMP_PROC_BIND=close",
+        "--env",
+        "OMP_PLACES=cores"
+      ]
+    },
+    {
+      "created": "2026-12-08T02:00:14",
+      "hostname": "LAPTOP-N96PR75M",
+      "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+      "processor": "x86_64",
+      "cpu_count_logical": 20,
+      "python": "3.12.3",
+      "cmd": "./build/heat 7 B strong 50",
+      "threads": [
+        14
+      ],
+      "set": {},
+      "env_sweep": {
+        "OMP_DYNAMIC": [
+          "FALSE"
+        ],
+        "OMP_PROC_BIND": [
+          "spread"
+        ],
+        "OMP_PLACES": [
+          "cores"
+        ]
+      },
+      "repeat": 5,
+      "warmup": 1,
+      "omp_env": {},
+      "argv": [
+        "../tools/bench.py",
+        "--threads",
+        "14",
+        "--repeat",
+        "5",
+        "--warmup",
+        "1",
+        "--out",
+        "/home/dimin/openmp/hw3-experiment-4R1BLE85/hw3/results/repeats/bind-011.csv",
+        "--cmd",
+        "./build/heat 7 B strong 50",
+        "--env",
+        "OMP_DYNAMIC=FALSE",
+        "--env",
+        "OMP_PROC_BIND=spread",
+        "--env",
+        "OMP_PLACES=cores"
+      ]
+    },
+    {
+      "created": "2026-12-08T02:00:19",
+      "hostname": "LAPTOP-N96PR75M",
+      "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+      "processor": "x86_64",
+      "cpu_count_logical": 20,
+      "python": "3.12.3",
+      "cmd": "./build/heat 7 B strong 50",
+      "threads": [
+        19
+      ],
+      "set": {},
+      "env_sweep": {
+        "OMP_DYNAMIC": [
+          "FALSE"
+        ],
+        "OMP_PROC_BIND": [
+          "false"
+        ],
+        "OMP_PLACES": [
+          "cores"
+        ]
+      },
+      "repeat": 5,
+      "warmup": 1,
+      "omp_env": {},
+      "argv": [
+        "../tools/bench.py",
+        "--threads",
+        "19",
+        "--repeat",
+        "5",
+        "--warmup",
+        "1",
+        "--out",
+        "/home/dimin/openmp/hw3-experiment-4R1BLE85/hw3/results/repeats/bind-012.csv",
+        "--cmd",
+        "./build/heat 7 B strong 50",
+        "--env",
+        "OMP_DYNAMIC=FALSE",
+        "--env",
+        "OMP_PROC_BIND=false",
+        "--env",
+        "OMP_PLACES=cores"
+      ]
+    },
+    {
+      "created": "2026-12-08T02:00:27",
+      "hostname": "LAPTOP-N96PR75M",
+      "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+      "processor": "x86_64",
+      "cpu_count_logical": 20,
+      "python": "3.12.3",
+      "cmd": "./build/heat 7 B strong 50",
+      "threads": [
+        1
+      ],
+      "set": {},
+      "env_sweep": {
+        "OMP_DYNAMIC": [
+          "FALSE"
+        ],
+        "OMP_PROC_BIND": [
+          "spread"
+        ],
+        "OMP_PLACES": [
+          "cores"
+        ]
+      },
+      "repeat": 5,
+      "warmup": 1,
+      "omp_env": {},
+      "argv": [
+        "../tools/bench.py",
+        "--threads",
+        "1",
+        "--repeat",
+        "5",
+        "--warmup",
+        "1",
+        "--out",
+        "/home/dimin/openmp/hw3-experiment-4R1BLE85/hw3/results/repeats/bind-013.csv",
+        "--cmd",
+        "./build/heat 7 B strong 50",
+        "--env",
+        "OMP_DYNAMIC=FALSE",
+        "--env",
+        "OMP_PROC_BIND=spread",
+        "--env",
+        "OMP_PLACES=cores"
+      ]
+    },
+    {
+      "created": "2026-12-08T02:00:31",
+      "hostname": "LAPTOP-N96PR75M",
+      "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+      "processor": "x86_64",
+      "cpu_count_logical": 20,
+      "python": "3.12.3",
+      "cmd": "./build/heat 7 B strong 50",
+      "threads": [
+        4
+      ],
+      "set": {},
+      "env_sweep": {
+        "OMP_DYNAMIC": [
+          "FALSE"
+        ],
+        "OMP_PROC_BIND": [
+          "false"
+        ],
+        "OMP_PLACES": [
+          "cores"
+        ]
+      },
+      "repeat": 5,
+      "warmup": 1,
+      "omp_env": {},
+      "argv": [
+        "../tools/bench.py",
+        "--threads",
+        "4",
+        "--repeat",
+        "5",
+        "--warmup",
+        "1",
+        "--out",
+        "/home/dimin/openmp/hw3-experiment-4R1BLE85/hw3/results/repeats/bind-014.csv",
+        "--cmd",
+        "./build/heat 7 B strong 50",
+        "--env",
+        "OMP_DYNAMIC=FALSE",
+        "--env",
+        "OMP_PROC_BIND=false",
+        "--env",
+        "OMP_PLACES=cores"
+      ]
+    },
+    {
+      "created": "2026-12-08T02:00:36",
+      "hostname": "LAPTOP-N96PR75M",
+      "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+      "processor": "x86_64",
+      "cpu_count_logical": 20,
+      "python": "3.12.3",
+      "cmd": "./build/heat 7 B strong 50",
+      "threads": [
+        14
+      ],
+      "set": {},
+      "env_sweep": {
+        "OMP_DYNAMIC": [
+          "FALSE"
+        ],
+        "OMP_PROC_BIND": [
+          "false"
+        ],
+        "OMP_PLACES": [
+          "cores"
+        ]
+      },
+      "repeat": 5,
+      "warmup": 1,
+      "omp_env": {},
+      "argv": [
+        "../tools/bench.py",
+        "--threads",
+        "14",
+        "--repeat",
+        "5",
+        "--warmup",
+        "1",
+        "--out",
+        "/home/dimin/openmp/hw3-experiment-4R1BLE85/hw3/results/repeats/bind-015.csv",
+        "--cmd",
+        "./build/heat 7 B strong 50",
+        "--env",
+        "OMP_DYNAMIC=FALSE",
+        "--env",
+        "OMP_PROC_BIND=false",
+        "--env",
+        "OMP_PLACES=cores"
+      ]
+    },
+    {
+      "created": "2026-12-08T02:00:40",
+      "hostname": "LAPTOP-N96PR75M",
+      "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+      "processor": "x86_64",
+      "cpu_count_logical": 20,
+      "python": "3.12.3",
+      "cmd": "./build/heat 7 B strong 50",
+      "threads": [
+        6
+      ],
+      "set": {},
+      "env_sweep": {
+        "OMP_DYNAMIC": [
+          "FALSE"
+        ],
+        "OMP_PROC_BIND": [
+          "close"
+        ],
+        "OMP_PLACES": [
+          "cores"
+        ]
+      },
+      "repeat": 5,
+      "warmup": 1,
+      "omp_env": {},
+      "argv": [
+        "../tools/bench.py",
+        "--threads",
+        "6",
+        "--repeat",
+        "5",
+        "--warmup",
+        "1",
+        "--out",
+        "/home/dimin/openmp/hw3-experiment-4R1BLE85/hw3/results/repeats/bind-016.csv",
+        "--cmd",
+        "./build/heat 7 B strong 50",
+        "--env",
+        "OMP_DYNAMIC=FALSE",
+        "--env",
+        "OMP_PROC_BIND=close",
+        "--env",
+        "OMP_PLACES=cores"
+      ]
+    },
+    {
+      "created": "2026-12-08T02:00:47",
+      "hostname": "LAPTOP-N96PR75M",
+      "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+      "processor": "x86_64",
+      "cpu_count_logical": 20,
+      "python": "3.12.3",
+      "cmd": "./build/heat 7 B strong 50",
+      "threads": [
+        2
+      ],
+      "set": {},
+      "env_sweep": {
+        "OMP_DYNAMIC": [
+          "FALSE"
+        ],
+        "OMP_PROC_BIND": [
+          "false"
+        ],
+        "OMP_PLACES": [
+          "cores"
+        ]
+      },
+      "repeat": 5,
+      "warmup": 1,
+      "omp_env": {},
+      "argv": [
+        "../tools/bench.py",
+        "--threads",
+        "2",
+        "--repeat",
+        "5",
+        "--warmup",
+        "1",
+        "--out",
+        "/home/dimin/openmp/hw3-experiment-4R1BLE85/hw3/results/repeats/bind-017.csv",
+        "--cmd",
+        "./build/heat 7 B strong 50",
+        "--env",
+        "OMP_DYNAMIC=FALSE",
+        "--env",
+        "OMP_PROC_BIND=false",
+        "--env",
+        "OMP_PLACES=cores"
+      ]
+    },
+    {
+      "created": "2026-12-08T02:00:51",
+      "hostname": "LAPTOP-N96PR75M",
+      "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+      "processor": "x86_64",
+      "cpu_count_logical": 20,
+      "python": "3.12.3",
+      "cmd": "./build/heat 7 B strong 50",
+      "threads": [
+        14
+      ],
+      "set": {},
+      "env_sweep": {
+        "OMP_DYNAMIC": [
+          "FALSE"
+        ],
+        "OMP_PROC_BIND": [
+          "close"
+        ],
+        "OMP_PLACES": [
+          "cores"
+        ]
+      },
+      "repeat": 5,
+      "warmup": 1,
+      "omp_env": {},
+      "argv": [
+        "../tools/bench.py",
+        "--threads",
+        "14",
+        "--repeat",
+        "5",
+        "--warmup",
+        "1",
+        "--out",
+        "/home/dimin/openmp/hw3-experiment-4R1BLE85/hw3/results/repeats/bind-018.csv",
+        "--cmd",
+        "./build/heat 7 B strong 50",
+        "--env",
+        "OMP_DYNAMIC=FALSE",
+        "--env",
+        "OMP_PROC_BIND=close",
+        "--env",
+        "OMP_PLACES=cores"
+      ]
+    },
+    {
+      "created": "2026-12-08T02:00:56",
+      "hostname": "LAPTOP-N96PR75M",
+      "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+      "processor": "x86_64",
+      "cpu_count_logical": 20,
+      "python": "3.12.3",
+      "cmd": "./build/heat 7 B strong 50",
+      "threads": [
+        4
+      ],
+      "set": {},
+      "env_sweep": {
+        "OMP_DYNAMIC": [
+          "FALSE"
+        ],
+        "OMP_PROC_BIND": [
+          "spread"
+        ],
+        "OMP_PLACES": [
+          "cores"
+        ]
+      },
+      "repeat": 5,
+      "warmup": 1,
+      "omp_env": {},
+      "argv": [
+        "../tools/bench.py",
+        "--threads",
+        "4",
+        "--repeat",
+        "5",
+        "--warmup",
+        "1",
+        "--out",
+        "/home/dimin/openmp/hw3-experiment-4R1BLE85/hw3/results/repeats/bind-020.csv",
+        "--cmd",
+        "./build/heat 7 B strong 50",
+        "--env",
+        "OMP_DYNAMIC=FALSE",
+        "--env",
+        "OMP_PROC_BIND=spread",
+        "--env",
+        "OMP_PLACES=cores"
+      ]
+    },
+    {
+      "created": "2026-12-08T02:01:01",
+      "hostname": "LAPTOP-N96PR75M",
+      "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+      "processor": "x86_64",
+      "cpu_count_logical": 20,
+      "python": "3.12.3",
+      "cmd": "./build/heat 7 B strong 50",
+      "threads": [
+        20
+      ],
+      "set": {},
+      "env_sweep": {
+        "OMP_DYNAMIC": [
+          "FALSE"
+        ],
+        "OMP_PROC_BIND": [
+          "false"
+        ],
+        "OMP_PLACES": [
+          "cores"
+        ]
+      },
+      "repeat": 5,
+      "warmup": 1,
+      "omp_env": {},
+      "argv": [
+        "../tools/bench.py",
+        "--threads",
+        "20",
+        "--repeat",
+        "5",
+        "--warmup",
+        "1",
+        "--out",
+        "/home/dimin/openmp/hw3-experiment-4R1BLE85/hw3/results/repeats/bind-021.csv",
+        "--cmd",
+        "./build/heat 7 B strong 50",
+        "--env",
+        "OMP_DYNAMIC=FALSE",
+        "--env",
+        "OMP_PROC_BIND=false",
+        "--env",
+        "OMP_PLACES=cores"
+      ]
+    },
+    {
+      "created": "2026-12-08T02:01:06",
+      "hostname": "LAPTOP-N96PR75M",
+      "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+      "processor": "x86_64",
+      "cpu_count_logical": 20,
+      "python": "3.12.3",
+      "cmd": "./build/heat 7 B strong 50",
+      "threads": [
+        6
+      ],
+      "set": {},
+      "env_sweep": {
+        "OMP_DYNAMIC": [
+          "FALSE"
+        ],
+        "OMP_PROC_BIND": [
+          "false"
+        ],
+        "OMP_PLACES": [
+          "cores"
+        ]
+      },
+      "repeat": 5,
+      "warmup": 1,
+      "omp_env": {},
+      "argv": [
+        "../tools/bench.py",
+        "--threads",
+        "6",
+        "--repeat",
+        "5",
+        "--warmup",
+        "1",
+        "--out",
+        "/home/dimin/openmp/hw3-experiment-4R1BLE85/hw3/results/repeats/bind-022.csv",
+        "--cmd",
+        "./build/heat 7 B strong 50",
+        "--env",
+        "OMP_DYNAMIC=FALSE",
+        "--env",
+        "OMP_PROC_BIND=false",
+        "--env",
+        "OMP_PLACES=cores"
+      ]
+    },
+    {
+      "created": "2026-12-08T02:01:14",
+      "hostname": "LAPTOP-N96PR75M",
+      "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+      "processor": "x86_64",
+      "cpu_count_logical": 20,
+      "python": "3.12.3",
+      "cmd": "./build/heat 7 B strong 50",
+      "threads": [
+        1
+      ],
+      "set": {},
+      "env_sweep": {
+        "OMP_DYNAMIC": [
+          "FALSE"
+        ],
+        "OMP_PROC_BIND": [
+          "false"
+        ],
+        "OMP_PLACES": [
+          "cores"
+        ]
+      },
+      "repeat": 5,
+      "warmup": 1,
+      "omp_env": {},
+      "argv": [
+        "../tools/bench.py",
+        "--threads",
+        "1",
+        "--repeat",
+        "5",
+        "--warmup",
+        "1",
+        "--out",
+        "/home/dimin/openmp/hw3-experiment-4R1BLE85/hw3/results/repeats/bind-023.csv",
+        "--cmd",
+        "./build/heat 7 B strong 50",
+        "--env",
+        "OMP_DYNAMIC=FALSE",
+        "--env",
+        "OMP_PROC_BIND=false",
+        "--env",
+        "OMP_PLACES=cores"
+      ]
+    }
+  ],
+  "aggregation": "All initial and repeat samples; no discarded observations",
+  "initial_csv": "attempt1/bind.csv"
+}

@@ -1,0 +1,56 @@
+{
+  "created": "2026-12-08T01:55:04",
+  "hostname": "LAPTOP-N96PR75M",
+  "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "processor": "x86_64",
+  "cpu_count_logical": 20,
+  "python": "3.12.3",
+  "cmd": "./build/heat 7 B strong 50",
+  "threads": [
+    1,
+    2,
+    4,
+    6,
+    8,
+    14,
+    19,
+    20
+  ],
+  "set": {},
+  "env_sweep": {
+    "OMP_DYNAMIC": [
+      "FALSE"
+    ],
+    "OMP_PROC_BIND": [
+      "false",
+      "close",
+      "spread"
+    ],
+    "OMP_PLACES": [
+      "cores"
+    ]
+  },
+  "repeat": 5,
+  "warmup": 1,
+  "omp_env": {},
+  "argv": [
+    "../tools/bench.py",
+    "--cmd",
+    "./build/heat 7 B strong 50",
+    "--threads",
+    "1,2,4,6,8,14,19,20",
+    "--repeat",
+    "5",
+    "--warmup",
+    "1",
+    "--shuffle",
+    "--env",
+    "OMP_DYNAMIC=FALSE",
+    "--env",
+    "OMP_PROC_BIND=false;close;spread",
+    "--env",
+    "OMP_PLACES=cores",
+    "--out",
+    "results/bind.csv"
+  ]
+}

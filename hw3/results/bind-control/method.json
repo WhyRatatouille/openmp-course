@@ -1,0 +1,16 @@
+{
+  "command": [
+    "./build/heat",
+    "7",
+    "B",
+    "strong",
+    "50"
+  ],
+  "threads": 14,
+  "repeats": 5,
+  "warmup": 1,
+  "shuffle_seed": 7,
+  "interleave": "binding modes within each rep",
+  "OMP_PLACES": "cores",
+  "OMP_DYNAMIC": "FALSE"
+}

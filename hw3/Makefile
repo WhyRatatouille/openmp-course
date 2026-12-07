@@ -4,6 +4,7 @@ include ../common.mk
 V ?= 7
 STEPS ?= 50
 SMALL_STEPS ?= 5000
+OVERHEAD_REPS ?= 2000
 BENCH_ARGS = --threads $(THREADS) --repeat $(REPEAT) --warmup 1 --shuffle --env OMP_DYNAMIC=FALSE
 BASE_ENV = --env OMP_PROC_BIND=FALSE --env OMP_PLACES=cores
 
@@ -26,6 +27,8 @@ build/stability$(EXE): tools/stability.c src/heat.c | build
 build/overhead$(EXE): tools/overhead.c | build
 	$(CC) $(CFLAGS) $(OMPFLAGS) $< -o $@ $(OMPLIBS) $(LDLIBS)
 build/affinity$(EXE): tools/affinity.c | build
+	$(CC) $(CFLAGS) $(OMPFLAGS) $< -o $@ $(OMPLIBS) $(LDLIBS)
+build/paired$(EXE): tools/paired.c src/heat.c | build
 	$(CC) $(CFLAGS) $(OMPFLAGS) $< -o $@ $(OMPLIBS) $(LDLIBS)
 
 verify: test build/stability$(EXE)
@@ -60,7 +63,7 @@ diagnostics: check-forecast verify build/overhead$(EXE) build/affinity$(EXE)
 	@mkdir -p results
 	@set -e; for t in $$(echo $(THREADS) | tr ',' ' '); do \
 	  for rep in 1 2 3 4 5; do \
-	    OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_NUM_THREADS=$$t ./build/overhead$(EXE) > results/overhead-p$$t-r$$rep.log; \
+	    OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_NUM_THREADS=$$t ./build/overhead$(EXE) $(OVERHEAD_REPS) > results/overhead-p$$t-r$$rep.log; \
 	  done; \
 	  for bind in false close spread; do \
 	    OMP_DYNAMIC=FALSE OMP_NUM_THREADS=$$t OMP_PLACES=cores OMP_PROC_BIND=$$bind ./build/affinity$(EXE) > results/affinity-p$$t-$$bind.log; \
@@ -69,6 +72,13 @@ diagnostics: check-forecast verify build/overhead$(EXE) build/affinity$(EXE)
 
 plots:
 	$(PYTHON) tools/analyze.py --variant $(V) --steps $(STEPS) --small-steps $(SMALL_STEPS)
+audit-original: check-forecast
+	$(PYTHON) tools/check_external.py
+control-small: check-forecast build/paired$(EXE)
+	@mkdir -p results
+	@set -e; for t in $$(echo $(THREADS) | tr ',' ' '); do \
+	  OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores OMP_NUM_THREADS=$$t ./build/paired$(EXE) > results/paired-small-p$$t.csv; \
+	done
 clean: clean-common
 .NOTPARALLEL: bench bench-stream bench-strong bench-weak bench-small bench-bind verify diagnostics
-.PHONY: all test tsan verify check-forecast bench bench-stream bench-strong bench-weak bench-small bench-bind diagnostics plots clean
+.PHONY: all test tsan verify check-forecast bench bench-stream bench-strong bench-weak bench-small bench-bind diagnostics plots audit-original control-small clean

@@ -1,0 +1,7 @@
+bench.py: 1 конфигураций x 5 повторов = 5 запусков
+[1/5] threads=19 method=B OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=1: time=2.276 s result=2.2913893005e-12
+[2/5] threads=19 method=B OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=2: time=2.464 s result=2.2913893005e-12
+[3/5] threads=19 method=B OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=3: time=2.304 s result=2.2913893005e-12
+[4/5] threads=19 method=B OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=4: time=2.107 s result=2.2913893005e-12
+[5/5] threads=19 method=B OMP_DYNAMIC=FALSE OMP_PROC_BIND=FALSE OMP_PLACES=cores rep=5: time=2.612 s result=2.2913893005e-12
+bench.py: записано в /home/dimin/openmp/hw3-experiment-4R1BLE85/hw3/results/repeats/weak-002.csv (+ weak-002.meta.json)

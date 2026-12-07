@@ -1,0 +1,12 @@
+stream 50 valid samples, metadata match
+strong 230 valid samples, metadata match
+weak 140 valid samples, metadata match
+small 230 valid samples, metadata match
+bind 235 valid samples, metadata match
+review/external.c original SHA256 matches
+review/external_core.c original SHA256 matches
+review/external_utilities.c original SHA256 matches
+review/external_setup.c original SHA256 matches
+review/heat.h original SHA256 matches
+review/LICENSE original SHA256 matches
+8 plots; artifact checks OK

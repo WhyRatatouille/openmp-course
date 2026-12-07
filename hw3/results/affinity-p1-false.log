@@ -1,0 +1,2 @@
+OMP_PROC_BIND = false, мест (OMP_PLACES): 0
+поток  0: место -1 = CPU -        сейчас на CPU   6

@@ -42,11 +42,13 @@ def load(name, parameter=None, value="time"):
 def graph(groups, filename, ylabel, convert=None, ideal=False):
     fig, axis = plt.subplots(figsize=(8, 4.8))
     ticks = set()
+    highest = 0.0
     for label, series in groups.items():
         points = []
         for p, (mid, low, high) in sorted(series.items()):
             y, lo, hi = convert(label, p, mid, low, high) if convert else (mid, low, high)
             points.append((p, y, lo, hi))
+            highest = max(highest, hi)
             ticks.add(p)
         xs, ys, lows, highs = zip(*points)
         axis.errorbar(xs, ys, yerr=[[y - lo for y, lo in zip(ys, lows)],
@@ -54,6 +56,7 @@ def graph(groups, filename, ylabel, convert=None, ideal=False):
                       marker="o", capsize=3, label=label)
     if ideal:
         axis.plot(sorted(ticks), sorted(ticks), "k--", alpha=0.4, label="ideal S=p")
+        axis.set_ylim(0, highest * 1.15)
     axis.set(xlabel="OpenMP threads", ylabel=ylabel, xticks=sorted(ticks))
     axis.grid(alpha=0.3)
     axis.legend()
@@ -92,6 +95,16 @@ def main():
                                                 for t in (mid, high, low)))
     graph(small, "small_time.png", "Time, s (N=128)")
     graph(bind, "bind_time.png", "Time, s (OMP_PLACES=cores)")
+    paired = {}
+    for path in sorted((ROOT / "results").glob("paired-small-p*.csv")):
+        with path.open(newline="") as handle:
+            samples = {}
+            for row in csv.DictReader(handle):
+                samples.setdefault((row["method"], int(row["threads"])), []).append(float(row["time"]))
+        for (method, p), times in samples.items():
+            paired.setdefault(method, {})[p] = (median(times), min(times), max(times))
+    if paired:
+        graph(paired, "small_control_time.png", "Time, s (interleaved within process)")
     rows = []
     for method, series in strong.items():
         for p, (mid, low, high) in sorted(series.items()):
@@ -124,6 +137,13 @@ def main():
     for p, (ta, _, _) in sorted(small["A"].items()):
         tb = small["B"][p][0]
         table.append(f"| {p} | {ta / tb:.3f} | {(ta - tb) / args.small_steps * 1e6:.3f} |")
+    if paired:
+        table += ["", "## Контроль A/B внутри процесса", "",
+                  "По десять измерений метода; порядок чередуется, перед серией оба метода прогреты.", "",
+                  "| p | TA, с | TB, с | TA/TB | Разность / шаг, мкс |", "|---|---|---|---|---|"]
+        for p, (ta, _, _) in sorted(paired["A"].items()):
+            tb = paired["B"][p][0]
+            table.append(f"| {p} | {ta:.6f} | {tb:.6f} | {ta/tb:.3f} | {(ta-tb)/args.small_steps*1e6:.3f} |")
     table += ["", "Погрешности S и e здесь не оценены; на графиках времени показан min–max. Сводка рассчитана по данным CSV без отбора повторов.", ""]
     (ROOT / "results/summary.md").write_text("\n".join(table), encoding="utf-8")
     print("Saved plots and results/strong_summary.csv, results/summary.md")
